@@ -1,0 +1,44 @@
+{
+  "name": "ai4-industrial-automation",
+  "interface": {
+    "displayName": "AI4 Industrial Automation"
+  },
+  "plugins": [
+    {
+      "name": "siemens-plc-engineering",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chatgpt/siemens-plc-engineering"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Engineering"
+    },
+    {
+      "name": "siemens-hmi-design",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chatgpt/siemens-hmi-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Engineering"
+    },
+    {
+      "name": "siemens-upper-computer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/chatgpt/siemens-upper-computer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Engineering"
+    }
+  ]
+}

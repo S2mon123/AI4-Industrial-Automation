@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "tia-v21-hmi": {
+      "type": "stdio",
+      "command": "python.exe",
+      "args": [
+        "-u",
+        "./scripts/start_mcp.py"
+      ],
+      "cwd": "."
+    }
+  }
+}

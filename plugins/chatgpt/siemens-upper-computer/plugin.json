@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "siemens-upper-computer",
+  "version": "2.1.0",
+  "description": "WinForms 上位机开发、PLC 通讯诊断、变量绑定检查与离线构建。",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "西门子上位机开发与联调"
+      }
+    }
+  },
+  "author": {
+    "name": "S2mon123"
+  },
+  "license": "MIT",
+  "interface": {
+    "displayName": "上位机（Visual Studio）",
+    "shortDescription": "WinForms 上位机模板、Modbus 点表校验和回环联调。",
+    "category": "Engineering",
+    "developerName": "S2mon123"
+  }
+}

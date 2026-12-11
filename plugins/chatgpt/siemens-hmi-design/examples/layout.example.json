@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "edits": [
+    {
+      "op": "update",
+      "object": "StatusLabel",
+      "properties": {
+        "Left": 24,
+        "Top": 20,
+        "Width": 280,
+        "Height": 40,
+        "ForeColor": "32, 44, 59"
+      },
+      "labels": [
+        {
+          "role": "Text",
+          "culture": "en-US",
+          "text": "Machine status"
+        }
+      ]
+    },
+    {
+      "op": "cloneStatic",
+      "from": "Panel",
+      "object": "StatusPanel",
+      "properties": {
+        "Left": 20,
+        "Top": 68,
+        "Width": 400,
+        "Height": 160
+      }
+    }
+  ]
+}

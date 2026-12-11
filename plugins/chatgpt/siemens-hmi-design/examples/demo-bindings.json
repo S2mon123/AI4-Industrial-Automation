@@ -1,0 +1,106 @@
+[
+  {
+    "control": "Demo_Ready",
+    "property": "ProcessValue",
+    "tag": "Ready",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Fault",
+    "property": "ProcessValue",
+    "tag": "Fault",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Finish1",
+    "property": "ProcessValue",
+    "tag": "Finish1",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Request1",
+    "property": "ProcessValue",
+    "tag": "Request1",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Seen1",
+    "property": "ProcessValue",
+    "tag": "Seen1",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Accepted1",
+    "property": "ProcessValue",
+    "tag": "Accepted1",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Result1",
+    "property": "ProcessValue",
+    "tag": "Result1",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Request2",
+    "property": "ProcessValue",
+    "tag": "Request2",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Seen2",
+    "property": "ProcessValue",
+    "tag": "Seen2",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Accepted2",
+    "property": "ProcessValue",
+    "tag": "Accepted2",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Result2",
+    "property": "ProcessValue",
+    "tag": "Result2",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Heartbeat",
+    "property": "ProcessValue",
+    "tag": "Heartbeat",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  },
+  {
+    "control": "Demo_Finish2",
+    "property": "ProcessValue",
+    "tag": "Finish2",
+    "type": "Bool",
+    "access": "read",
+    "badQuality": "未知"
+  }
+]

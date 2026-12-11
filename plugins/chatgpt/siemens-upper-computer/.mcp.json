@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "siemens-upper-computer": {
+      "command": "python.exe",
+      "args": [
+        "-u",
+        "./launch.py"
+      ],
+      "cwd": "."
+    }
+  }
+}

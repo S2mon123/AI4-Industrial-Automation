@@ -1,0 +1,13 @@
+- insert:
+    - id: mcp-tia-hmi
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: tia_hmi
+        transport: stdio
+        command: '<plugin-directory>\runtime\TiaHmiMcp.exe'
+        cwd: '<plugin-directory>'
+        args: []
+        toolCallTimeoutMs: 180000
+        failOnStartupError: false
+        env:
+          SIEMENS_TIA_V21_ROOT: '<local TIA Portal V21 installation>'

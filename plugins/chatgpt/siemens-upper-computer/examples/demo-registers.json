@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "demo": true,
+  "fields": [
+    {
+      "name": "Ready",
+      "offset": 100,
+      "type": "u16",
+      "access": "read"
+    },
+    {
+      "name": "Fault",
+      "offset": 101,
+      "type": "u16",
+      "access": "read"
+    },
+    {
+      "name": "Finish1",
+      "offset": 102,
+      "type": "u16",
+      "access": "read"
+    },
+    {
+      "name": "Request1",
+      "offset": 103,
+      "type": "u16",
+      "access": "request",
+      "allowed_values": [
+        1
+      ]
+    },
+    {
+      "name": "Seen1",
+      "offset": 104,
+      "type": "u16",
+      "access": "read"
+    },
+    {
+      "name": "Accepted1",
+      "offset": 105,
+      "type": "u16",
+      "access": "read"
+    },
+    {
+      "name": "Result1",
+      "offset": 106,
+      "type": "u16",
+      "access": "read"
+    },
+    {
+      "name": "Request2",
+      "offset": 107,
+      "type": "u16",
+      "access": "request",
+      "allowed_values": [
+        1
+      ]
+    },
+    {
+      "name": "Seen2",
+      "offset": 108,
+      "type": "u16",
+      "access": "read"
+    },
+    {
+      "name": "Accepted2",
+      "offset": 109,
+      "type": "u16",
+      "access": "read"
+    },
+    {
+      "name": "Result2",
+      "offset": 110,
+      "type": "u16",
+      "access": "read"
+    },
+    {
+      "name": "Heartbeat",
+      "type": "u16",
+      "access": "read",
+      "offset": 111
+    },
+    {
+      "name": "Finish2",
+      "offset": 112,
+      "type": "u16",
+      "access": "read"
+    }
+  ],
+  "groups": {
+    "demo": [
+      "Ready",
+      "Fault",
+      "Finish1",
+      "Request1",
+      "Seen1",
+      "Accepted1",
+      "Result1",
+      "Request2",
+      "Seen2",
+      "Accepted2",
+      "Result2",
+      "Heartbeat",
+      "Finish2"
+    ]
+  }
+}

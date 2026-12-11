@@ -1,0 +1,13 @@
+{
+  "contract": "contract.json",
+  "modbus": {
+    "host": "127.0.0.1",
+    "port": 15020,
+    "unit": 1,
+    "timeout_seconds": 2
+  },
+  "app": {
+    "source_project": "C:/path/to/UpperComputer.csproj",
+    "release_executable": "C:/path/to/UpperComputer.exe"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "tia-v21-design": {
+      "type": "stdio",
+      "command": "python.exe",
+      "args": [
+        "-u",
+        "./scripts/start_mcp.py",
+        "--offline-design",
+        "--mode",
+        "write"
+      ],
+      "cwd": "."
+    },
+    "tia-v21-plc": {
+      "type": "stdio",
+      "command": "python.exe",
+      "args": [
+        "-u",
+        "./scripts/start_mcp.py"
+      ],
+      "cwd": "."
+    }
+  }
+}

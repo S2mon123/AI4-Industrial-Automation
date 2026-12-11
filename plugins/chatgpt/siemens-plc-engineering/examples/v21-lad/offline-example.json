@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "plc": "DesignCPU",
+  "station": "DesignStation",
+  "catalogCpu": "OrderNumber:6ES7 214-1AG40-0XB0/V4.2",
+  "replaceBlocks": true,
+  "compileHardware": true,
+  "tags": [
+    {
+      "name": "Ready",
+      "type": "Bool",
+      "address": "%M40.0"
+    },
+    {
+      "name": "Fault",
+      "type": "Bool",
+      "address": "%M40.1"
+    },
+    {
+      "name": "Finish1",
+      "type": "Bool",
+      "address": "%M40.2"
+    },
+    {
+      "name": "Request1",
+      "type": "Bool",
+      "address": "%M40.3"
+    },
+    {
+      "name": "Seen1",
+      "type": "Bool",
+      "address": "%M40.4"
+    },
+    {
+      "name": "Accepted1",
+      "type": "Bool",
+      "address": "%M40.5"
+    },
+    {
+      "name": "Result1",
+      "type": "Bool",
+      "address": "%M40.6"
+    },
+    {
+      "name": "Request2",
+      "type": "Bool",
+      "address": "%M40.7"
+    },
+    {
+      "name": "Seen2",
+      "type": "Bool",
+      "address": "%M41.0"
+    },
+    {
+      "name": "Accepted2",
+      "type": "Bool",
+      "address": "%M41.1"
+    },
+    {
+      "name": "Result2",
+      "type": "Bool",
+      "address": "%M41.2"
+    },
+    {
+      "name": "Heartbeat",
+      "type": "Bool",
+      "address": "%M41.3"
+    },
+    {
+      "name": "Finish2",
+      "type": "Bool",
+      "address": "%M41.4"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Main",
+      "kind": "ob",
+      "rungs": [
+        {
+          "title": "Accepted1 reset",
+          "target": "Accepted1",
+          "action": "reset",
+          "branches": [
+            [
+              {
+                "tag": "Ready",
+                "closed": true
+              },
+              {
+                "tag": "Result1",
+                "closed": true
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Accepted1 reset",
+          "target": "Accepted1",
+          "action": "reset",
+          "branches": [
+            [
+              {
+                "tag": "Fault",
+                "closed": false
+              },
+              {
+                "tag": "Result1",
+                "closed": true
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Result1 set",
+          "target": "Result1",
+          "action": "set",
+          "branches": [
+            [
+              {
+                "tag": "Accepted1",
+                "closed": false
+              },
+              {
+                "tag": "Finish1",
+                "closed": false
+              },
+              {
+                "tag": "Ready",
+                "closed": false
+              },
+              {
+                "tag": "Fault",
+                "closed": true
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Accepted1 set",
+          "target": "Accepted1",
+          "action": "set",
+          "branches": [
+            [
+              {
+                "tag": "Request1",
+                "closed": false
+              },
+              {
+                "tag": "Seen1",
+                "closed": true
+              },
+              {
+                "tag": "Ready",
+                "closed": false
+              },
+              {
+                "tag": "Fault",
+                "closed": true
+              },
+              {
+                "tag": "Finish1",
+                "closed": true
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Seen1 set",
+          "target": "Seen1",
+          "action": "set",
+          "branches": [
+            [
+              {
+                "tag": "Request1",
+                "closed": false
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Accepted2 reset",
+          "target": "Accepted2",
+          "action": "reset",
+          "branches": [
+            [
+              {
+                "tag": "Ready",
+                "closed": true
+              },
+              {
+                "tag": "Result2",
+                "closed": true
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Accepted2 reset",
+          "target": "Accepted2",
+          "action": "reset",
+          "branches": [
+            [
+              {
+                "tag": "Fault",
+                "closed": false
+              },
+              {
+                "tag": "Result2",
+                "closed": true
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Result2 set",
+          "target": "Result2",
+          "action": "set",
+          "branches": [
+            [
+              {
+                "tag": "Accepted2",
+                "closed": false
+              },
+              {
+                "tag": "Finish2",
+                "closed": false
+              },
+              {
+                "tag": "Ready",
+                "closed": false
+              },
+              {
+                "tag": "Fault",
+                "closed": true
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Accepted2 set",
+          "target": "Accepted2",
+          "action": "set",
+          "branches": [
+            [
+              {
+                "tag": "Request2",
+                "closed": false
+              },
+              {
+                "tag": "Seen2",
+                "closed": true
+              },
+              {
+                "tag": "Ready",
+                "closed": false
+              },
+              {
+                "tag": "Fault",
+                "closed": true
+              },
+              {
+                "tag": "Finish2",
+                "closed": true
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Seen2 set",
+          "target": "Seen2",
+          "action": "set",
+          "branches": [
+            [
+              {
+                "tag": "Request2",
+                "closed": false
+              }
+            ]
+          ]
+        },
+        {
+          "title": "Scan heartbeat",
+          "action": "coil",
+          "target": "Heartbeat",
+          "branches": [
+            [
+              {
+                "tag": "Heartbeat",
+                "closed": true
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

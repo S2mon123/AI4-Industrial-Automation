@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+bin/
+obj/
+runtime/
+.vs/
+*.user
+*.ap21
+*.ap16
+*.zap21
+*.zap16
+
+# Local engineering and generated files
+.env
+.env.*
+!.env.example
+*.dll
+*.exe
+*.pdb
+*.log
+*.binlog
+*.pfx
+*.userprefs
+.local/

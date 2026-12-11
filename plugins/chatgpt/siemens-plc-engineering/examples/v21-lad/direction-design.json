@@ -1,0 +1,742 @@
+{
+  "version": 1,
+  "brief": "按住正转键正转，按住反转键反转，松手取消指令。两个键同时按下、停止请求、驱动故障或就绪丢失时都取消方向指令。方向切换前等到轴停稳。停止或故障解除后，必须先松开方向键。",
+  "assumptions": [
+    "方向命令和驱动反馈使用内部 Bool 变量作为离线验收接口。",
+    "AtStandstill 由驱动适配层提供。启动命令使用正常工艺停止条件。",
+    "测试 IP 使用文档示例网段，工程包含 S7-1200 CPU。"
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "statement": "Each button requests motion only while held. Release the active button to remove its command.",
+      "networks": [
+        {
+          "block": "ManualDirection",
+          "network": 6
+        },
+        {
+          "block": "ManualDirection",
+          "network": 7
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "statement": "Stop, fault and loss of drive readiness remove direction commands. After recovery, release both buttons before restarting.",
+      "networks": [
+        {
+          "block": "ManualDirection",
+          "network": 3
+        },
+        {
+          "block": "ManualDirection",
+          "network": 4
+        },
+        {
+          "block": "ManualDirection",
+          "network": 5
+        },
+        {
+          "block": "ManualDirection",
+          "network": 6
+        },
+        {
+          "block": "ManualDirection",
+          "network": 7
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "statement": "Simultaneous forward and reverse requests remove both commands and require both buttons to be released.",
+      "networks": [
+        {
+          "block": "ManualDirection",
+          "network": 5
+        },
+        {
+          "block": "ManualDirection",
+          "network": 6
+        },
+        {
+          "block": "ManualDirection",
+          "network": 7
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "statement": "A new direction command waits for a standstill indication and the previous direction command to be absent.",
+      "networks": [
+        {
+          "block": "ManualDirection",
+          "network": 1
+        },
+        {
+          "block": "ManualDirection",
+          "network": 2
+        },
+        {
+          "block": "ManualDirection",
+          "network": 6
+        },
+        {
+          "block": "ManualDirection",
+          "network": 7
+        }
+      ]
+    }
+  ],
+  "plan": {
+    "version": 1,
+    "plc": "DesignCPU",
+    "station": "DesignStation",
+    "catalogCpu": "OrderNumber:6ES7 214-1AG40-0XB0/V4.2",
+    "replaceBlocks": true,
+    "compileHardware": true,
+    "tags": [
+      {
+        "name": "ForwardButton",
+        "address": "%M20.0"
+      },
+      {
+        "name": "ReverseButton",
+        "address": "%M20.1"
+      },
+      {
+        "name": "StopRequest",
+        "address": "%M20.2"
+      },
+      {
+        "name": "DriveReady",
+        "address": "%M20.3"
+      },
+      {
+        "name": "DriveFault",
+        "address": "%M20.4"
+      },
+      {
+        "name": "AtStandstill",
+        "address": "%M20.5"
+      },
+      {
+        "name": "ForwardCommand",
+        "address": "%M20.6"
+      },
+      {
+        "name": "ReverseCommand",
+        "address": "%M20.7"
+      },
+      {
+        "name": "Armed",
+        "address": "%M21.0"
+      },
+      {
+        "name": "WasForward",
+        "address": "%M21.1"
+      },
+      {
+        "name": "WasReverse",
+        "address": "%M21.2"
+      },
+      {
+        "name": "MotionPermitted",
+        "address": "%M21.3"
+      }
+    ],
+    "network": [
+      {
+        "id": "CPU",
+        "device": "DesignStation",
+        "subnet": "TestPN",
+        "ip": "192.0.2.35",
+        "mask": "255.255.255.0",
+        "pnName": "lad-design-demo"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Main",
+        "kind": "ob",
+        "rungs": [
+          {
+            "title": "Cyclic direction control",
+            "action": "call",
+            "target": "ManualDirection"
+          }
+        ]
+      },
+      {
+        "name": "ManualDirection",
+        "kind": "fc",
+        "rungs": [
+          {
+            "title": "Snapshot prior forward command",
+            "target": "WasForward",
+            "branches": [
+              [
+                {
+                  "tag": "ForwardCommand"
+                }
+              ]
+            ]
+          },
+          {
+            "title": "Snapshot prior reverse command",
+            "target": "WasReverse",
+            "branches": [
+              [
+                {
+                  "tag": "ReverseCommand"
+                }
+              ]
+            ]
+          },
+          {
+            "title": "Stop, fault and drive ready",
+            "target": "MotionPermitted",
+            "branches": [
+              [
+                {
+                  "tag": "DriveReady"
+                },
+                {
+                  "tag": "DriveFault",
+                  "closed": true
+                },
+                {
+                  "tag": "StopRequest",
+                  "closed": true
+                }
+              ]
+            ]
+          },
+          {
+            "title": "Arm with both buttons released",
+            "target": "Armed",
+            "action": "set",
+            "branches": [
+              [
+                {
+                  "tag": "MotionPermitted"
+                },
+                {
+                  "tag": "ForwardButton",
+                  "closed": true
+                },
+                {
+                  "tag": "ReverseButton",
+                  "closed": true
+                }
+              ]
+            ]
+          },
+          {
+            "title": "Disarm on inhibit or conflict",
+            "target": "Armed",
+            "action": "reset",
+            "branches": [
+              [
+                {
+                  "tag": "MotionPermitted",
+                  "closed": true
+                }
+              ],
+              [
+                {
+                  "tag": "ForwardButton"
+                },
+                {
+                  "tag": "ReverseButton"
+                }
+              ]
+            ]
+          },
+          {
+            "title": "Forward hold and standstill interlock",
+            "target": "ForwardCommand",
+            "branches": [
+              [
+                {
+                  "tag": "MotionPermitted"
+                },
+                {
+                  "tag": "Armed"
+                },
+                {
+                  "tag": "ForwardButton"
+                },
+                {
+                  "tag": "ReverseButton",
+                  "closed": true
+                },
+                {
+                  "tag": "WasForward"
+                }
+              ],
+              [
+                {
+                  "tag": "MotionPermitted"
+                },
+                {
+                  "tag": "Armed"
+                },
+                {
+                  "tag": "ForwardButton"
+                },
+                {
+                  "tag": "ReverseButton",
+                  "closed": true
+                },
+                {
+                  "tag": "WasReverse",
+                  "closed": true
+                },
+                {
+                  "tag": "AtStandstill"
+                }
+              ]
+            ]
+          },
+          {
+            "title": "Reverse hold and standstill interlock",
+            "target": "ReverseCommand",
+            "branches": [
+              [
+                {
+                  "tag": "MotionPermitted"
+                },
+                {
+                  "tag": "Armed"
+                },
+                {
+                  "tag": "ReverseButton"
+                },
+                {
+                  "tag": "ForwardButton",
+                  "closed": true
+                },
+                {
+                  "tag": "WasReverse"
+                }
+              ],
+              [
+                {
+                  "tag": "MotionPermitted"
+                },
+                {
+                  "tag": "Armed"
+                },
+                {
+                  "tag": "ReverseButton"
+                },
+                {
+                  "tag": "ForwardButton",
+                  "closed": true
+                },
+                {
+                  "tag": "WasForward",
+                  "closed": true
+                },
+                {
+                  "tag": "AtStandstill"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "name": "Forward hold and release",
+      "covers": [
+        "R1"
+      ],
+      "scans": [
+        {
+          "inputs": {
+            "DriveReady": true,
+            "AtStandstill": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": true
+          },
+          "expect": {
+            "ForwardCommand": true,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "AtStandstill": false
+          },
+          "expect": {
+            "ForwardCommand": true,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reverse hold and release",
+      "covers": [
+        "R1"
+      ],
+      "scans": [
+        {
+          "inputs": {
+            "DriveReady": true,
+            "AtStandstill": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ReverseButton": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": true
+          }
+        },
+        {
+          "inputs": {
+            "AtStandstill": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": true
+          }
+        },
+        {
+          "inputs": {
+            "ReverseButton": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Both buttons and release before restart",
+      "covers": [
+        "R3"
+      ],
+      "scans": [
+        {
+          "inputs": {
+            "DriveReady": true,
+            "AtStandstill": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": true
+          },
+          "expect": {
+            "ForwardCommand": true,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ReverseButton": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ReverseButton": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ReverseButton": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wait until standstill on reversal",
+      "covers": [
+        "R4"
+      ],
+      "scans": [
+        {
+          "inputs": {
+            "DriveReady": true,
+            "AtStandstill": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": true
+          },
+          "expect": {
+            "ForwardCommand": true,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": false,
+            "ReverseButton": true,
+            "AtStandstill": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {},
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "AtStandstill": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fault clears while button held",
+      "covers": [
+        "R2"
+      ],
+      "scans": [
+        {
+          "inputs": {
+            "DriveReady": true,
+            "AtStandstill": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": true
+          },
+          "expect": {
+            "ForwardCommand": true,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "DriveFault": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "DriveFault": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": true
+          },
+          "expect": {
+            "ForwardCommand": true,
+            "ReverseCommand": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stop and readiness loss",
+      "covers": [
+        "R2"
+      ],
+      "scans": [
+        {
+          "inputs": {
+            "DriveReady": true,
+            "AtStandstill": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ReverseButton": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": true
+          }
+        },
+        {
+          "inputs": {
+            "StopRequest": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "StopRequest": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ReverseButton": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ReverseButton": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": true
+          }
+        },
+        {
+          "inputs": {
+            "DriveReady": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "DriveReady": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Button already held on startup",
+      "covers": [
+        "R2"
+      ],
+      "scans": [
+        {
+          "inputs": {
+            "DriveReady": true,
+            "AtStandstill": true,
+            "ForwardButton": true
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": false
+          },
+          "expect": {
+            "ForwardCommand": false,
+            "ReverseCommand": false
+          }
+        },
+        {
+          "inputs": {
+            "ForwardButton": true
+          },
+          "expect": {
+            "ForwardCommand": true,
+            "ReverseCommand": false
+          }
+        }
+      ]
+    }
+  ]
+}

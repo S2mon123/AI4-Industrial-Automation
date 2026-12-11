@@ -1,0 +1,254 @@
+{
+  "version": "1.0.0",
+  "signals": [
+    {
+      "symbol": "Ready",
+      "type": "Bool",
+      "address": "%M40.0",
+      "offset": 100,
+      "upper": "Ready",
+      "hmi": "Demo_Ready",
+      "writer": "simulator",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Fault",
+      "type": "Bool",
+      "address": "%M40.1",
+      "offset": 101,
+      "upper": "Fault",
+      "hmi": "Demo_Fault",
+      "writer": "simulator",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Finish1",
+      "type": "Bool",
+      "address": "%M40.2",
+      "offset": 102,
+      "upper": "Finish1",
+      "hmi": "Demo_Finish1",
+      "writer": "simulator",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Request1",
+      "type": "Bool",
+      "address": "%M40.3",
+      "offset": 103,
+      "upper": "Request1",
+      "hmi": "Demo_Request1",
+      "writer": "upper",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Seen1",
+      "type": "Bool",
+      "address": "%M40.4",
+      "offset": 104,
+      "upper": "Seen1",
+      "hmi": "Demo_Seen1",
+      "writer": "PLC",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Accepted1",
+      "type": "Bool",
+      "address": "%M40.5",
+      "offset": 105,
+      "upper": "Accepted1",
+      "hmi": "Demo_Accepted1",
+      "writer": "PLC",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Result1",
+      "type": "Bool",
+      "address": "%M40.6",
+      "offset": 106,
+      "upper": "Result1",
+      "hmi": "Demo_Result1",
+      "writer": "PLC",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Request2",
+      "type": "Bool",
+      "address": "%M40.7",
+      "offset": 107,
+      "upper": "Request2",
+      "hmi": "Demo_Request2",
+      "writer": "upper",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Seen2",
+      "type": "Bool",
+      "address": "%M41.0",
+      "offset": 108,
+      "upper": "Seen2",
+      "hmi": "Demo_Seen2",
+      "writer": "PLC",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Accepted2",
+      "type": "Bool",
+      "address": "%M41.1",
+      "offset": 109,
+      "upper": "Accepted2",
+      "hmi": "Demo_Accepted2",
+      "writer": "PLC",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Result2",
+      "type": "Bool",
+      "address": "%M41.2",
+      "offset": 110,
+      "upper": "Result2",
+      "hmi": "Demo_Result2",
+      "writer": "PLC",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Heartbeat",
+      "type": "Bool",
+      "address": "%M41.3",
+      "offset": 111,
+      "upper": "Heartbeat",
+      "hmi": "Demo_Heartbeat",
+      "writer": "PLC",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    },
+    {
+      "symbol": "Finish2",
+      "type": "Bool",
+      "address": "%M41.4",
+      "offset": 112,
+      "upper": "Finish2",
+      "hmi": "Demo_Finish2",
+      "writer": "simulator",
+      "readers": [
+        "HMI",
+        "upper",
+        "PLC"
+      ],
+      "values": [
+        0,
+        1
+      ]
+    }
+  ],
+  "commands": {
+    "START": 1
+  },
+  "quality": {
+    "stale_ms": 1000,
+    "invalid": "unknown",
+    "probe": "Require a heartbeat transition between two complete snapshots within 1 second."
+  },
+  "rules": [
+    "Each slot is single use per fresh isolated project. Never reuse a consumed slot.",
+    "Transport echo acknowledges register only. Seen consumes slot even on rejection. Accepted requires ready and no fault.",
+    "Finish1/Finish2 originate in the isolated simulator. Each is dedicated to its slot and must be low when accepted. Only a later matching finish can latch a result. Fault/loss of ready before completion cancels acceptance.",
+    "Never clear or reuse slots. Unknown write outcome blocks further requests for this client session.",
+    "One exclusive upper writer per simulator instance. Fresh project starts with both slots cleared. PLC directly consumes requests; Modbus offsets are simulator-only and do not imply a configured Siemens Modbus server."
+  ]
+}

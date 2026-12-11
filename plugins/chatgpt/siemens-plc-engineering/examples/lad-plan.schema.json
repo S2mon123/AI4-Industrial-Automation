@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TIA Portal V21 LAD plan",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "plc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalogCpu": {
+      "type": "string",
+      "pattern": "^OrderNumber:"
+    },
+    "replaceBlocks": {
+      "type": "boolean"
+    },
+    "compileHardware": {
+      "type": "boolean"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tag"
+      }
+    },
+    "network": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/node"
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/document"
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/block"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "plc"
+  ],
+  "$defs": {
+    "tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "pattern": "^%[IQM][BWD]?[0-9]{1,5}(\\.[0-7])?$"
+        },
+        "type": {
+          "enum": [
+            "Bool",
+            "Byte",
+            "Word",
+            "Int",
+            "DInt"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ]
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "device": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interface": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subnet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ip": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "mask": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "pnName": {
+          "type": "string",
+          "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+        },
+        "ioSystem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "controller": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "device",
+        "subnet",
+        "ip",
+        "mask"
+      ]
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "\\.s7dcl$"
+        },
+        "kind": {
+          "enum": [
+            "block",
+            "type"
+          ]
+        }
+      },
+      "required": [
+        "path"
+      ]
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "ob",
+            "fc",
+            "fb"
+          ]
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "Bool",
+              "Byte",
+              "Int",
+              "Word",
+              "DInt",
+              "IEC_TIMER"
+            ]
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "Bool",
+              "Byte",
+              "Int",
+              "Word",
+              "DInt",
+              "IEC_TIMER"
+            ]
+          }
+        },
+        "temps": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "Bool",
+              "Byte",
+              "Int",
+              "Word",
+              "DInt",
+              "IEC_TIMER"
+            ]
+          }
+        },
+        "statics": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "Bool",
+              "Byte",
+              "Int",
+              "Word",
+              "DInt",
+              "IEC_TIMER"
+            ]
+          }
+        },
+        "rungs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rung"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "name",
+        "rungs"
+      ]
+    },
+    "rung": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "branches": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/contact"
+            }
+          }
+        },
+        "action": {
+          "enum": [
+            "coil",
+            "set",
+            "reset",
+            "call"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "milliseconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "target"
+      ]
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "equalsValue": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "tag"
+      ]
+    }
+  }
+}

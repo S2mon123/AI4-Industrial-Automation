@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "tia-v21-hmi": {
+      "command": "python.exe",
+      "args": [
+        "-u",
+        "./scripts/start_mcp.py"
+      ],
+      "cwd": "."
+    }
+  }
+}

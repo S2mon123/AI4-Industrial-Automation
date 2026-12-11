@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "tia-v21-design": {
+      "command": "python.exe",
+      "args": [
+        "-u",
+        "./scripts/start_mcp.py",
+        "--offline-design",
+        "--mode",
+        "write"
+      ],
+      "cwd": "."
+    },
+    "tia-v21-plc": {
+      "command": "python.exe",
+      "args": [
+        "-u",
+        "./scripts/start_mcp.py"
+      ],
+      "cwd": "."
+    }
+  }
+}

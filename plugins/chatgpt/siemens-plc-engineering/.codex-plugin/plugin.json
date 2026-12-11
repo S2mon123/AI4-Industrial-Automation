@@ -1,0 +1,23 @@
+{
+  "name": "siemens-plc-engineering",
+  "version": "2.1.0",
+  "description": "TIA Portal V21 offline PLC design and maintenance through local Openness.",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Siemens TIA PLC",
+    "shortDescription": "TIA Portal V21 梯形图生成、PLC 标签和离线工程编译。",
+    "category": "Engineering",
+    "developerName": "S2mon123"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "author": {
+    "name": "S2mon123"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true
+    }
+  }
+}

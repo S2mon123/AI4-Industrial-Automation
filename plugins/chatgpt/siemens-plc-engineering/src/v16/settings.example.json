@@ -1,0 +1,8 @@
+{
+  "api_dir": "C:/Program Files/Siemens/Automation/Portal V16/PublicAPI/V16",
+  "native_host": "C:/path/to/local/v16/SiemensV16NativeHost.exe",
+  "workspace_root": "C:/path/to/local/v16-offline-projects",
+  "cpu_type": "OrderNumber:6ES7 214-1AG40-0XB0/V4.2",
+  "with_ui": false,
+  "allow_demo_authoring": false
+}

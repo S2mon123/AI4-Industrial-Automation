@@ -1,0 +1,11 @@
+- insert:
+    - id: mcp-siemens-upper-computer
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: siemens_upper_computer
+        transport: stdio
+        command: '<安装 MCP 依赖的 Python 目录>\python.exe'
+        args: ['-u', '<插件目录>\src\server.py', '--profile', '<本机项目配置 JSON>']
+        cwd: '<插件目录>'
+        toolCallTimeoutMs: 120000
+        failOnStartupError: false

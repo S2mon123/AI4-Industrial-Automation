@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "fields": [
+    {
+      "name": "DeviceReady",
+      "offset": 10,
+      "type": "bit",
+      "bit": 0
+    },
+    {
+      "name": "DeviceFault",
+      "offset": 10,
+      "type": "bit",
+      "bit": 1
+    },
+    {
+      "name": "MeasuredValue",
+      "offset": 11,
+      "type": "i16",
+      "scale": 0.1
+    },
+    {
+      "name": "RequestCode",
+      "offset": 12,
+      "type": "u16",
+      "access": "request",
+      "allowed_values": [
+        4
+      ]
+    },
+    {
+      "name": "Completion",
+      "offset": 13,
+      "type": "u16",
+      "access": "clear_only",
+      "labels": {
+        "0": "Idle",
+        "1": "Complete"
+      }
+    }
+  ],
+  "groups": {
+    "status": [
+      "DeviceReady",
+      "DeviceFault",
+      "MeasuredValue"
+    ],
+    "commands": [
+      "RequestCode",
+      "Completion"
+    ]
+  },
+  "s7_inputs": [
+    {
+      "name": "InputA",
+      "byte_offset": 0,
+      "bit": 0,
+      "active_high": true
+    },
+    {
+      "name": "InputB",
+      "byte_offset": 0,
+      "bit": 1,
+      "active_high": false
+    }
+  ]
+}
