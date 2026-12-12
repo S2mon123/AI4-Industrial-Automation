@@ -1,4 +1,0 @@
-interface:
-  display_name: "TIA V21 梯形图设计"
-  short_description: "从口述需求设计、生成并验收可编辑的 PLC 梯形图"
-  default_prompt: "用 $siemens-v21-lad-design 设计 PLC 程序，输出可编辑逻辑、编译工程和验证结果。"

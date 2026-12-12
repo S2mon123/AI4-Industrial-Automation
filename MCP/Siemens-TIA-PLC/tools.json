@@ -1,0 +1,673 @@
+[
+  {
+    "description": "Create editable logic from a previously captured offline baseline.",
+    "inputSchema": {
+      "properties": {
+        "manifestPath": {
+          "type": "string"
+        },
+        "planPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifestPath",
+        "planPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_analyze_logic_plan"
+  },
+  {
+    "description": "Read block declaration sections and member types.",
+    "inputSchema": {
+      "properties": {
+        "blockPath": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "blockPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_block_interface"
+  },
+  {
+    "description": "Build an offline AP21 and compile the authored ladder design.",
+    "inputSchema": {
+      "properties": {
+        "designPath": {
+          "type": "string"
+        },
+        "outputDirectory": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "designPath",
+        "outputDirectory"
+      ],
+      "type": "object"
+    },
+    "name": "plc_build_lad_design"
+  },
+  {
+    "description": "Build and verify a PLC from a graph-based logic plan.",
+    "inputSchema": {
+      "properties": {
+        "outputDirectory": {
+          "type": "string"
+        },
+        "planPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "planPath",
+        "outputDirectory"
+      ],
+      "type": "object"
+    },
+    "name": "plc_build_logic_plan"
+  },
+  {
+    "description": "Capture an offline AP21 baseline into a new local directory.",
+    "inputSchema": {
+      "properties": {
+        "outputDirectory": {
+          "type": "string"
+        },
+        "plc": {
+          "type": "string"
+        },
+        "referenceProject": {
+          "type": "string"
+        },
+        "station": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "referenceProject",
+        "plc",
+        "station",
+        "outputDirectory"
+      ],
+      "type": "object"
+    },
+    "name": "plc_capture_rebuild_baseline"
+  },
+  {
+    "description": "Check a PLC design plan and its verification scenarios.",
+    "inputSchema": {
+      "properties": {
+        "designPath": {
+          "type": "string"
+        },
+        "outputDirectory": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "designPath",
+        "outputDirectory"
+      ],
+      "type": "object"
+    },
+    "name": "plc_check_lad_design"
+  },
+  {
+    "description": "Compile the selected PLC software.",
+    "inputSchema": {
+      "properties": {
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "plc_compile"
+  },
+  {
+    "description": "Compile one PLC block in the selected offline project.",
+    "inputSchema": {
+      "properties": {
+        "blockPath": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "blockPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_compile_block"
+  },
+  {
+    "description": "Create a PLC tag with its address and data type.",
+    "inputSchema": {
+      "properties": {
+        "dataType": {
+          "type": "string"
+        },
+        "logicalAddress": {
+          "default": "",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tagTablePath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tagTablePath",
+        "name",
+        "dataType"
+      ],
+      "type": "object"
+    },
+    "name": "plc_create_tag"
+  },
+  {
+    "description": "Delete one selected PLC tag.",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tagTablePath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tagTablePath",
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "plc_delete_tag"
+  },
+  {
+    "description": "Export a PLC block as SIMATIC SD documents.",
+    "inputSchema": {
+      "properties": {
+        "blockPath": {
+          "type": "string"
+        },
+        "exportPath": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "blockPath",
+        "exportPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_export_block_documents"
+  },
+  {
+    "description": "Export a PLC block as a textual Siemens source.",
+    "inputSchema": {
+      "properties": {
+        "blockPath": {
+          "type": "string"
+        },
+        "exportPath": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "blockPath",
+        "exportPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_export_block_source"
+  },
+  {
+    "description": "Export a PLC block to native XML.",
+    "inputSchema": {
+      "properties": {
+        "blockPath": {
+          "type": "string"
+        },
+        "exportPath": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "blockPath",
+        "exportPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_export_block_xml"
+  },
+  {
+    "description": "Export one PLC tag table.",
+    "inputSchema": {
+      "properties": {
+        "exportPath": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tagTablePath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tagTablePath",
+        "exportPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_export_tag_table"
+  },
+  {
+    "description": "Report V21 SDK and available Portal sessions.",
+    "inputSchema": {
+      "properties": {},
+      "type": "object"
+    },
+    "name": "plc_health"
+  },
+  {
+    "description": "Generate blocks from a Siemens source or import a SIMATIC SD document.",
+    "inputSchema": {
+      "properties": {
+        "groupPath": {
+          "type": "string"
+        },
+        "importPath": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "groupPath",
+        "importPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_import_block_source"
+  },
+  {
+    "description": "Import or replace a block from native XML.",
+    "inputSchema": {
+      "properties": {
+        "groupPath": {
+          "type": "string"
+        },
+        "importPath": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "groupPath",
+        "importPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_import_block_xml"
+  },
+  {
+    "description": "Import a native PLC tag-table file into the current PLC.",
+    "inputSchema": {
+      "properties": {
+        "importPath": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "importPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_import_tag_table"
+  },
+  {
+    "description": "Compile and verify an offline ladder project.",
+    "inputSchema": {
+      "properties": {
+        "outputDirectory": {
+          "type": "string"
+        },
+        "planPath": {
+          "type": "string"
+        },
+        "seedProject": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "planPath",
+        "outputDirectory"
+      ],
+      "type": "object"
+    },
+    "name": "plc_lad_build_offline"
+  },
+  {
+    "description": "Read commissioned project topology from the offline engineering model.",
+    "inputSchema": {
+      "properties": {
+        "projectPath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "plc_lad_inspect_topology"
+  },
+  {
+    "description": "Render the ladder plan to local SIMATIC SD files.",
+    "inputSchema": {
+      "properties": {
+        "outputDirectory": {
+          "type": "string"
+        },
+        "planPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "planPath",
+        "outputDirectory"
+      ],
+      "type": "object"
+    },
+    "name": "plc_lad_render_plan"
+  },
+  {
+    "description": "List blocks with group path, number and language.",
+    "inputSchema": {
+      "properties": {
+        "groupPath": {
+          "default": "",
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "plc_list_blocks"
+  },
+  {
+    "description": "Read PLC tags and their declarative addresses.",
+    "inputSchema": {
+      "properties": {
+        "namePattern": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tagTablePath": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "name": "plc_list_tags"
+  },
+  {
+    "description": "Rebuild an offline PLC and compile its blocks.",
+    "inputSchema": {
+      "properties": {
+        "manifestPath": {
+          "type": "string"
+        },
+        "outputDirectory": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifestPath",
+        "outputDirectory"
+      ],
+      "type": "object"
+    },
+    "name": "plc_rebuild_blank"
+  },
+  {
+    "description": "Populate the specified empty, saved AP21 in an open TIA instance.",
+    "inputSchema": {
+      "properties": {
+        "manifestPath": {
+          "type": "string"
+        },
+        "outputDirectory": {
+          "type": "string"
+        },
+        "portalId": {
+          "type": "integer"
+        },
+        "projectPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "manifestPath",
+        "outputDirectory",
+        "portalId",
+        "projectPath"
+      ],
+      "type": "object"
+    },
+    "name": "plc_rebuild_open_project"
+  },
+  {
+    "description": "Save the selected TIA engineering project.",
+    "inputSchema": {
+      "properties": {
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "plc_save_project"
+  },
+  {
+    "description": "List PLC program, data type and tag table counts.",
+    "inputSchema": {
+      "properties": {
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "plc_software_summary"
+  },
+  {
+    "description": "Update the supplied fields of a PLC tag.",
+    "inputSchema": {
+      "properties": {
+        "dataType": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "logicalAddress": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "newName": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tagTablePath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tagTablePath",
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "plc_update_tag"
+  },
+  {
+    "description": "Find blocks referencing a PLC symbol or block name.",
+    "inputSchema": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "name": "plc_where_used"
+  }
+]

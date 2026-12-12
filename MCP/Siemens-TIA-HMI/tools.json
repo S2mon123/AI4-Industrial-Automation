@@ -1,0 +1,187 @@
+[
+  {
+    "description": "Compile one HMI in the exact open project.",
+    "inputSchema": {
+      "properties": {
+        "hmiName": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "portalId": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "projectPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "projectPath"
+      ],
+      "type": "object"
+    },
+    "name": "Hmi_Compile"
+  },
+  {
+    "description": "Export a classic screen, template, popup or global screen elements to SimaticML.",
+    "inputSchema": {
+      "properties": {
+        "exportPath": {
+          "type": "string"
+        },
+        "hmiName": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "portalId": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "exportPath"
+      ],
+      "type": "object"
+    },
+    "name": "Hmi_ExportScreen"
+  },
+  {
+    "description": "Export one HMI tag table for inspection.",
+    "inputSchema": {
+      "properties": {
+        "exportPath": {
+          "type": "string"
+        },
+        "hmiName": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "portalId": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tableName": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tableName",
+        "exportPath"
+      ],
+      "type": "object"
+    },
+    "name": "Hmi_ExportTagTable"
+  },
+  {
+    "description": "Import into a new isolated copy of the selected closed test project, compile and save the copy.",
+    "inputSchema": {
+      "properties": {
+        "hmiName": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "importPath": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "overwrite": {
+          "default": false,
+          "type": "boolean"
+        },
+        "portalId": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "projectPath": {
+          "type": "string"
+        },
+        "screenFolder": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "importPath",
+        "projectPath"
+      ],
+      "type": "object"
+    },
+    "name": "Hmi_ImportScreen"
+  },
+  {
+    "description": "List classic HMI targets, screens, templates, popups and tag tables.",
+    "inputSchema": {
+      "properties": {
+        "portalId": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "Hmi_List"
+  },
+  {
+    "description": "Compile and save a fresh isolated copy of the selected closed test project.",
+    "inputSchema": {
+      "properties": {
+        "portalId": {
+          "default": null,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "projectPath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "projectPath"
+      ],
+      "type": "object"
+    },
+    "name": "Hmi_SaveProject"
+  }
+]

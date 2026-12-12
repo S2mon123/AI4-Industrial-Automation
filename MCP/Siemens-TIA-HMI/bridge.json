@@ -1,0 +1,283 @@
+{
+  "executable": "TiaHmiMcp.exe",
+  "packages": {
+    "Microsoft.Bcl.AsyncInterfaces.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Bcl.AsyncInterfaces/10.0.10"
+    },
+    "Microsoft.Bcl.Memory.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Bcl.Memory/10.0.10"
+    },
+    "Microsoft.Extensions.AI.Abstractions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.AI.Abstractions/10.8.3"
+    },
+    "Microsoft.Extensions.Caching.Abstractions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Caching.Abstractions/10.0.10"
+    },
+    "Microsoft.Extensions.Configuration.Abstractions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Configuration.Abstractions/10.0.10"
+    },
+    "Microsoft.Extensions.Configuration.Binder.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Configuration.Binder/10.0.10"
+    },
+    "Microsoft.Extensions.Configuration.CommandLine.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Configuration.CommandLine/10.0.10"
+    },
+    "Microsoft.Extensions.Configuration.EnvironmentVariables.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Configuration.EnvironmentVariables/10.0.10"
+    },
+    "Microsoft.Extensions.Configuration.FileExtensions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Configuration.FileExtensions/10.0.10"
+    },
+    "Microsoft.Extensions.Configuration.Json.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Configuration.Json/10.0.10"
+    },
+    "Microsoft.Extensions.Configuration.UserSecrets.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Configuration.UserSecrets/10.0.10"
+    },
+    "Microsoft.Extensions.Configuration.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Configuration/10.0.10"
+    },
+    "Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.10"
+    },
+    "Microsoft.Extensions.DependencyInjection.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.DependencyInjection/10.0.10"
+    },
+    "Microsoft.Extensions.Diagnostics.Abstractions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Diagnostics.Abstractions/10.0.10"
+    },
+    "Microsoft.Extensions.Diagnostics.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Diagnostics/10.0.10"
+    },
+    "Microsoft.Extensions.FileProviders.Abstractions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.FileProviders.Abstractions/10.0.10"
+    },
+    "Microsoft.Extensions.FileProviders.Physical.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.FileProviders.Physical/10.0.10"
+    },
+    "Microsoft.Extensions.FileSystemGlobbing.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.FileSystemGlobbing/10.0.10"
+    },
+    "Microsoft.Extensions.Hosting.Abstractions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Hosting.Abstractions/10.0.10"
+    },
+    "Microsoft.Extensions.Hosting.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Hosting/10.0.10"
+    },
+    "Microsoft.Extensions.Logging.Abstractions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Logging.Abstractions/10.0.10"
+    },
+    "Microsoft.Extensions.Logging.Configuration.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Logging.Configuration/10.0.10"
+    },
+    "Microsoft.Extensions.Logging.Console.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Logging.Console/10.0.10"
+    },
+    "Microsoft.Extensions.Logging.Debug.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Logging.Debug/10.0.10"
+    },
+    "Microsoft.Extensions.Logging.EventLog.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Logging.EventLog/10.0.10"
+    },
+    "Microsoft.Extensions.Logging.EventSource.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Logging.EventSource/10.0.10"
+    },
+    "Microsoft.Extensions.Logging.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Logging/10.0.10"
+    },
+    "Microsoft.Extensions.Options.ConfigurationExtensions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Options.ConfigurationExtensions/10.0.10"
+    },
+    "Microsoft.Extensions.Options.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Options/10.0.10"
+    },
+    "Microsoft.Extensions.Primitives.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "Microsoft.Extensions.Primitives/10.0.10"
+    },
+    "ModelContextProtocol.Core.dll": {
+      "copyright": "\u00a9 Model Context Protocol a Series of LF Projects, LLC.",
+      "license": "Apache-2.0",
+      "package": "ModelContextProtocol.Core/2.2.0"
+    },
+    "ModelContextProtocol.dll": {
+      "copyright": "\u00a9 Model Context Protocol a Series of LF Projects, LLC.",
+      "license": "Apache-2.0",
+      "package": "ModelContextProtocol/2.2.0"
+    },
+    "System.Buffers.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Buffers/4.6.1"
+    },
+    "System.Collections.Immutable.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Collections.Immutable/10.0.10"
+    },
+    "System.Diagnostics.DiagnosticSource.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Diagnostics.DiagnosticSource/10.0.10"
+    },
+    "System.IO.Pipelines.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.IO.Pipelines/10.0.10"
+    },
+    "System.Memory.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Memory/4.6.3"
+    },
+    "System.Net.ServerSentEvents.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Net.ServerSentEvents/10.0.10"
+    },
+    "System.Numerics.Vectors.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Numerics.Vectors/4.6.1"
+    },
+    "System.Runtime.CompilerServices.Unsafe.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Runtime.CompilerServices.Unsafe/6.1.2"
+    },
+    "System.Text.Encodings.Web.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Text.Encodings.Web/10.0.10"
+    },
+    "System.Text.Json.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Text.Json/10.0.10"
+    },
+    "System.Threading.Channels.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Threading.Channels/10.0.10"
+    },
+    "System.Threading.Tasks.Extensions.dll": {
+      "copyright": "\u00a9 Microsoft Corporation. All rights reserved.",
+      "license": "MIT",
+      "package": "System.Threading.Tasks.Extensions/4.6.3"
+    }
+  },
+  "platform": "win-x64/net48",
+  "sha256": {
+    "Microsoft.Bcl.AsyncInterfaces.dll": "55cfbfc03d586c6d306abedd92a01478e289dfe279be46224ffba805e1e5d7f4",
+    "Microsoft.Bcl.Memory.dll": "4d7eac59102118b600b500d313565b0d08f34d224f03f4ad7fd6949c62b666fe",
+    "Microsoft.Extensions.AI.Abstractions.dll": "793ac475c5cb0dc6b2999717a167d7f31c3c7987fe8bf6ef09d1238608d36203",
+    "Microsoft.Extensions.Caching.Abstractions.dll": "4467d8daab3837daeb8ab267a984af367ef6dde635910c771e039eb7fd6d8645",
+    "Microsoft.Extensions.Configuration.Abstractions.dll": "ebce8c93283552aa92cf25f40cbbf687c6cac0bb9c2ab4328fc118e3c5e0738a",
+    "Microsoft.Extensions.Configuration.Binder.dll": "08ca40ac2b2d5de8f96333742a0bbbf33d6fc7d747bd804228192fa639d65e6f",
+    "Microsoft.Extensions.Configuration.CommandLine.dll": "48695a7a5d6d5e649086661819e528d39b28b3d6f6b5a2cf0656a4ec0f30f191",
+    "Microsoft.Extensions.Configuration.EnvironmentVariables.dll": "dd8f6b80f3d3067a35d6a5f5dfcb75203984b805c595fe9cb2716c269f907a8e",
+    "Microsoft.Extensions.Configuration.FileExtensions.dll": "eb7d23a872af34bd3314d0c63984e8361fe039aa0391f80cd9cb938522b8e056",
+    "Microsoft.Extensions.Configuration.Json.dll": "19c8118c54ab23cf2fdf87458b3909b0207e9059eea9dc23771900c41c402487",
+    "Microsoft.Extensions.Configuration.UserSecrets.dll": "46c413ff98d1cc8f4096b6197c75ab75fcf63ee954acd6d0fbe76ecfb1606122",
+    "Microsoft.Extensions.Configuration.dll": "4249edf0a6be2952fe6820df227fcead90b1a235d6747c9f8df48ac2c3bcfa69",
+    "Microsoft.Extensions.DependencyInjection.Abstractions.dll": "9b964e1c7e1c8545086aef0669cea96e2f8d14776f00f492c173d8249f5c8ec5",
+    "Microsoft.Extensions.DependencyInjection.dll": "0a57b2b14ae8d3af5a3673171a3f7e47026a7c1a4b95ee8ef8669cbc1b15a64c",
+    "Microsoft.Extensions.Diagnostics.Abstractions.dll": "45d43e0cb7faa6736620eb9f2f79a4022fa0bcc5ef357fd5b54f920a42bd8c56",
+    "Microsoft.Extensions.Diagnostics.dll": "012f66dec3213af85b6dea3990800a4e372ad49d79660ebefa521774757c1c1d",
+    "Microsoft.Extensions.FileProviders.Abstractions.dll": "4fcbdc9aca796242254428b1c65a94d9079af3483f70ceb9b68618fa889e131b",
+    "Microsoft.Extensions.FileProviders.Physical.dll": "c55674cb9360fce9f9a91e7da607ce597ce9ad71406b349818f1c9cadd77a504",
+    "Microsoft.Extensions.FileSystemGlobbing.dll": "8f3a9f0f6ebb9862989813dbc7cd319a71c5841e9b1f32a2d98fe8e9b04ffa6d",
+    "Microsoft.Extensions.Hosting.Abstractions.dll": "92d904208b16a9bf6a2b593e3e2d09212c1ef81d4be2c2477a0aed09654c1989",
+    "Microsoft.Extensions.Hosting.dll": "8a36eed482f9ee013679c2cd59ea2b4c8b84177e4e6337ceb514ac71aa785a5e",
+    "Microsoft.Extensions.Logging.Abstractions.dll": "84f9258240c821785a9482c2bcd0a3390688b02508f40dfb8a8da473bec9c830",
+    "Microsoft.Extensions.Logging.Configuration.dll": "84eae4d25f146c3d18153da55c1cc954468a9a8fed2e36594787826eb9a55124",
+    "Microsoft.Extensions.Logging.Console.dll": "2efe4136ac841bac9cbdd79dc2c8140f952de0003002e668cf60447bbc96f935",
+    "Microsoft.Extensions.Logging.Debug.dll": "725c322effdddc198073603ff70fd7f2e74a6044517449780a583b5259cc07e0",
+    "Microsoft.Extensions.Logging.EventLog.dll": "8e866d539674ca7836ac2259fb16210c95379047486fd7ef5d7dd6785537c9e6",
+    "Microsoft.Extensions.Logging.EventSource.dll": "bee203f381f8430547044baa5469ec57fe6257dc5804d848617ba038d32b6f51",
+    "Microsoft.Extensions.Logging.dll": "11318c3061a98008d4f7200f21d749582082925ef71ccb28db30e326fd1f3f5b",
+    "Microsoft.Extensions.Options.ConfigurationExtensions.dll": "a5d50b61a32892781a67fa56f4cf99305cea6a8244c471f62f71b4ee97be4299",
+    "Microsoft.Extensions.Options.dll": "1775f48648796f1695d803914a7e601c7a0633ec1fe9903ad8d80a130f80a7dd",
+    "Microsoft.Extensions.Primitives.dll": "fa32dea4673689459fc927497c6cdebe2aa39bfb1ceb408a71ea455bde89f20c",
+    "ModelContextProtocol.Core.dll": "837c944d50a399f38d38cde978949895d74e68a069c65911a0282de6ee39bc49",
+    "ModelContextProtocol.dll": "36ee55408714e206427e8715654f74e3097f4c80519cd4f6ee5a88e936eecdc5",
+    "NOTICES.txt": "2cf7dd50484e69ae4fce038ce764f48cdf1b7c00d83b5acae6b2b6187e3df9e2",
+    "System.Buffers.dll": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
+    "System.Collections.Immutable.dll": "dc9713cf707d99589f557309c51acd3ea6cf478dc615e9655041930a82fd1e4e",
+    "System.Diagnostics.DiagnosticSource.dll": "e91a385abe4d0fc08b8a217c1816e8635d71229373ed84807ddab11c57d9fc9e",
+    "System.IO.Pipelines.dll": "9b6c5f899da2a60807485a3f8afbcac3d15eedee49e4ca743e9c50b7d4e9f7a5",
+    "System.Memory.dll": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d",
+    "System.Net.ServerSentEvents.dll": "89da5e12dff91d47dd4a2961fef3828bf27748e5b503a85e814e95bab6a4ae92",
+    "System.Numerics.Vectors.dll": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9",
+    "System.Runtime.CompilerServices.Unsafe.dll": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf",
+    "System.Text.Encodings.Web.dll": "30a8f491ec3d805f62e40b90c1873310e7f8dbbcd07a37af6cbc17579907012b",
+    "System.Text.Json.dll": "aee8670c46b8eb79970a088e24df589ad7584b678c55eb0690e0aa60d52df583",
+    "System.Threading.Channels.dll": "ed7bdfaa329d75957352e68a9e003de7b1b17cf91dcf40325c2f63714a04cadc",
+    "System.Threading.Tasks.Extensions.dll": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca",
+    "TiaHmiMcp.exe": "71b806b77e4537d3e5148f2eaaa623b6370f9c0900d0bbb262197fd883cd84b1",
+    "TiaHmiMcp.exe.config": "b4d803358fcaf6114cd371def044dff337de57bdc10ce2a15424a3a148173da4"
+  },
+  "tools_sha256": "4fc95f5acfe8f8ca6ce96ea96bb6c022def1c34af263bc5115be71c4cd1d0c1b",
+  "version": "2.2.0"
+}

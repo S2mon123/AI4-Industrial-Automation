@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.dll binary
+*.exe binary
+**/prebuilt/** -text whitespace=cr-at-eol
+**/prebuilt/NOTICES.txt -text whitespace=cr-at-eol,-blank-at-eof
