@@ -1,0 +1,124 @@
+{
+  "category": {
+    "id": "IA",
+    "zh-CN": "工业自动化",
+    "en": "Industrial Automation"
+  },
+  "modules": [
+    {
+      "id": "siemens-tia-plc",
+      "directory": "MCP/Siemens-TIA-PLC",
+      "version": "2.2.0",
+      "name": {
+        "zh-CN": "西门子博途 PLC",
+        "en": "Siemens TIA PLC"
+      },
+      "description": {
+        "zh-CN": "设计、校验并在离线工程中生成可编辑梯形图。",
+        "en": "Design and verify editable ladder programs in offline projects."
+      },
+      "platform": "win-x64",
+      "support": "V21 / STEP 7",
+      "python": "3.12",
+      "transport": "stdio",
+      "argv": [
+        "{python}",
+        "-u",
+        "{module}/start_mcp.py"
+      ],
+      "cwd": "{module}",
+      "requirements": "requirements.txt",
+      "skill": "SKILL.md",
+      "icon": "icon.svg",
+      "health": "plc_bridge_health",
+      "prompts": [
+        "请检查示例 direction-design.json 的逻辑并列出互锁条件，报告放到新目录。",
+        "读取已打开测试工程的 PLC 块和变量表，说明每个输出的写入者。"
+      ],
+      "bridge": "prebuilt/SiemensPlcMcp.exe",
+      "sha256": "3ef4aba68e6e2ec8f145f06361718df20fe36b39d628f3becf0c647fe8a5aee1",
+      "manifest": "bridge.json",
+      "environment": [
+        "SIEMENS_TIA_V21_ROOT",
+        "TiaPortalLocation",
+        "SIEMENS_PLC_MODE",
+        "SIEMENS_PLC_TEST_PROJECT",
+        "SIEMENS_PLC_PLAN_PYTHON"
+      ]
+    },
+    {
+      "id": "siemens-tia-hmi",
+      "directory": "MCP/Siemens-TIA-HMI",
+      "version": "2.2.0",
+      "name": {
+        "zh-CN": "西门子博途 HMI",
+        "en": "Siemens TIA HMI"
+      },
+      "description": {
+        "zh-CN": "检查经典面板画面、变量绑定并在副本上验证编辑。",
+        "en": "Inspect Classic HMI screens and bindings and verify edits on isolated copies."
+      },
+      "platform": "win-x64",
+      "support": "V21 / WinCC Classic",
+      "python": "3.12",
+      "transport": "stdio",
+      "argv": [
+        "{python}",
+        "-u",
+        "{module}/start_mcp.py"
+      ],
+      "cwd": "{module}",
+      "requirements": "requirements.txt",
+      "skill": "SKILL.md",
+      "icon": "icon.svg",
+      "health": "hmi_bridge_health",
+      "prompts": [
+        "列出指定测试工程的经典面板、画面和变量表，不保存。",
+        "导出指定画面到新文件，核对点表并生成布局预览。"
+      ],
+      "bridge": "prebuilt/TiaHmiMcp.exe",
+      "sha256": "71b806b77e4537d3e5148f2eaaa623b6370f9c0900d0bbb262197fd883cd84b1",
+      "manifest": "bridge.json",
+      "environment": [
+        "SIEMENS_TIA_V21_ROOT",
+        "TiaPortalLocation",
+        "SIEMENS_HMI_TEST_PROJECT"
+      ]
+    },
+    {
+      "id": "siemens-upper-computer",
+      "directory": "MCP/Siemens-Upper-Computer",
+      "version": "2.2.0",
+      "name": {
+        "zh-CN": "上位机（Visual Studio）",
+        "en": "Upper Computer (Visual Studio)"
+      },
+      "description": {
+        "zh-CN": "校验 Modbus TCP 点表、解码快照并生成 WinForms 模板。",
+        "en": "Validate Modbus TCP maps, decode snapshots and generate WinForms starters."
+      },
+      "platform": "win-x64",
+      "support": "Python 3.12 / .NET 10 WinForms",
+      "python": "3.12",
+      "transport": "stdio",
+      "argv": [
+        "{python}",
+        "-u",
+        "{module}/src/server.py"
+      ],
+      "cwd": "{module}",
+      "requirements": "requirements.txt",
+      "skill": "SKILL.md",
+      "icon": "icon.svg",
+      "health": "upper_health",
+      "prompts": [
+        "检查开发环境并说明编译桌面模板还缺什么。",
+        "在新目录生成模拟监视界面，检查断线和过期状态，不连接设备。"
+      ],
+      "environment": [
+        "SIEMENS_UPPER_PROFILE",
+        "SIEMENS_UPPER_MODE"
+      ]
+    }
+  ]
+}

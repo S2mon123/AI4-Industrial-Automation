@@ -23,3 +23,9 @@ runtime/
 *.pfx
 *.userprefs
 .local/
+
+!MCP/Siemens-TIA-PLC/prebuilt/SiemensPlcMcp.exe
+!MCP/Siemens-TIA-HMI/prebuilt/TiaHmiMcp.exe
+!MCP/Siemens-TIA-*/prebuilt/Microsoft.*.dll
+!MCP/Siemens-TIA-*/prebuilt/ModelContextProtocol*.dll
+!MCP/Siemens-TIA-*/prebuilt/System.*.dll

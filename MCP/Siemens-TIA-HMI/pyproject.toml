@@ -1,0 +1,15 @@
+[project]
+name = "siemens-tia-hmi"
+version = "2.2.0"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = []
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.engiaxis]
+entry = "start_mcp.py"
+health = "hmi_bridge_health"

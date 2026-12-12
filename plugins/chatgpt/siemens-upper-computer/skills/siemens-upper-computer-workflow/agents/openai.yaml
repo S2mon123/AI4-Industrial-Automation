@@ -1,4 +1,0 @@
-interface:
-  display_name: "西门子上位机开发与联调"
-  short_description: "核对 PLC 与上位机数据、界面绑定和离线构建"
-  default_prompt: "使用 $siemens-upper-computer-workflow 找到上位机源码与发布件，核对点表及界面刷新。"
