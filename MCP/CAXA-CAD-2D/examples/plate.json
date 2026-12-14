@@ -1,0 +1,272 @@
+{
+  "title": "\u5b54\u677f / \u5e03\u5b54\u590d\u6838",
+  "sheets": [
+    {
+      "id": "S1",
+      "entities": [
+        {
+          "id": "plate",
+          "type": "rectangle",
+          "points": [
+            [
+              138.0,
+              113.5
+            ],
+            [
+              298.0,
+              203.5
+            ]
+          ]
+        },
+        {
+          "id": "H0_0",
+          "type": "circle",
+          "points": [
+            [
+              153.0,
+              128.5
+            ]
+          ],
+          "radius": 5.0
+        },
+        {
+          "id": "H0_1",
+          "type": "circle",
+          "points": [
+            [
+              153.0,
+              188.5
+            ]
+          ],
+          "radius": 5.0
+        },
+        {
+          "id": "H1_0",
+          "type": "circle",
+          "points": [
+            [
+              218.0,
+              128.5
+            ]
+          ],
+          "radius": 5.0
+        },
+        {
+          "id": "H1_1",
+          "type": "circle",
+          "points": [
+            [
+              218.0,
+              188.5
+            ]
+          ],
+          "radius": 5.0
+        },
+        {
+          "id": "H2_0",
+          "type": "circle",
+          "points": [
+            [
+              283.0,
+              128.5
+            ]
+          ],
+          "radius": 5.0
+        },
+        {
+          "id": "H2_1",
+          "type": "circle",
+          "points": [
+            [
+              283.0,
+              188.5
+            ]
+          ],
+          "radius": 5.0
+        },
+        {
+          "id": "CX0",
+          "type": "line",
+          "points": [
+            [
+              153.0,
+              110.5
+            ],
+            [
+              153.0,
+              206.5
+            ]
+          ],
+          "layer": "CENTER"
+        },
+        {
+          "id": "CX1",
+          "type": "line",
+          "points": [
+            [
+              218.0,
+              110.5
+            ],
+            [
+              218.0,
+              206.5
+            ]
+          ],
+          "layer": "CENTER"
+        },
+        {
+          "id": "CX2",
+          "type": "line",
+          "points": [
+            [
+              283.0,
+              110.5
+            ],
+            [
+              283.0,
+              206.5
+            ]
+          ],
+          "layer": "CENTER"
+        },
+        {
+          "id": "CY0",
+          "type": "line",
+          "points": [
+            [
+              135.0,
+              128.5
+            ],
+            [
+              301.0,
+              128.5
+            ]
+          ],
+          "layer": "CENTER"
+        },
+        {
+          "id": "CY1",
+          "type": "line",
+          "points": [
+            [
+              135.0,
+              188.5
+            ],
+            [
+              301.0,
+              188.5
+            ]
+          ],
+          "layer": "CENTER"
+        },
+        {
+          "id": "pitch0",
+          "type": "aligned",
+          "points": [
+            [
+              138.0,
+              203.5
+            ],
+            [
+              153.0,
+              203.5
+            ]
+          ],
+          "layer": "DIM"
+        },
+        {
+          "id": "pitch1",
+          "type": "aligned",
+          "points": [
+            [
+              153.0,
+              203.5
+            ],
+            [
+              218.0,
+              203.5
+            ]
+          ],
+          "layer": "DIM"
+        },
+        {
+          "id": "pitch2",
+          "type": "aligned",
+          "points": [
+            [
+              298.0,
+              113.5
+            ],
+            [
+              298.0,
+              128.5
+            ]
+          ],
+          "layer": "DIM",
+          "offset": -14.0
+        },
+        {
+          "id": "pitch3",
+          "type": "aligned",
+          "points": [
+            [
+              298.0,
+              128.5
+            ],
+            [
+              298.0,
+              188.5
+            ]
+          ],
+          "layer": "DIM",
+          "offset": -14.0
+        },
+        {
+          "id": "width",
+          "type": "aligned",
+          "points": [
+            [
+              138.0,
+              113.5
+            ],
+            [
+              298.0,
+              113.5
+            ]
+          ],
+          "layer": "DIM",
+          "offset": -16.0
+        },
+        {
+          "id": "height",
+          "type": "aligned",
+          "points": [
+            [
+              138.0,
+              113.5
+            ],
+            [
+              138.0,
+              203.5
+            ]
+          ],
+          "layer": "DIM",
+          "offset": 18.0
+        },
+        {
+          "id": "legend",
+          "type": "text",
+          "points": [
+            [
+              138.0,
+              227.5
+            ]
+          ],
+          "layer": "NOTE",
+          "text": "6 x DIA 10   PITCH 65.000 x 60.000   EDGE 15",
+          "height": 3.0
+        }
+      ]
+    }
+  ]
+}

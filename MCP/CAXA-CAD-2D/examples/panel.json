@@ -1,0 +1,183 @@
+{
+  "title": "控制柜元件布置 / 复核样图",
+  "blocks": [
+    {
+      "name": "RELAY",
+      "geometry": [
+        {
+          "id": "body",
+          "type": "rectangle",
+          "points": [
+            [
+              -14,
+              -9
+            ],
+            [
+              14,
+              9
+            ]
+          ]
+        },
+        {
+          "id": "left",
+          "type": "line",
+          "points": [
+            [
+              -24,
+              0
+            ],
+            [
+              -14,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "right",
+          "type": "line",
+          "points": [
+            [
+              14,
+              0
+            ],
+            [
+              24,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "diag",
+          "type": "line",
+          "points": [
+            [
+              -14,
+              -9
+            ],
+            [
+              14,
+              9
+            ]
+          ]
+        }
+      ],
+      "attributes": [
+        {
+          "tag": "TAG",
+          "position": [
+            -5,
+            12
+          ],
+          "default": "K?",
+          "height": 4
+        },
+        {
+          "tag": "MODEL",
+          "position": [
+            -12,
+            -16
+          ],
+          "default": "DEMO",
+          "height": 3
+        }
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "id": "S1",
+      "entities": [
+        {
+          "id": "panel",
+          "type": "rectangle",
+          "points": [
+            [
+              36,
+              68
+            ],
+            [
+              384,
+              248
+            ]
+          ]
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "alignment": "MIDDLE_CENTER",
+          "points": [
+            [
+              210,
+              225
+            ]
+          ],
+          "text": "继电器安装位置示意",
+          "height": 6
+        },
+        {
+          "id": "note",
+          "type": "text",
+          "alignment": "MIDDLE_CENTER",
+          "points": [
+            [
+              210,
+              89
+            ]
+          ],
+          "text": "示意图 / 型号与接线需复核",
+          "height": 3.5
+        }
+      ],
+      "inserts": [
+        {
+          "id": "K1",
+          "name": "RELAY",
+          "point": [
+            105,
+            160
+          ],
+          "values": {
+            "TAG": "K1",
+            "MODEL": "DEMO-01"
+          }
+        },
+        {
+          "id": "K2",
+          "name": "RELAY",
+          "point": [
+            175,
+            160
+          ],
+          "values": {
+            "TAG": "K2",
+            "MODEL": "DEMO-02"
+          }
+        },
+        {
+          "id": "K3",
+          "name": "RELAY",
+          "point": [
+            245,
+            160
+          ],
+          "values": {
+            "TAG": "K3",
+            "MODEL": "DEMO-03"
+          }
+        },
+        {
+          "id": "K4",
+          "name": "RELAY",
+          "point": [
+            315,
+            160
+          ],
+          "values": {
+            "TAG": "K4",
+            "MODEL": "DEMO-04"
+          }
+        }
+      ]
+    }
+  ]
+}
