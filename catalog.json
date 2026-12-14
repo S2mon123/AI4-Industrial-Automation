@@ -119,6 +119,42 @@
         "SIEMENS_UPPER_PROFILE",
         "SIEMENS_UPPER_MODE"
       ]
+    },
+    {
+      "id": "caxa-cad-2d",
+      "directory": "MCP/CAXA-CAD-2D",
+      "version": "0.4.0",
+      "name": {
+        "zh-CN": "CAXA 电子图板交换工具",
+        "en": "CAXA 2D Exchange"
+      },
+      "description": {
+        "zh-CN": "二维图纸校验、编辑与 DXF 交换",
+        "en": "Review, edit and export 2D DXF drawings"
+      },
+      "platform": "win-x64",
+      "support": "DXF_IMPORT; CRX unverified",
+      "python": "3.12",
+      "transport": "stdio",
+      "argv": [
+        "{python}",
+        "-u",
+        "{module}/server.py"
+      ],
+      "cwd": "{module}",
+      "requirements": "requirements.txt",
+      "skill": "SKILL.md",
+      "icon": "icon.svg",
+      "health": "caxa_health",
+      "prompts": [
+        "生成三列两行的孔板并核算净面积",
+        "预览两页端子示例，列出端子对应关系"
+      ],
+      "environment": [
+        "CAXA_MCP_WORKSPACE",
+        "CAXA_MCP_MODE",
+        "CAXA_INSTALL_ROOT"
+      ]
     }
   ]
 }

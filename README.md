@@ -1,12 +1,13 @@
 # AI4 Industrial Automation
 
-三个可单独拉取的工业自动化 MCP 源码目录。面向 Windows x64 和隔离 Python 3.12。这里交付的是连接器使用的组件；Suite 面板分类、五端注册、授权和市场发布由接入方完成。当前接入版本：2.2.0。
+可单独拉取的工业自动化 MCP 源码目录。面向 Windows x64 和隔离 Python 3.12。这里交付的是连接器使用的组件；Suite 面板分类、五端注册、授权和市场发布由接入方完成。当前接入版本：2.2.0。
 
 | 独立目录 | 相对入口 | 健康工具 | 默认工具数 |
 |---|---|---|---:|
 | [Siemens TIA PLC](MCP/Siemens-TIA-PLC/README.md) | `start_mcp.py` | `plc_bridge_health` | 30 |
 | [Siemens TIA HMI](MCP/Siemens-TIA-HMI/README.md) | `start_mcp.py` | `hmi_bridge_health` | 7 |
 | [上位机（Visual Studio）](MCP/Siemens-Upper-Computer/README.md) | `src/server.py` | `upper_health` | 9 |
+| [CAXA 电子图板交换工具](MCP/CAXA-CAD-2D/README.zh-CN.md) | `server.py` | `caxa_health` | 18 |
 
 ## 连接器接入
 
@@ -25,6 +26,6 @@
 
 ## 构建与验证
 
-见 [验收记录及复现步骤](VERIFICATION.zh-CN.md)。原 `plugins/chatgpt` 不在源码树重复维护。需要旧版独立插件布局时，执行 `python tools/bundle.py ../codex-compat.zip --codex`，在 ZIP 内生成旧的三个插件目录、独立清单和 Skill；宿主需使用已装依赖的 Python。该兼容包不用于 EngiAxis 拉取。源码包：`python tools/bundle.py ../source.zip`，只接受新输出文件。
+见 [验收记录及复现步骤](VERIFICATION.zh-CN.md)。原 `plugins/chatgpt` 不在源码树重复维护。需要旧版独立插件布局时，执行 `python tools/bundle.py ../codex-compat.zip --codex`，在 ZIP 内生成独立插件目录、独立清单和 Skill；宿主需使用已装依赖的 Python。该兼容包不用于 EngiAxis 拉取。源码包：`python tools/bundle.py ../source.zip`，只接受新输出文件。
 
 自有代码见 [MIT](LICENSE)。原生运行库的来源、版权及 SHA-256 见对应 `bridge.json` 与 `prebuilt/NOTICES.txt`。不包含 Siemens SDK、授权文件或实际工程。不依赖 EngiAxis 的私有源码。

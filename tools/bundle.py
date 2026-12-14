@@ -42,7 +42,9 @@ def check(root, item):
 
 def compat(root, dest, mods):
     market = {'name':'ai4-industrial-automation','interface':{'displayName':'AI4 Industrial Automation'},'plugins':[]}
-    for mod, name in zip(mods, ['siemens-plc-engineering','siemens-hmi-design','siemens-upper-computer'], strict=True):
+    aliases = {'siemens-tia-plc': 'siemens-plc-engineering', 'siemens-tia-hmi': 'siemens-hmi-design'}
+    for mod in mods:
+        name = aliases.get(mod['id'], mod['id'])
         path='plugins/chatgpt/'+name
         folder=shutil.copytree(root/mod['directory'],dest/path)
         skills=folder/'skills'/mod['id']
@@ -88,7 +90,11 @@ def main():
             (root/name).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(src,root/name)
         mods=json.loads((root/'catalog.json').read_bytes())['modules']
-        assert len(mods)==3
+        ids = {mod['id'] for mod in mods}
+        assert len(ids) == len(mods)
+        assert {'siemens-tia-plc', 'siemens-tia-hmi', 'siemens-upper-computer'} <= ids
+        folders = {p.parent.relative_to(root).as_posix() for p in root.glob('MCP/*/pyproject.toml')}
+        assert len(folders) == len(mods) and folders == {mod['directory'] for mod in mods}
         for mod in mods: check(root,mod)
         assert len({sha(p) for p in root.glob('MCP/*/tests/probe.py')})==1
         assert len({sha(p) for p in root.glob('MCP/*/start_mcp.py')})==1

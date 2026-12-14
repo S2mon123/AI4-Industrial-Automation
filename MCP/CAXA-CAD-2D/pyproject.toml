@@ -1,0 +1,15 @@
+[project]
+name = "caxa-cad-2d"
+version = "0.4.0"
+requires-python = ">=3.12,<3.13"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = []
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.engiaxis]
+entry = "server.py"
+health = "caxa_health"

@@ -1,0 +1,108 @@
+{
+  "title": "装配代号核对样例",
+  "sheets": [
+    {
+      "id": "MAIN",
+      "entities": [
+        {
+          "id": "base",
+          "type": "rectangle",
+          "points": [
+            [
+              60,
+              80
+            ],
+            [
+              240,
+              160
+            ]
+          ]
+        },
+        {
+          "id": "c0",
+          "type": "circle",
+          "points": [
+            [
+              90,
+              120
+            ]
+          ],
+          "radius": 12
+        },
+        {
+          "id": "l0",
+          "type": "line",
+          "points": [
+            [
+              90,
+              132
+            ],
+            [
+              90,
+              180
+            ]
+          ]
+        },
+        {
+          "id": "b0",
+          "type": "text",
+          "text": "P01",
+          "points": [
+            [
+              85,
+              182
+            ]
+          ]
+        },
+        {
+          "id": "c1",
+          "type": "circle",
+          "points": [
+            [
+              210,
+              120
+            ]
+          ],
+          "radius": 12
+        },
+        {
+          "id": "l1",
+          "type": "line",
+          "points": [
+            [
+              210,
+              132
+            ],
+            [
+              210,
+              180
+            ]
+          ]
+        },
+        {
+          "id": "b1",
+          "type": "text",
+          "text": "P01",
+          "points": [
+            [
+              205,
+              182
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "code": "P01",
+      "name": "定位套（示例）",
+      "material": "样例材料",
+      "qty": 2,
+      "balloons": [
+        "b0",
+        "b1"
+      ]
+    }
+  ]
+}

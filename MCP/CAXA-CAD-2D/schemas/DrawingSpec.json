@@ -1,0 +1,436 @@
+{
+  "$defs": {
+    "CrossLink": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "B",
+          "type": "string"
+        },
+        "start": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Start",
+          "type": "array"
+        },
+        "end": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "End",
+          "type": "array"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "start",
+        "end"
+      ],
+      "title": "CrossLink",
+      "type": "object"
+    },
+    "Device": {
+      "additionalProperties": false,
+      "properties": {
+        "tag": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Tag",
+          "type": "string"
+        },
+        "body": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Body",
+          "type": "string"
+        },
+        "ports": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Ports",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tag",
+        "body",
+        "ports"
+      ],
+      "title": "Device",
+      "type": "object"
+    },
+    "Entity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "line",
+            "circle",
+            "arc",
+            "polyline",
+            "rectangle",
+            "text",
+            "aligned",
+            "hatch",
+            "point"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "title": "Points",
+          "type": "array"
+        },
+        "layer": {
+          "default": "OUTLINE",
+          "pattern": "^[\\p{L}0-9_][\\p{L}0-9_. -]{0,63}$",
+          "title": "Layer",
+          "type": "string"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radius"
+        },
+        "angles": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Angles"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "height": {
+          "default": 4,
+          "exclusiveMinimum": 0,
+          "maximum": 50,
+          "title": "Height",
+          "type": "number"
+        },
+        "offset": {
+          "default": 12,
+          "maximum": 200,
+          "minimum": -200,
+          "title": "Offset",
+          "type": "number"
+        },
+        "closed": {
+          "default": false,
+          "title": "Closed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "points"
+      ],
+      "title": "Entity",
+      "type": "object"
+    },
+    "Net": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "terminals": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 128,
+          "minItems": 2,
+          "title": "Terminals",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "terminals"
+      ],
+      "title": "Net",
+      "type": "object"
+    },
+    "Part": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Code",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "material": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f]+$",
+          "title": "Material",
+          "type": "string"
+        },
+        "qty": {
+          "exclusiveMinimum": 0,
+          "title": "Qty",
+          "type": "integer"
+        },
+        "balloons": {
+          "items": {
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 2000,
+          "minItems": 1,
+          "title": "Balloons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "material",
+        "qty",
+        "balloons"
+      ],
+      "title": "Part",
+      "type": "object"
+    },
+    "Sheet": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "paper": {
+          "default": "A3",
+          "enum": [
+            "A0",
+            "A1",
+            "A2",
+            "A3",
+            "A4"
+          ],
+          "title": "Paper",
+          "type": "string"
+        },
+        "portrait": {
+          "default": false,
+          "title": "Portrait",
+          "type": "boolean"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "maxItems": 2000,
+          "minItems": 1,
+          "title": "Entities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "entities"
+      ],
+      "title": "Sheet",
+      "type": "object"
+    },
+    "Wiring": {
+      "additionalProperties": false,
+      "properties": {
+        "anchors": {
+          "additionalProperties": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxProperties": 2000,
+          "title": "Anchors",
+          "type": "object"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/CrossLink"
+          },
+          "maxItems": 500,
+          "title": "Links",
+          "type": "array"
+        }
+      },
+      "required": [
+        "anchors"
+      ],
+      "title": "Wiring",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "wiring": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Wiring"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "version": {
+      "const": "1",
+      "default": "1",
+      "title": "Version",
+      "type": "string"
+    },
+    "units": {
+      "const": "mm",
+      "default": "mm",
+      "title": "Units",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f]+$",
+      "title": "Title",
+      "type": "string"
+    },
+    "sheets": {
+      "items": {
+        "$ref": "#/$defs/Sheet"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Sheets",
+      "type": "array"
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/Part"
+      },
+      "maxItems": 500,
+      "title": "Parts",
+      "type": "array"
+    },
+    "devices": {
+      "items": {
+        "$ref": "#/$defs/Device"
+      },
+      "maxItems": 500,
+      "title": "Devices",
+      "type": "array"
+    },
+    "nets": {
+      "items": {
+        "$ref": "#/$defs/Net"
+      },
+      "maxItems": 1000,
+      "title": "Nets",
+      "type": "array"
+    }
+  },
+  "required": [
+    "title",
+    "sheets"
+  ],
+  "title": "DrawingSpec",
+  "type": "object"
+}
