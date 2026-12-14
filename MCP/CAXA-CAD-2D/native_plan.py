@@ -2,6 +2,7 @@
 import math
 
 def stream(spec,s,index):
+    if s.inserts or spec.layers or any(e.rotation or e.width_factor!=1 or e.alignment!='LEFT' or e.stroke_mm or e.font!='simhei.ttf' for e in s.entities):return None
     w,h=s.size()
     lines=[]
     def put(op,layer,*args):

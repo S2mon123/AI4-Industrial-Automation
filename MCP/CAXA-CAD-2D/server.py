@@ -2,6 +2,8 @@ import os,json,math,ctypes
 from pathlib import Path
 from collections import Counter
 from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp.server import Settings
+Settings.model_rebuild()
 from core import DrawingSpec,Pt,check,Entity
 from engineering import Edit,diff,review,edit
 from exchange import workspace,inspect_dxf,convert
@@ -19,6 +21,21 @@ from shop import schedule,annotate
 from rebuild import rebuild
 for fn in (trace,schedule,annotate,rebuild):
     app.tool(name='caxa_'+fn.__name__)(fn)
+from core import Definition,Placement
+import symbols
+@app.tool()
+def caxa_insert_blocks(spec:DrawingSpec,sheet:str,placements:list[Placement],definitions:list[Definition]|None=None)->dict:
+    """Define reusable local geometry and place named blocks with editable attributes. Local origin (0,0), mm."""
+    return symbols.place(spec,sheet,placements,definitions or [])
+
+from drafting import corner,pattern
+app.tool(name='caxa_corner')(corner)
+app.tool(name='caxa_polar_array')(pattern)
+from host_view import snapshot
+app.tool(name="caxa_host_snapshot")(snapshot)
+import jobs
+for fn in (jobs.fingerprint,jobs.plan,jobs.execute,jobs.result,jobs.inventory):
+    app.tool(name='caxa_host_'+fn.__name__)(fn)
 base=Path(__file__).resolve().parent
 
 @app.tool()
@@ -26,12 +43,12 @@ def caxa_health()->dict:
     """Return actual operating mode. No host launch."""
     try:root=str(workspace())
     except (ValueError,OSError):root=None
-    return dict(version='0.4.0',workspace=root,write=bool(root and os.name=='nt' and os.getenv('CAXA_MCP_MODE')=='sandbox_write'),native='BLOCKED: no verified CRX session',route='DXF_IMPORT',approval='Windows local dialog')
+    return dict(capabilities={'offline':True,'desktop_operations':['EXB_READBACK','DXF_IMPORT','NEW_EXB','EDIT_COPY'],'user_session':False,'approval_required':True,'job_timeout_sec':160},version='0.5.0',workspace=root,write=bool(root and os.name=='nt' and os.getenv('CAXA_MCP_MODE')=='sandbox_write'),native=jobs.discover(),route='ISOLATED_DESKTOP',active_document=False,crx=False,approval='Windows local dialog')
 
 @app.tool()
 def caxa_example(name:str='shaft')->dict:
-    """Load supplied shaft, assembly, electrical or plate fixture."""
-    check(name in ('shaft','assembly','electrical','plate'),'unknown example')
+    """Load supplied shaft, assembly, electrical plate or panel fixture."""
+    check(name in ('shaft','assembly','electrical','plate','panel'),'unknown example')
     return json.loads((base/'examples'/f'{name}.json').read_text('utf-8-sig'))
 
 @app.tool()
@@ -82,7 +99,7 @@ def caxa_export(spec:DrawingSpec,digest:str)->dict:
     from exporter import export
     return export(spec,root)
 
-app._mcp_server.version = '0.4.0'
+app._mcp_server.version = '0.5.0'
 
 if __name__=='__main__':
     # Load native math libraries before Windows starts blocking reads on stdin.

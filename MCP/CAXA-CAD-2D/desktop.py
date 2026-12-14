@@ -14,9 +14,9 @@ from rebuild import rebuild
 class Studio:
     def __init__(self,win):
         self.win=win
-        win.title('工程图审阅   /   CAXA 2D MCP    0.4.0')
+        win.title('工程图审阅   /   CAXA 2D MCP    0.5.0')
         win.geometry('1120x740')
-        win.minsize(900,640)
+        win.minsize(900,710)
         self.spec=None
         self.page=1
         self.photo=None
@@ -40,9 +40,11 @@ class Studio:
             entry.grid(row=i,column=1)
             self.params.append(entry)
         button(menu,'按参数生成孔板',self.build)
-        for title,key in [('阶梯轴','shaft'),('装配与明细表','assembly'),('跨页端子','electrical')]:
+        for title,key in [('柜内元件与属性','panel'),('阶梯轴','shaft'),('装配与明细表','assembly'),('跨页端子','electrical')]:
             button(menu,title,lambda k=key:self.load(k))
         button(menu,'打开本地 JSON 图纸',self.open)
+        button(menu,'CAXA 新建 EXB（当前页）',self.native)
+        button(menu,'CAXA 读取 EXB / 转换 DXF',lambda:self.native(True))
         button(menu,'提取 PDF 或图片线段',self.extract)
         ttk.Separator(menu).pack(fill='x',pady=9)
         button(menu,'导出到新目录…',self.save)
@@ -107,6 +109,49 @@ class Studio:
         pic.thumbnail((max(1,self.canvas.winfo_width()-18),max(1,self.canvas.winfo_height()-18)),Image.Resampling.LANCZOS)
         self.image=ImageTk.PhotoImage(pic)
         self.canvas.configure(image=self.image)
+
+    def native(self,external=False):
+        import jobs,threading,queue
+        if external:
+            f=filedialog.askopenfilename(filetypes=[('可信本地图纸','*.exb *.dxf')])
+            if not f:return
+            path=Path(f)
+            os.environ['CAXA_MCP_WORKSPACE']=str(path.parent)
+            args=dict(filename=path.name)
+        else:
+            folder=filedialog.askdirectory(mustexist=True)
+            if not folder:return
+            os.environ['CAXA_MCP_WORKSPACE']=folder
+            args=dict(spec=self.spec,page=self.page)
+        plan=jobs.plan(**args)
+        if plan['app']['status']!='DETECTED':raise ValueError(str(plan['app']))
+        if not messagebox.askyesno('CAXA 2024',f"将在所选目录下创建副本并启动独立会话。最多等待 160 秒。\n{plan['input']}"):return
+        q=queue.Queue()
+        wait=tk.Toplevel(self.win)
+        wait.title('CAXA 2024')
+        wait.transient(self.win)
+        wait.grab_set()
+        wait.protocol('WM_DELETE_WINDOW',lambda:None)
+        ttk.Label(wait,text='正在操作图纸副本，请等待保存与回读…',padding=20).pack()
+        bar=ttk.Progressbar(wait,mode='indeterminate')
+        bar.pack(fill='x')
+        bar.start()
+        def worker():
+            try:q.put(jobs.run_job(jobs.folder(plan['job_id']),plan,**args))
+            except Exception as exc:q.put(exc)
+        def poll():
+            if q.empty():
+                self.win.after(150,poll)
+                return
+            r=q.get()
+            wait.destroy()
+            if isinstance(r,Exception):
+                messagebox.showerror('CAXA',str(r))
+                return
+            os.startfile(r['directory'])
+            messagebox.showinfo('CAXA',r['status']+' '+r.get('error','请核对回读 DXF 和状态文件'))
+        threading.Thread(target=worker).start()
+        self.win.after(150,poll)
 
     def save(self):
         if not self.spec:return

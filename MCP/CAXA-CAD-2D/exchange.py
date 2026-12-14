@@ -6,6 +6,9 @@ from core import check,DrawingSpec
 def workspace():
     p=Path(os.getenv('CAXA_MCP_WORKSPACE',''))
     check(p.is_absolute() and not str(p).startswith(('\\\\','//')) and '..' not in p.parts,'set local absolute CAXA_MCP_WORKSPACE')
+    if os.name=='nt':
+        import ctypes
+        check(ctypes.windll.kernel32.GetDriveTypeW(p.anchor) in (2,3),'local disk required')
     for x in [*p.parents,p]:
         check(not getattr(x.lstat(),'st_file_attributes',0)&1024,'reparse point')
     check(p.is_dir(),'missing workspace')
@@ -27,6 +30,9 @@ def load(name):
 
 def inspect_dxf(name,layer,kind,start,limit):
     d,sha=load(name)
+    return inventory_rows(d,sha,layer,kind,start,limit)
+
+def inventory_rows(d,sha,layer,kind,start,limit):
     check(start>=0 and 1<=limit<=200,'pagination')
     rows=[]
     counts=Counter()
@@ -35,7 +41,7 @@ def inspect_dxf(name,layer,kind,start,limit):
         counts[t]+=1
         if layer and e.dxf.layer!=layer or kind and t!=kind.upper():continue
         row={'handle':e.dxf.handle,'layer':e.dxf.layer,'type':t}
-        for k in ('center','start','end','insert','radius','name','text','start_angle','end_angle'):
+        for k in ('center','start','end','insert','radius','name','text','start_angle','end_angle','align_point','halign','valign','rotation','height','width','style','color','lineweight'):
             if e.dxf.hasattr(k):
                 v=e.dxf.get(k)
                 row[k]=list(v) if hasattr(v,'x') else v[:500] if isinstance(v,str) else v
@@ -65,8 +71,12 @@ def convert(name,digest,paper,delta,handles):
             check(not e.has_arc and not e.has_width and a.elevation==0,'bulge, width or elevation')
             item.update(type='polyline',points=[pt(p) for p in e.get_points('xy')],closed=e.closed)
         elif t=='TEXT':
-            check(not any((a.rotation,a.halign,a.valign,a.oblique,a.text_generation_flag)) and a.width==1,'complex TEXT')
-            item.update(points=[pt(a.insert)],height=a.height,text=a.text)
+            check(not any((a.oblique,a.text_generation_flag)),'complex TEXT')
+            align,pos,other=e.get_placement()
+            check(other is None and align.name not in ('MIDDLE','ALIGNED','FIT'),'unsupported alignment')
+            font=d.styles.get(a.style).dxf.font.lower()
+            check(font in ('simhei.ttf','simsun.ttc','arial.ttf','tahoma.ttf'),'unsupported font '+font)
+            item.update(points=[pt(pos)],height=a.height,text=a.text,alignment=align.name,width_factor=a.width,rotation=a.rotation%360,font=font)
         else:raise ValueError('unsupported '+t+' '+a.handle+'; explicitly select handles')
         out.append(item)
     check(not selected or len(out)==len(selected),'missing handles')

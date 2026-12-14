@@ -19,6 +19,28 @@ def edit(spec,ops):
     for op in ops:
         a=op.action
         keys=set(op.ids)
+        locked={k for k,v in spec.layers.items() if v.locked}
+        check(not any(e['id'] in keys and e['layer'] in locked for s in data['sheets'] for e in s['entities']),'locked layer')
+        check(not (op.entity and op.entity.layer in locked or a=='layer' and op.name in locked),'locked destination')
+        if data['wiring']:
+            for sheet in data['sheets']:
+                bodies={e['id'] for e in sheet['entities']}
+                shifts={}
+                for device in data['devices']:
+                    if device['body'] not in keys & bodies:continue
+                    check(a in ('move','layer'),'wired devices support group move or layer change only')
+                    if a=='move':
+                        for port in device['ports']:
+                            k=device['tag']+':'+port
+                            anchors=data['wiring']['anchors']
+                            check(k in anchors,'missing terminal '+k)
+                            anchor=tuple(anchors[k])
+                            dest=(anchor[0]+op.delta[0],anchor[1]+op.delta[1])
+                            anchors[k]=shifts[anchor]=dest
+                for wire in sheet['entities']:
+                    if shifts and wire['layer']=='WIRE' and wire['id'] not in keys:
+                        check('WIRE' not in locked or not any(tuple(p) in shifts for p in wire['points']),'wire locked')
+                        wire['points']=[shifts.get(tuple(p),p) for p in wire['points']]
         if a=='add':
             sheet=next((s for s in data['sheets'] if s['id']==op.name),None)
             check(sheet and op.entity and not keys,'add needs sheet name and entity')
@@ -55,7 +77,9 @@ def edit(spec,ops):
                         if angle and e['type']=='rectangle':
                             e['points']=Entity.model_validate(e).vertices()
                             e.update(type='polyline',closed=True)
-                        if angle:check(e['type']!='text','rotated text unsupported')
+                        if e['text']:
+                            if a.startswith('mirror'):raise ValueError('mirroring text requires explicit replacement')
+                            e['rotation']=(e['rotation']+angle)%360
                         u,v=math.cos(math.radians(angle)),math.sin(math.radians(angle))
                         def transform(p):
                             x=(p[0]-ox)*f*(-1 if a=='mirror_y' else 1)
@@ -104,7 +128,7 @@ def review(spec):
             if e.closed or e.type in ('rectangle','hatch'):
                 check(sh.Polygon(p).is_valid,'invalid contour '+e.id)
             if e.type=='text':
-                labels.append((e.id,sh.box(*e.bounds()[0],*e.bounds()[1])))
+                labels.append((e.id,sh.Polygon(e.text_corners())))
             if e.type in ('line','polyline','rectangle'):
                 path=sh.LineString(p+p[:int(e.closed or e.type=='rectangle')])
                 if not path.is_simple:issues.append(['self_intersection',e.id])
@@ -112,7 +136,7 @@ def review(spec):
                 if e.layer=='WIRE':
                     paths.append(path)
                     names.append(e.id)
-            else:key=(e.type,tuple(e.points),e.radius,e.angles,e.text,e.offset,e.height)
+            else:key=(e.type,tuple(e.points),e.radius,e.angles,e.text,e.offset,e.height,e.rotation,e.alignment,e.width_factor)
             if key in seen:issues.append(['duplicate',seen[key],e.id])
             seen[key]=e.id
         for group,tag in [(list(zip(names,paths)),'wire_contact_review'),(labels,'label_overlap')]:
@@ -124,6 +148,6 @@ def review(spec):
                     if j>i and (tag=='label_overlap' or not g.touches(group[j][1])):
                         issues.append([tag,name,group[j][0]])
                         if len(issues)>=100:break
-        pages.append(dict(id=s.id,size_mm=s.size(),types=dict(Counter(e.type for e in s.entities)),layers=dict(Counter(e.layer for e in s.entities)),curve_sum_mm=round(total,4)))
+        pages.append(dict(id=s.id,block_count=len(s.inserts),size_mm=s.size(),types=dict(Counter(e.type for e in s.entities)),layers=dict(Counter(e.layer for e in s.entities)),curve_sum_mm=round(total,4)))
     from wiring import trace
     return dict(wiring=trace(spec),digest=spec.digest(),pages=pages,issues=issues[:100],limit_reached=len(issues)>=100,scope='2D screening only. See wiring status for connectivity.')

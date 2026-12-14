@@ -21,7 +21,7 @@ async def smoke(cwd):
             await c.initialize()
             tools=await c.list_tools()
             print('list',len(tools.tools),round(time.monotonic()-t,2))
-            assert len(tools.tools)==18
+            assert len(tools.tools)==27
             p=caxa_example('plate')
             drawing=ezdxf.new('R2010',units=4)
             drawing.modelspace().add_circle((90,90),10)
@@ -33,6 +33,11 @@ async def smoke(cwd):
             ImageDraw.Draw(img).rectangle((20,15,180,85),outline=0)
             img.save(Path(cwd)/'test.png')
             for n,args in [
+                    ('insert_blocks',dict(spec=p,sheet='S1',definitions=[dict(name='COIL',geometry=[dict(id='edge',type='rectangle',points=[[-5,-3],[5,3]])])],placements=[dict(name='COIL',id='K1',point=[55,55])])),
+                    ('host_fingerprint',dict(filename=f.name)),
+                    ('host_plan',dict(spec=p)),
+                    ('polar_array',dict(spec=p,ids=['H0_0'],center=[218,158],count=2,step_degrees=90,prefix='P')),
+                    ('corner',dict(spec=dict(title='demo',sheets=[dict(id='S1',entities=[dict(type='line',id='a',points=[[40,40],[90,40]]),dict(type='line',id='b',points=[[40,40],[40,90]])])]),first='a',second='b',new_id='c',amount=5)),
                     ('rebuild',dict(filename='test.png',scale=1)),
                     ('trace',dict(spec=caxa_example('electrical'))),
                     ('schedule',dict(spec=caxa_example('assembly'))),
@@ -51,6 +56,8 @@ async def smoke(cwd):
             for n,a in [('health',{}),('plate',{}),('plan',dict(spec=caxa_example())),('preview',dict(spec=caxa_example('plate')))]:
                 print(n,flush=True);res=await c.call_tool('caxa_'+n,a)
                 assert not res.isError,res.content[0]
+            for tool,kwargs in [('host_execute',dict(job_id='a'*32,digest='bad',spec=p)),('host_snapshot',dict(job_id='a'*32)),('host_result',dict(job_id='a'*32)),('host_inventory',dict(job_id='a'*32))]:
+                assert (await c.call_tool('caxa_'+tool,kwargs)).isError
             assert (await c.call_tool('caxa_export',dict(spec=caxa_example(),digest='bad'))).isError
             t=time.monotonic()
     print('EOF',round(time.monotonic()-t,2))

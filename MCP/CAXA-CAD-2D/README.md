@@ -1,2 +1,5 @@
-# CAXA CAD 2D MCP 0.4.0
-Windows x64, Python 3.12. Run server.py over stdio from this extracted directory with requirements.txt installed. Read-only by default. See README.zh-CN.md for setup, examples, limitations and experimental bridge. No vendor binaries or license included.
+# CAXA 2D MCP 0.5.0
+
+Windows x64 and Python 3.12. Install requirements.txt and run python -u server.py over STDIO. For a standalone install run setup.cmd. bootstrap.py creates client configuration examples and checks the service. Default mode is read only. See README.zh-CN.md for 26 tools, copy workflows and evidence.
+
+Native file exchange requires a logged-in interactive desktop with Chinese CAXA CAD 2024 build 24.0.0.17670. It uses an isolated process and DXF exchange, never an existing active document. CRX sources are experimental. Review converted geometry, text and associations before use.

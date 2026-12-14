@@ -123,17 +123,17 @@
     {
       "id": "caxa-cad-2d",
       "directory": "MCP/CAXA-CAD-2D",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "name": {
         "zh-CN": "CAXA 电子图板交换工具",
         "en": "CAXA 2D Exchange"
       },
       "description": {
-        "zh-CN": "二维图纸校验、编辑与 DXF 交换",
-        "en": "Review, edit and export 2D DXF drawings"
+        "zh-CN": "电气图纸校验、图块属性编辑和 CAXA 2024 EXB 副本回读",
+        "en": "Review drawings, edit blocks and inspect isolated CAXA 2024 EXB copies"
       },
       "platform": "win-x64",
-      "support": "DXF_IMPORT; CRX unverified",
+      "support": "CAXA 2024 24.0.0.17670 zh-CN / isolated desktop",
       "python": "3.12",
       "transport": "stdio",
       "argv": [

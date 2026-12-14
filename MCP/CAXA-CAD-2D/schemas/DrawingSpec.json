@@ -1,5 +1,50 @@
 {
   "$defs": {
+    "Attribute": {
+      "additionalProperties": false,
+      "properties": {
+        "tag": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Tag",
+          "type": "string"
+        },
+        "position": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position",
+          "type": "array"
+        },
+        "default": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[^\\x00-\\x1f]+$",
+          "title": "Default"
+        },
+        "height": {
+          "default": 3,
+          "exclusiveMinimum": 0,
+          "maximum": 50,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "tag",
+        "position",
+        "default"
+      ],
+      "title": "Attribute",
+      "type": "object"
+    },
     "CrossLink": {
       "additionalProperties": false,
       "properties": {
@@ -49,6 +94,39 @@
         "end"
       ],
       "title": "CrossLink",
+      "type": "object"
+    },
+    "Definition": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "geometry": {
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "maxItems": 250,
+          "minItems": 1,
+          "title": "Geometry",
+          "type": "array"
+        },
+        "attributes": {
+          "items": {
+            "$ref": "#/$defs/Attribute"
+          },
+          "maxItems": 32,
+          "title": "Attributes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "geometry"
+      ],
+      "title": "Definition",
       "type": "object"
     },
     "Device": {
@@ -181,6 +259,57 @@
           "default": null,
           "title": "Text"
         },
+        "alignment": {
+          "default": "LEFT",
+          "enum": [
+            "LEFT",
+            "CENTER",
+            "RIGHT",
+            "TOP_LEFT",
+            "TOP_CENTER",
+            "TOP_RIGHT",
+            "MIDDLE_LEFT",
+            "MIDDLE_CENTER",
+            "MIDDLE_RIGHT",
+            "BOTTOM_LEFT",
+            "BOTTOM_CENTER",
+            "BOTTOM_RIGHT"
+          ],
+          "title": "Alignment",
+          "type": "string"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "width_factor": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 0.1,
+          "title": "Width Factor",
+          "type": "number"
+        },
+        "font": {
+          "default": "simhei.ttf",
+          "enum": [
+            "simhei.ttf",
+            "simsun.ttc",
+            "arial.ttf",
+            "tahoma.ttf"
+          ],
+          "title": "Font",
+          "type": "string"
+        },
+        "stroke_mm": {
+          "default": 0,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Stroke Mm",
+          "type": "number"
+        },
         "height": {
           "default": 4,
           "exclusiveMinimum": 0,
@@ -207,6 +336,52 @@
         "points"
       ],
       "title": "Entity",
+      "type": "object"
+    },
+    "Layer": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "default": 7,
+          "maximum": 255,
+          "minimum": 1,
+          "title": "Color",
+          "type": "integer"
+        },
+        "weight": {
+          "default": 25,
+          "maximum": 211,
+          "minimum": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "pattern": {
+          "default": "Continuous",
+          "enum": [
+            "Continuous",
+            "EA_CENTER",
+            "EA_DASH"
+          ],
+          "title": "Pattern",
+          "type": "string"
+        },
+        "visible": {
+          "default": true,
+          "title": "Visible",
+          "type": "boolean"
+        },
+        "printable": {
+          "default": true,
+          "title": "Printable",
+          "type": "boolean"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        }
+      },
+      "title": "Layer",
       "type": "object"
     },
     "Net": {
@@ -282,9 +457,86 @@
       "title": "Part",
       "type": "object"
     },
+    "Placement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "point": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Point",
+          "type": "array"
+        },
+        "layer": {
+          "default": "SYMBOL",
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
+          "title": "Layer",
+          "type": "string"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "scale": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 100,
+          "title": "Scale",
+          "type": "number"
+        },
+        "values": {
+          "maxProperties": 32,
+          "patternProperties": {
+            "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$": {
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f]+$",
+              "type": "string"
+            }
+          },
+          "title": "Values",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "point"
+      ],
+      "title": "Placement",
+      "type": "object"
+    },
     "Sheet": {
       "additionalProperties": false,
       "properties": {
+        "inserts": {
+          "items": {
+            "$ref": "#/$defs/Placement"
+          },
+          "maxItems": 500,
+          "title": "Inserts",
+          "type": "array"
+        },
         "id": {
           "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]{0,47}$",
           "title": "Id",
@@ -363,6 +615,24 @@
   },
   "additionalProperties": false,
   "properties": {
+    "blocks": {
+      "items": {
+        "$ref": "#/$defs/Definition"
+      },
+      "maxItems": 100,
+      "title": "Blocks",
+      "type": "array"
+    },
+    "layers": {
+      "maxProperties": 128,
+      "patternProperties": {
+        "^[\\p{L}0-9_][\\p{L}0-9_. -]{0,63}$": {
+          "$ref": "#/$defs/Layer"
+        }
+      },
+      "title": "Layers",
+      "type": "object"
+    },
     "wiring": {
       "anyOf": [
         {
