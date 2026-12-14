@@ -1,6 +1,10 @@
-# CAXA 电子图板 MCP 0.5.0
+# CAXA 电子图板 MCP 0.5.1
 
-提供 27 个工具。支持离线制图和独立 CAXA 会话。请先阅读 docs/API_AUDIT.zh-CN.md。
+提供 29 个工具。支持离线制图和独立 CAXA 会话。请先阅读 docs/API_AUDIT.zh-CN.md。
+
+## 装配图 PDF
+
+大幅矢量 PDF 请使用 caxa_assembly_plan 与 caxa_assembly_export，支持按颜色分层、旋转校正、矢量填充和人工校对文字。详见 [装配图操作说明](docs/ASSEMBLY.zh-CN.md)。
 
 ## 安装和连接
 

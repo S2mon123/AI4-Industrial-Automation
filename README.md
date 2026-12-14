@@ -7,7 +7,7 @@
 | [Siemens TIA PLC](MCP/Siemens-TIA-PLC/README.md) | `start_mcp.py` | `plc_bridge_health` | 30 |
 | [Siemens TIA HMI](MCP/Siemens-TIA-HMI/README.md) | `start_mcp.py` | `hmi_bridge_health` | 7 |
 | [上位机（Visual Studio）](MCP/Siemens-Upper-Computer/README.md) | `src/server.py` | `upper_health` | 9 |
-| [CAXA 电子图板交换工具](MCP/CAXA-CAD-2D/README.zh-CN.md) | `server.py` | `caxa_health` | 27 |
+| [CAXA 电子图板交换工具](MCP/CAXA-CAD-2D/README.zh-CN.md) | `server.py` | `caxa_health` | 29 |
 
 ## 连接器接入
 

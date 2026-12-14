@@ -6,6 +6,7 @@ python -m venv .venv || goto fail
 ".venv\Scripts\python.exe" tests\check.py || goto fail
 ".venv\Scripts\python.exe" tests\extra.py || goto fail
 ".venv\Scripts\python.exe" tests\release.py || goto fail
+".venv\Scripts\python.exe" tests\assembly_test.py || goto fail
 ".venv\Scripts\python.exe" bootstrap.py || goto fail
 call Launch.cmd
 exit /b

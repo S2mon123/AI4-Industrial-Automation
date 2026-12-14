@@ -14,7 +14,7 @@ from rebuild import rebuild
 class Studio:
     def __init__(self,win):
         self.win=win
-        win.title('工程图审阅   /   CAXA 2D MCP    0.5.0')
+        win.title('工程图审阅   /   CAXA 2D MCP    0.5.1')
         win.geometry('1120x740')
         win.minsize(900,710)
         self.spec=None

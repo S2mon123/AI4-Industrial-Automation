@@ -21,7 +21,7 @@ async def smoke(cwd):
             await c.initialize()
             tools=await c.list_tools()
             print('list',len(tools.tools),round(time.monotonic()-t,2))
-            assert len(tools.tools)==27
+            assert len(tools.tools)==29
             p=caxa_example('plate')
             drawing=ezdxf.new('R2010',units=4)
             drawing.modelspace().add_circle((90,90),10)
@@ -32,7 +32,15 @@ async def smoke(cwd):
             img=Image.new('L',(200,100),255)
             ImageDraw.Draw(img).rectangle((20,15,180,85),outline=0)
             img.save(Path(cwd)/'test.png')
+            from matplotlib.figure import Figure
+            fig=Figure(figsize=(3,2))
+            ax=fig.add_axes([0,0,1,1])
+            ax.axis('off')
+            ax.plot([0,1],[0,1])
+            fig.savefig(Path(cwd)/'sample.pdf')
+            assert (await c.call_tool('caxa_assembly_export',dict(filename='sample.pdf',sha256='bad'))).isError
             for n,args in [
+                    ('assembly_plan',dict(filename='sample.pdf')),
                     ('insert_blocks',dict(spec=p,sheet='S1',definitions=[dict(name='COIL',geometry=[dict(id='edge',type='rectangle',points=[[-5,-3],[5,3]])])],placements=[dict(name='COIL',id='K1',point=[55,55])])),
                     ('host_fingerprint',dict(filename=f.name)),
                     ('host_plan',dict(spec=p)),

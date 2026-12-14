@@ -33,6 +33,9 @@ app.tool(name='caxa_corner')(corner)
 app.tool(name='caxa_polar_array')(pattern)
 from host_view import snapshot
 app.tool(name="caxa_host_snapshot")(snapshot)
+import assembly
+app.tool(name='caxa_assembly_plan')(assembly.plan)
+app.tool(name='caxa_assembly_export')(assembly.export)
 import jobs
 for fn in (jobs.fingerprint,jobs.plan,jobs.execute,jobs.result,jobs.inventory):
     app.tool(name='caxa_host_'+fn.__name__)(fn)
@@ -43,7 +46,7 @@ def caxa_health()->dict:
     """Return actual operating mode. No host launch."""
     try:root=str(workspace())
     except (ValueError,OSError):root=None
-    return dict(capabilities={'offline':True,'desktop_operations':['EXB_READBACK','DXF_IMPORT','NEW_EXB','EDIT_COPY'],'user_session':False,'approval_required':True,'job_timeout_sec':160},version='0.5.0',workspace=root,write=bool(root and os.name=='nt' and os.getenv('CAXA_MCP_MODE')=='sandbox_write'),native=jobs.discover(),route='ISOLATED_DESKTOP',active_document=False,crx=False,approval='Windows local dialog')
+    return dict(capabilities={'offline':True,'desktop_operations':['EXB_READBACK','DXF_IMPORT','NEW_EXB','EDIT_COPY'],'user_session':False,'approval_required':True,'job_timeout_sec':160},version='0.5.1',workspace=root,write=bool(root and os.name=='nt' and os.getenv('CAXA_MCP_MODE')=='sandbox_write'),native=jobs.discover(),route='ISOLATED_DESKTOP',active_document=False,crx=False,approval='Windows local dialog')
 
 @app.tool()
 def caxa_example(name:str='shaft')->dict:
@@ -99,7 +102,7 @@ def caxa_export(spec:DrawingSpec,digest:str)->dict:
     from exporter import export
     return export(spec,root)
 
-app._mcp_server.version = '0.5.0'
+app._mcp_server.version = '0.5.1'
 
 if __name__=='__main__':
     # Load native math libraries before Windows starts blocking reads on stdin.

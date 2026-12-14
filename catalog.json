@@ -123,7 +123,7 @@
     {
       "id": "caxa-cad-2d",
       "directory": "MCP/CAXA-CAD-2D",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "name": {
         "zh-CN": "CAXA 电子图板交换工具",
         "en": "CAXA 2D Exchange"
@@ -147,7 +147,7 @@
       "icon": "icon.svg",
       "health": "caxa_health",
       "prompts": [
-        "生成三列两行的孔板并核算净面积",
+        "分析工作区的装配图 PDF，核对比例和缺项后生成分层 DXF",
         "预览两页端子示例，列出端子对应关系"
       ],
       "environment": [

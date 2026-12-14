@@ -19,6 +19,10 @@ class Change(Strict):
     origin:Pt|None=None
 
 def source(name):
+    if re.fullmatch(r'Assembly-[a-f0-9]{32}/assembly\.dxf',name):
+        p=safe_file(workspace()/name)
+        check(p.stat().st_size<=32000000,'oversized assembly DXF')
+        return p.read_bytes()
     check(re.fullmatch(r'[\w .()-]{1,110}\.(dxf|exb)',name,re.I) and not Path(name).is_reserved(),'local DXF/EXB basename required')
     p=workspace()/name
     st=p.lstat()
