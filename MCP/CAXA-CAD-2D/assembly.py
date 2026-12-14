@@ -234,4 +234,3 @@ def export(filename:str,sha256:str,page:int=1,scale:float=1,cells:list[Cell]|Non
         target=root/('Assembly-'+uuid.uuid4().hex)
         p.rename(target)
     return dict(directory=str(target),host_input=target.name+'/assembly.dxf',**result)
-

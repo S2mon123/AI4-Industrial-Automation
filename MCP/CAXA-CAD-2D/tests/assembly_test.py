@@ -33,4 +33,3 @@ with tempfile.TemporaryDirectory(prefix='装配图 ') as td:
     except ValueError:pass
     else:raise AssertionError('stale sidecar')
     print('PASS PDF rotation, clipping, scale, fill, confirmed labels, source hash and handoff')
-
