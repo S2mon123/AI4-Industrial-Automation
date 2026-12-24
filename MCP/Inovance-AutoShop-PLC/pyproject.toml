@@ -1,0 +1,8 @@
+[project]
+name="inovance-autoshop-plc"
+version="0.12.1"
+requires-python=">=3.12,<3.13"
+dependencies=["mcp==1.27.1","pydantic==2.13.4","Pillow==11.2.1"]
+[tool.engiaxis]
+entry="start_mcp.py"
+health="autoshop_health"

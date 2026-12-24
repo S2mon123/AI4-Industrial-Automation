@@ -1,0 +1,1145 @@
+{
+  "server_version": "0.12.0",
+  "tool_count": 31,
+  "autoshop_list_cpu_models:2": {
+    "status": "LOCAL_VENDOR_CATALOG",
+    "version": "4.12.0.0",
+    "count": 53,
+    "models": [
+      {
+        "series": "Easy500",
+        "model": "Easy523",
+        "gcm_modal": "H6U",
+        "hardware_file": "H6U.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy500",
+        "model": "Easy522",
+        "gcm_modal": "H6UA16",
+        "hardware_file": "H6UA16.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy500",
+        "model": "Easy521",
+        "gcm_modal": "H6UA8",
+        "hardware_file": "H6UA8.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy500",
+        "model": "Easy510-2416TN",
+        "gcm_modal": "E510-40",
+        "hardware_file": "E510-40.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy500",
+        "model": "Easy510-3624TN",
+        "gcm_modal": "E510-60",
+        "hardware_file": "E510-60.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy500",
+        "model": "Easy511-1812TNX",
+        "gcm_modal": "E511-30X",
+        "hardware_file": "E511-30X.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy500",
+        "model": "Easy511-2416TP/TN",
+        "gcm_modal": "E511-40",
+        "hardware_file": "E511-40.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy500",
+        "model": "Easy511-3624TP/TN",
+        "gcm_modal": "E511-60",
+        "hardware_file": "E511-60.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy500",
+        "model": "Easy502",
+        "gcm_modal": "H6EA16",
+        "hardware_file": "H6EA16.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy500",
+        "model": "Easy501",
+        "gcm_modal": "H6EA8",
+        "hardware_file": "H6EA8.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321-1812TPX/TNX",
+        "gcm_modal": "E321-30X",
+        "hardware_file": "E321-30X.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321-1812ERX",
+        "gcm_modal": "E321-30RX",
+        "hardware_file": "E321-30RX.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321-2416TP/TN",
+        "gcm_modal": "E321-40",
+        "hardware_file": "E321-40.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321-2416ER",
+        "gcm_modal": "E321-40R",
+        "hardware_file": "E321-40R.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321-3624TP/TN",
+        "gcm_modal": "E321-60",
+        "hardware_file": "E321-60.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321-3624ER",
+        "gcm_modal": "E321-60R",
+        "hardware_file": "E321-60R.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321S-1812TPX/TNX",
+        "gcm_modal": "E321S-30X",
+        "hardware_file": "E321S-30X.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321S-1812ERX",
+        "gcm_modal": "E321S-30RX",
+        "hardware_file": "E321S-30RX.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321S-2416TP/TN",
+        "gcm_modal": "E321S-40",
+        "hardware_file": "E321S-40.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321S-2416TP-WL",
+        "gcm_modal": "E321S-40WL",
+        "hardware_file": "E321S-40WL.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321S-2416ER",
+        "gcm_modal": "E321S-40R",
+        "hardware_file": "E321S-40R.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321S-3624TP/TN",
+        "gcm_modal": "E321S-60",
+        "hardware_file": "E321S-60.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy321S-3624ER",
+        "gcm_modal": "E321S-60R",
+        "hardware_file": "E321S-60R.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy320",
+        "gcm_modal": "H6E",
+        "hardware_file": "H6E.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy302",
+        "gcm_modal": "H6EP",
+        "hardware_file": "H6EP.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "Easy300",
+        "model": "Easy301",
+        "gcm_modal": "H6ES",
+        "hardware_file": "H6ES.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U系列",
+        "model": "H5U",
+        "gcm_modal": "H5U",
+        "hardware_file": "H5U.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U系列",
+        "model": "H5U-A8",
+        "gcm_modal": "H5U-A8",
+        "hardware_file": "H5U-A8.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U系列",
+        "model": "H5U-A8S",
+        "gcm_modal": "H5U-A8S",
+        "hardware_file": "H5U-A8S.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U系列",
+        "model": "H5U-A16",
+        "gcm_modal": "H5U-A16",
+        "hardware_file": "H5U-A16.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H3U系列",
+        "model": "H3U",
+        "gcm_modal": "H3U",
+        "hardware_file": "H3U.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H3U系列",
+        "model": "H3U-XA",
+        "gcm_modal": "H3U-XA",
+        "hardware_file": "H3U-XA.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H3U系列",
+        "model": "H3S",
+        "gcm_modal": "H3S",
+        "hardware_file": "H3S.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H2U系列",
+        "model": "H2U",
+        "gcm_modal": "H2U",
+        "hardware_file": "H2U.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H2U系列",
+        "model": "H2U-XP",
+        "gcm_modal": "H2U-XP",
+        "hardware_file": "H2U-XP.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H2U系列",
+        "model": "H2S-XP",
+        "gcm_modal": "H2S-XP",
+        "hardware_file": "H2S-XP.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H1U系列",
+        "model": "H1U-XP",
+        "gcm_modal": "H1U-XP",
+        "hardware_file": "H1U-XP.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H1U系列",
+        "model": "H1S-XP",
+        "gcm_modal": "H1S-XP",
+        "hardware_file": "H1S-XP.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H0U系列",
+        "model": "H0U-XP",
+        "gcm_modal": "H0U-XP",
+        "hardware_file": "H0U.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "ITU7000",
+        "model": "ITU7x",
+        "gcm_modal": "ITU7",
+        "hardware_file": "ITU7.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "ITU7000",
+        "model": "ITU7x-KS",
+        "gcm_modal": "ITU7x-KS",
+        "hardware_file": "ITU7x-KS.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "其他",
+        "model": "IOT-WL",
+        "gcm_modal": "IOT-WL",
+        "hardware_file": "IOT.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "其他",
+        "model": "MDI-Card",
+        "gcm_modal": "MDI-Card",
+        "hardware_file": "MDICard.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "其他",
+        "model": "H30-R04-AG",
+        "gcm_modal": "EASY51X-AG",
+        "hardware_file": "EASY51X-AG.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U/Easy",
+        "model": "E321-20R",
+        "gcm_modal": "E321-20R",
+        "hardware_file": "E321-20R.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U/Easy",
+        "model": "E321-30",
+        "gcm_modal": "E321-30",
+        "hardware_file": "E321-30.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U/Easy",
+        "model": "E321-30R",
+        "gcm_modal": "E321-30R",
+        "hardware_file": "E321-30R.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U/Easy",
+        "model": "E321S-20R",
+        "gcm_modal": "E321S-20R",
+        "hardware_file": "E321S-20R.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U/Easy",
+        "model": "E321S-30",
+        "gcm_modal": "E321S-30",
+        "hardware_file": "E321S-30.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H5U/Easy",
+        "model": "E321S-30R",
+        "gcm_modal": "E321S-30R",
+        "hardware_file": "E321S-30R.dll",
+        "architecture": "H530",
+        "vendor_catalog_claim": {
+          "st_and_fb": true
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H1U/H2U/H3U",
+        "model": "H0U",
+        "gcm_modal": "H0U",
+        "hardware_file": "H0U.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H1U/H2U/H3U",
+        "model": "IOT",
+        "gcm_modal": "IOT",
+        "hardware_file": "IOT.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      },
+      {
+        "series": "H1U/H2U/H3U",
+        "model": "MDICard",
+        "gcm_modal": "MDICard",
+        "hardware_file": "MDICard.dll",
+        "architecture": "H123U",
+        "vendor_catalog_claim": {
+          "st_and_fb": false
+        },
+        "status": "CATALOG_ONLY_NOT_NATIVE_SUPPORT"
+      }
+    ],
+    "disclaimer": "Catalog recognition is not compile/write compatibility. See tested matrix."
+  },
+  "autoshop_cpu_ladder_demo:3": {
+    "status": "CPU_DEMO_NATIVE_VERIFIED",
+    "native_compile": true,
+    "exit_code": 0,
+    "network_count": 1,
+    "model": "H5U",
+    "directory": "builds/da523cadb9fb4e8b9dbdef64d29bfbe5",
+    "project": "InternalLadder",
+    "requested_il": "LD M0\nOR M1\nANDI M2\nOUT M10\n",
+    "readback_il": "//\nLD\t\t M0\nOR\t\t M1\nANDI\t\t M2\nOUT\t\t M10",
+    "readback_matches": true,
+    "rounds": [
+      {
+        "iteration": 1,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H530",
+        "gcm_modal": "H5U",
+        "files": {
+          "Output.prg": {
+            "size": 64,
+            "sha256": "ccae692b515560faf7dcb3ff5b96e67e97bce6fbc7c077b9e2a8b33b7abbd638"
+          },
+          "userprog.prg": {
+            "size": 280,
+            "sha256": "6611241b221583b5669cc0b7129b38f7ac005354e64852cf719fa379f71676ab"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      },
+      {
+        "iteration": 2,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H530",
+        "gcm_modal": "H5U",
+        "files": {
+          "Output.prg": {
+            "size": 64,
+            "sha256": "ccae692b515560faf7dcb3ff5b96e67e97bce6fbc7c077b9e2a8b33b7abbd638"
+          },
+          "userprog.prg": {
+            "size": 280,
+            "sha256": "6611241b221583b5669cc0b7129b38f7ac005354e64852cf719fa379f71676ab"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      }
+    ],
+    "output_stable": true,
+    "source_blocks": {
+      "MAIN.LD": "6d043337599b1bdd222981e37b0a226b50a51f98129b0ec42e0838ed323dd47e"
+    },
+    "initialization": {
+      "original_blocks": {
+        "MAIN.LD": "8c31d9bb5b2c11f5486b922d8295e3fdbf0b23387d82104ae6bfe3a1088f3ab0"
+      },
+      "normalized_blocks": {
+        "MAIN.LD": "6d043337599b1bdd222981e37b0a226b50a51f98129b0ec42e0838ed323dd47e"
+      },
+      "logic_readback_matches": true,
+      "source_is_freshly_generated": true
+    },
+    "toolchain_profile": "autoshop-4.12.0.0-h530-local-1",
+    "hardware_profile": "H5U.dll",
+    "scope": "Internal ladder only; no ST/FB/hardware/online scope inferred",
+    "runtime_verified": false
+  },
+  "autoshop_cpu_ladder_demo:4": {
+    "status": "CPU_DEMO_NATIVE_VERIFIED",
+    "native_compile": true,
+    "exit_code": 0,
+    "network_count": 1,
+    "model": "H3U",
+    "directory": "builds/cdd3be3a00ae45f18f194dd105702a90",
+    "project": "InternalLadder",
+    "requested_il": "LD M0\nOR M1\nANI M2\nOUT M10\n",
+    "readback_il": "//\nLD\t\t M0\nOR\t\t M1\nANI\t\t M2\nOUT\t\t M10\n//\n\n//\n\n//\n\n//",
+    "readback_matches": true,
+    "rounds": [
+      {
+        "iteration": 1,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H3U",
+        "files": {
+          "Output.prg": {
+            "size": 40,
+            "sha256": "b84d1573055de2d3c621255485d9fab56fe8d2258af36a5f44d5b3b6a62d104d"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      },
+      {
+        "iteration": 2,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H3U",
+        "files": {
+          "Output.prg": {
+            "size": 40,
+            "sha256": "b84d1573055de2d3c621255485d9fab56fe8d2258af36a5f44d5b3b6a62d104d"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      }
+    ],
+    "output_stable": true,
+    "source_blocks": {
+      "MAIN.LD": "4dde138f1377c0919282e44d84334ad88cf4238640a714effa3802449fbb3fde"
+    },
+    "initialization": {
+      "original_blocks": {
+        "MAIN.LD": "209c01c9c422da9c198b64ee16ebcb993db0a60f0cecba0879ddc65625dd3d6e"
+      },
+      "normalized_blocks": {
+        "MAIN.LD": "4dde138f1377c0919282e44d84334ad88cf4238640a714effa3802449fbb3fde"
+      },
+      "logic_readback_matches": true,
+      "source_is_freshly_generated": true
+    },
+    "toolchain_profile": "autoshop-4.12.0.0-h530-local-1",
+    "hardware_profile": "H3U.dll",
+    "scope": "Internal ladder only; no ST/FB/hardware/online scope inferred",
+    "runtime_verified": false
+  },
+  "autoshop_cpu_ladder_demo:5": {
+    "status": "CPU_DEMO_NATIVE_VERIFIED",
+    "native_compile": true,
+    "exit_code": 0,
+    "network_count": 1,
+    "model": "H3U-XA",
+    "directory": "builds/1bf13f2649bf4871bedcc4b7830181d7",
+    "project": "InternalLadder",
+    "requested_il": "LD M0\nOR M1\nANI M2\nOUT M10\n",
+    "readback_il": "//\nLD\t\t M0\nOR\t\t M1\nANI\t\t M2\nOUT\t\t M10\n//\n\n//\n\n//\n\n//",
+    "readback_matches": true,
+    "rounds": [
+      {
+        "iteration": 1,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H3U-XA",
+        "files": {
+          "Output.prg": {
+            "size": 40,
+            "sha256": "b84d1573055de2d3c621255485d9fab56fe8d2258af36a5f44d5b3b6a62d104d"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      },
+      {
+        "iteration": 2,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H3U-XA",
+        "files": {
+          "Output.prg": {
+            "size": 40,
+            "sha256": "b84d1573055de2d3c621255485d9fab56fe8d2258af36a5f44d5b3b6a62d104d"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      }
+    ],
+    "output_stable": true,
+    "source_blocks": {
+      "MAIN.LD": "4dde138f1377c0919282e44d84334ad88cf4238640a714effa3802449fbb3fde"
+    },
+    "initialization": {
+      "original_blocks": {
+        "MAIN.LD": "209c01c9c422da9c198b64ee16ebcb993db0a60f0cecba0879ddc65625dd3d6e"
+      },
+      "normalized_blocks": {
+        "MAIN.LD": "4dde138f1377c0919282e44d84334ad88cf4238640a714effa3802449fbb3fde"
+      },
+      "logic_readback_matches": true,
+      "source_is_freshly_generated": true
+    },
+    "toolchain_profile": "autoshop-4.12.0.0-h530-local-1",
+    "hardware_profile": "H3U-XA.dll",
+    "scope": "Internal ladder only; no ST/FB/hardware/online scope inferred",
+    "runtime_verified": false
+  },
+  "autoshop_cpu_ladder_demo:6": {
+    "status": "CPU_DEMO_NATIVE_VERIFIED",
+    "native_compile": true,
+    "exit_code": 0,
+    "network_count": 1,
+    "model": "H2U-XP",
+    "directory": "builds/aba06b8e025f4e7f93438b23c35ebf47",
+    "project": "InternalLadder",
+    "requested_il": "LD M0\nOR M1\nANI M2\nOUT M10\n",
+    "readback_il": "//\nLD\t\t M0\nOR\t\t M1\nANI\t\t M2\nOUT\t\t M10\n//\n\n//\n\n//\n\n//",
+    "readback_matches": true,
+    "rounds": [
+      {
+        "iteration": 1,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H2U-XP",
+        "files": {
+          "Output.prg": {
+            "size": 40,
+            "sha256": "b84d1573055de2d3c621255485d9fab56fe8d2258af36a5f44d5b3b6a62d104d"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      },
+      {
+        "iteration": 2,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H2U-XP",
+        "files": {
+          "Output.prg": {
+            "size": 40,
+            "sha256": "b84d1573055de2d3c621255485d9fab56fe8d2258af36a5f44d5b3b6a62d104d"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      }
+    ],
+    "output_stable": true,
+    "source_blocks": {
+      "MAIN.LD": "4dde138f1377c0919282e44d84334ad88cf4238640a714effa3802449fbb3fde"
+    },
+    "initialization": {
+      "original_blocks": {
+        "MAIN.LD": "209c01c9c422da9c198b64ee16ebcb993db0a60f0cecba0879ddc65625dd3d6e"
+      },
+      "normalized_blocks": {
+        "MAIN.LD": "4dde138f1377c0919282e44d84334ad88cf4238640a714effa3802449fbb3fde"
+      },
+      "logic_readback_matches": true,
+      "source_is_freshly_generated": true
+    },
+    "toolchain_profile": "autoshop-4.12.0.0-h530-local-1",
+    "hardware_profile": "H2U-XP.dll",
+    "scope": "Internal ladder only; no ST/FB/hardware/online scope inferred",
+    "runtime_verified": false
+  },
+  "autoshop_cpu_ladder_demo:7": {
+    "status": "CPU_DEMO_NATIVE_VERIFIED",
+    "native_compile": true,
+    "exit_code": 0,
+    "network_count": 1,
+    "model": "H1U-XP",
+    "directory": "builds/9b49357610db43a7ac25027f3d096e87",
+    "project": "InternalLadder",
+    "requested_il": "LD M0\nOR M1\nANI M2\nOUT M10\n",
+    "readback_il": "//\nLD\t\t M0\nOR\t\t M1\nANI\t\t M2\nOUT\t\t M10\n//\n\n//\n\n//\n\n//",
+    "readback_matches": true,
+    "rounds": [
+      {
+        "iteration": 1,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H1U-XP",
+        "files": {
+          "Output.prg": {
+            "size": 40,
+            "sha256": "b84d1573055de2d3c621255485d9fab56fe8d2258af36a5f44d5b3b6a62d104d"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      },
+      {
+        "iteration": 2,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H1U-XP",
+        "files": {
+          "Output.prg": {
+            "size": 40,
+            "sha256": "b84d1573055de2d3c621255485d9fab56fe8d2258af36a5f44d5b3b6a62d104d"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      }
+    ],
+    "output_stable": true,
+    "source_blocks": {
+      "MAIN.LD": "4dde138f1377c0919282e44d84334ad88cf4238640a714effa3802449fbb3fde"
+    },
+    "initialization": {
+      "original_blocks": {
+        "MAIN.LD": "209c01c9c422da9c198b64ee16ebcb993db0a60f0cecba0879ddc65625dd3d6e"
+      },
+      "normalized_blocks": {
+        "MAIN.LD": "4dde138f1377c0919282e44d84334ad88cf4238640a714effa3802449fbb3fde"
+      },
+      "logic_readback_matches": true,
+      "source_is_freshly_generated": true
+    },
+    "toolchain_profile": "autoshop-4.12.0.0-h530-local-1",
+    "hardware_profile": "H1U-XP.dll",
+    "scope": "Internal ladder only; no ST/FB/hardware/online scope inferred",
+    "runtime_verified": false
+  },
+  "autoshop_build_cpu_ladder:8": {
+    "status": "CPU_DEMO_NATIVE_VERIFIED",
+    "native_compile": true,
+    "exit_code": 0,
+    "network_count": 2,
+    "model": "H5U",
+    "directory": "builds/4b840f1993fe4361a86a35e246a0c9d2",
+    "project": "InternalLadder",
+    "requested_il": "LD M20\nOR M21\nAND M22\nANDI M23\nOUT M30\nLD M30\nANDI M24\nOUT M31\n",
+    "readback_il": "//\nLD\t\t M20\nOR\t\t M21\nAND\t\t M22\nANDI\t\t M23\nOUT\t\t M30\nLD\t\t M30\nANDI\t\t M24\nOUT\t\t M31",
+    "readback_matches": true,
+    "rounds": [
+      {
+        "iteration": 1,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H530",
+        "gcm_modal": "H5U",
+        "files": {
+          "Output.prg": {
+            "size": 88,
+            "sha256": "6bd77843dfdfe7496876a000a597ee7043dc112774cb4d8fcb6f9b3c7f595953"
+          },
+          "userprog.prg": {
+            "size": 352,
+            "sha256": "e2c10b0c071685b16afb744c696756036359b4ec6d9c266de5000c594b8724f2"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      },
+      {
+        "iteration": 2,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H530",
+        "gcm_modal": "H5U",
+        "files": {
+          "Output.prg": {
+            "size": 88,
+            "sha256": "6bd77843dfdfe7496876a000a597ee7043dc112774cb4d8fcb6f9b3c7f595953"
+          },
+          "userprog.prg": {
+            "size": 352,
+            "sha256": "e2c10b0c071685b16afb744c696756036359b4ec6d9c266de5000c594b8724f2"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      }
+    ],
+    "output_stable": true,
+    "source_blocks": {
+      "MAIN.LD": "127c223fbe2d3666254665c87e74296cd628156371a703996ffa3dfb8ded6606"
+    },
+    "initialization": {
+      "original_blocks": {
+        "MAIN.LD": "c6018b04f867373ecdeba5c3084a8c6ced90a7d200867e2281e41c218484883d"
+      },
+      "normalized_blocks": {
+        "MAIN.LD": "127c223fbe2d3666254665c87e74296cd628156371a703996ffa3dfb8ded6606"
+      },
+      "logic_readback_matches": true,
+      "source_is_freshly_generated": true
+    },
+    "toolchain_profile": "autoshop-4.12.0.0-h530-local-1",
+    "hardware_profile": "H5U.dll",
+    "scope": "Internal ladder only; no ST/FB/hardware/online scope inferred",
+    "runtime_verified": false
+  },
+  "autoshop_build_cpu_ladder:9": {
+    "status": "CPU_DEMO_NATIVE_VERIFIED",
+    "native_compile": true,
+    "exit_code": 0,
+    "network_count": 2,
+    "model": "H3U",
+    "directory": "builds/2ae1d59a441d4d1dba7a341bd872ed0a",
+    "project": "InternalLadder",
+    "requested_il": "LD M20\nOR M21\nAND M22\nANI M23\nOUT M30\nLD M30\nANI M24\nOUT M31\n",
+    "readback_il": "//\nLD\t\t M20\nOR\t\t M21\nAND\t\t M22\nANI\t\t M23\nOUT\t\t M30\nLD\t\t M30\nANI\t\t M24\nOUT\t\t M31\n//\n\n//\n\n//\n\n//",
+    "readback_matches": true,
+    "rounds": [
+      {
+        "iteration": 1,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H3U",
+        "files": {
+          "Output.prg": {
+            "size": 48,
+            "sha256": "8207a86648614c69ad665b552396115454a91698c1532a2c0f2feb339859d4ca"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      },
+      {
+        "iteration": 2,
+        "ok": true,
+        "errors": 0,
+        "architecture": "H123U",
+        "gcm_modal": "H3U",
+        "files": {
+          "Output.prg": {
+            "size": 48,
+            "sha256": "8207a86648614c69ad665b552396115454a91698c1532a2c0f2feb339859d4ca"
+          }
+        },
+        "source_blocks_unchanged": true,
+        "block_intermediate_coverage": {
+          "MAIN.LD": true
+        }
+      }
+    ],
+    "output_stable": true,
+    "source_blocks": {
+      "MAIN.LD": "129d5c9bf728d39c0bdfbbab4fb003744f770fc53d77507491460b3e7d98a3c9"
+    },
+    "initialization": {
+      "original_blocks": {
+        "MAIN.LD": "e31adb318a07a43a2a9ad209e425792ac3b17a163fc069e0f3bdff15e31c246f"
+      },
+      "normalized_blocks": {
+        "MAIN.LD": "129d5c9bf728d39c0bdfbbab4fb003744f770fc53d77507491460b3e7d98a3c9"
+      },
+      "logic_readback_matches": true,
+      "source_is_freshly_generated": true
+    },
+    "toolchain_profile": "autoshop-4.12.0.0-h530-local-1",
+    "hardware_profile": "H3U.dll",
+    "scope": "Internal ladder only; no ST/FB/hardware/online scope inferred",
+    "runtime_verified": false
+  },
+  "autoshop_cpu_ladder_demo:10": {
+    "status": "NATIVE_WRITE_REJECTED",
+    "native_compile": false,
+    "exit_code": 1,
+    "model": "H3U",
+    "directory": "builds/7dbfa5a9632c44afbd94ef32ecf6b7e2",
+    "stage": "write_ladder_il",
+    "fault": "invalid_operand",
+    "error": "Ladder IL -> LD conversion failed for 'MAIN.LD': 错误   ,【行3】: INVALIDPROOFOPERAND:符号未定义",
+    "vendor_diagnostic": true
+  },
+  "autoshop_synthetic_native_workflow:11": {
+    "status": "NATIVE_COMPILE_FAILED",
+    "directory": "builds/78c1f9d06f2c4c25bc80d97eb620aaf5",
+    "project": "OfflineProof",
+    "native_compile": false,
+    "exit_code": 1,
+    "error_count": 1,
+    "worker_exit": 0,
+    "readback_exact": true,
+    "main_call_verified": true,
+    "synthetic": true,
+    "fault": "missing_symbol",
+    "diagnostics": [
+      {
+        "Page": 2,
+        "Level": 1,
+        "Severity": "error",
+        "Message": "错误  OfflineProof, 【行号:1】: 'MISSINGPROOF'"
+      },
+      {
+        "Page": 2,
+        "Level": 1,
+        "Severity": "error",
+        "Message": "统计 - (1)错误"
+      }
+    ],
+    "artifacts": {
+      "Output.prg": {
+        "size": 56,
+        "sha256": "3bfe2324eba14f55199d5bb4d0ee72d265a7453fc78b0c6e66d265ae21adb63b"
+      }
+    },
+    "source": "IF M0 THEN D0 := 0; ELSIF M1 THEN D0 := D0 + 1; END_IF; MissingProof := TRUE;",
+    "runtime_verified": false
+  },
+  "autoshop_synthetic_native_workflow:12": {
+    "status": "NATIVE_COMPILED",
+    "directory": "builds/ada49154cecb4b09b17740b8b6128349",
+    "project": "OfflineProof",
+    "native_compile": true,
+    "exit_code": 0,
+    "error_count": 0,
+    "worker_exit": 0,
+    "readback_exact": true,
+    "main_call_verified": true,
+    "synthetic": true,
+    "fault": "none",
+    "diagnostics": [],
+    "artifacts": {
+      "Output.prg": {
+        "size": 56,
+        "sha256": "3bfe2324eba14f55199d5bb4d0ee72d265a7453fc78b0c6e66d265ae21adb63b"
+      },
+      "userprog.prg": {
+        "size": 256,
+        "sha256": "e0bf2b33022e2819b36e31f9cdea1626ca7191b8f33addc126eb444be044f5f2"
+      }
+    },
+    "source": "IF M0 THEN D0 := 0; ELSIF M1 THEN D0 := D0 + 1; END_IF;",
+    "runtime_verified": false
+  }
+}

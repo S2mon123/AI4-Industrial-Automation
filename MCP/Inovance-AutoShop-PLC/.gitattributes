@@ -1,0 +1,4 @@
+native/worker/*.json text eol=lf
+native/worker-lock.json text eol=lf
+native/worker/*.dll binary
+native/worker/*.exe binary

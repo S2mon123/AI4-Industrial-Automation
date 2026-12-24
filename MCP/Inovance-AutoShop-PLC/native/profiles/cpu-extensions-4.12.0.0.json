@@ -1,0 +1,35 @@
+{
+  "version": "4.12.0.0",
+  "models": {
+    "H5U": {
+      "hardware_file": "H5U.dll",
+      "files": {
+        "device/H5U.dll": "a2b687c896e42f9ad8f834dd5a241645dc72ae4315df743765b0b8b1525e317f"
+      }
+    },
+    "H3U": {
+      "hardware_file": "H3U.dll",
+      "files": {
+        "device/H3U.dll": "1094b286d96db13dd96f8d2c2dfdbf3b7bd46c67f9ddb27457f71977076b1349"
+      }
+    },
+    "H3U-XA": {
+      "hardware_file": "H3U-XA.dll",
+      "files": {
+        "device/H3U-XA.dll": "eb5a2949b071ab5e69c35e20ba4eb8e02ce451bc60ab3c153a92d5351efec47f"
+      }
+    },
+    "H2U-XP": {
+      "hardware_file": "H2U-XP.dll",
+      "files": {
+        "device/H2U-XP.dll": "94dd5b469c546305f81a4adca6333fa6f2e335ce57b109958a4a63855b308662"
+      }
+    },
+    "H1U-XP": {
+      "hardware_file": "H1U-XP.dll",
+      "files": {
+        "device/H1U-XP.dll": "1c5561790b4a44928034f05a8672398895eeaf392ff30908b6fbc5cb063fe189"
+      }
+    }
+  }
+}

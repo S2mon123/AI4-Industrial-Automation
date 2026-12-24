@@ -29,3 +29,8 @@ runtime/
 !MCP/Siemens-TIA-*/prebuilt/Microsoft.*.dll
 !MCP/Siemens-TIA-*/prebuilt/ModelContextProtocol*.dll
 !MCP/Siemens-TIA-*/prebuilt/System.*.dll
+
+.ruff_cache/
+# Only the MIT headless worker; exact bytes checked by native/worker-lock.json.
+!MCP/Inovance-AutoShop-PLC/native/worker/InovanceAutoshop.Worker.exe
+!MCP/Inovance-AutoShop-PLC/native/worker/InovanceAutoshop.Worker.dll

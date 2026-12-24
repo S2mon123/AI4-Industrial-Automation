@@ -1,0 +1,6 @@
+{
+  "worker/InovanceAutoshop.Worker.deps.json": "06ab59355c66929b597f64acdee7d87bf8cfd89a43d3572d9e2b96657ec8bd80",
+  "worker/InovanceAutoshop.Worker.dll": "41f4cb3f7e27f5a7bedd483e8d9c5a5455f84b59d5a1599cf2e01e43893988ec",
+  "worker/InovanceAutoshop.Worker.exe": "cfa8e2228485afa6cf350e0033424f7a08aaff029794f3e2624177d4a29ebfe9",
+  "worker/InovanceAutoshop.Worker.runtimeconfig.json": "ca8666237d92cc378ef2cf0e34c09ec9f64ce3ed0b0e82d3333b83594da4cab0"
+}

@@ -1,0 +1,116 @@
+{
+  "$defs": {
+    "Export": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "peer": {
+          "default": "",
+          "title": "Peer",
+          "type": "string"
+        },
+        "encoding": {
+          "default": "gb2312",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "peer_encoding": {
+          "default": "",
+          "title": "Peer Encoding",
+          "type": "string"
+        },
+        "cpu_model": {
+          "default": "unknown",
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Cpu Model",
+          "type": "string"
+        },
+        "project_id": {
+          "default": "unknown",
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Project Id",
+          "type": "string"
+        },
+        "tool_build": {
+          "default": "unknown",
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Tool Build",
+          "type": "string"
+        },
+        "firmware_target": {
+          "default": "unknown",
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Firmware Target",
+          "type": "string"
+        },
+        "mapping": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mapping"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "title": "Export",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate": {
+      "$ref": "#/$defs/Export"
+    },
+    "baseline": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Export"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "contract": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contract"
+    }
+  },
+  "required": [
+    "candidate"
+  ],
+  "title": "Job",
+  "type": "object"
+}

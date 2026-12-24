@@ -119,6 +119,44 @@
         "SIEMENS_UPPER_PROFILE",
         "SIEMENS_UPPER_MODE"
       ]
+    },
+    {
+      "id": "inovance-autoshop-plc",
+      "directory": "MCP/Inovance-AutoShop-PLC",
+      "version": "0.12.1",
+      "name": {
+        "zh-CN": "汇川 AutoShop PLC（离线试用）",
+        "en": "Inovance AutoShop PLC (offline trial)"
+      },
+      "description": {
+        "zh-CN": "CSV与离线检查可用；原生后台因安全与厂商准入评估保持阻塞。",
+        "en": "CSV and offline review; native backend blocked pending independent security and vendor review."
+      },
+      "platform": "win-x64",
+      "support": "Windows CPython 3.12 x64 / native execution BLOCKED_PENDING_REVIEW",
+      "python": "3.12",
+      "transport": "stdio",
+      "argv": [
+        "{python}",
+        "-u",
+        "{module}/start_mcp.py"
+      ],
+      "cwd": "{module}",
+      "requirements": "requirements.txt",
+      "skill": "SKILL.md",
+      "icon": "icon.svg",
+      "health": "autoshop_health",
+      "prompts": [
+        "先检查环境，再在新工作区创建 H3U 内部触点和线圈示例，原厂编译并回读，不连接设备。",
+        "为 H5U 创建自写 ST 离线算例，记录真实编译诊断与重新打开结果。"
+      ],
+      "environment": [
+        "AUTOSHOP_ROOT",
+        "AUTOSHOP_MCP_WORKSPACE",
+        "AUTOSHOP_HELP_ROOT",
+        "AUTOSHOP_FILE_CLI",
+        "AUTOSHOP_BASE_HCP"
+      ]
     }
   ]
 }
