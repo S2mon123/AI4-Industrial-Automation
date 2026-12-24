@@ -79,6 +79,25 @@
     "name": "plc_build_logic_plan"
   },
   {
+    "description": "Create a NEW offline AP21 from a UTF-8 .scl file, generate program blocks, vendor-compile, export sources, save, close and reopen in a new headless Portal for exact source readback. Uses a synthetic S7-1214C V4.2 target; no I/O connection or download. Requires create mode.",
+    "inputSchema": {
+      "properties": {
+        "outputDirectory": {
+          "type": "string"
+        },
+        "sourcePath": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sourcePath",
+        "outputDirectory"
+      ],
+      "type": "object"
+    },
+    "name": "plc_build_scl_offline"
+  },
+  {
     "description": "Capture an offline AP21 baseline into a new local directory.",
     "inputSchema": {
       "properties": {
@@ -161,6 +180,29 @@
       "type": "object"
     },
     "name": "plc_compile_block"
+  },
+  {
+    "description": "Compile offline PLC software or one block and retain structured diagnostic paths, severity and message ancestry. Requires the exact authorized test project; does not save or connect to devices.",
+    "inputSchema": {
+      "properties": {
+        "blockPath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "name": "plc_compile_report"
   },
   {
     "description": "Create a PLC tag with its address and data type.",
@@ -299,6 +341,36 @@
       "type": "object"
     },
     "name": "plc_export_block_xml"
+  },
+  {
+    "description": "Export a textual source for one exact SCL block, optionally including referenced blocks/types. Writes only a new directory and verifies nonempty output with SHA-256. No protected-block bypass.",
+    "inputSchema": {
+      "properties": {
+        "blockPath": {
+          "type": "string"
+        },
+        "outputDirectory": {
+          "type": "string"
+        },
+        "softwarePath": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "withDependencies": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "blockPath",
+        "outputDirectory"
+      ],
+      "type": "object"
+    },
+    "name": "plc_export_source_bundle"
   },
   {
     "description": "Export one PLC tag table.",

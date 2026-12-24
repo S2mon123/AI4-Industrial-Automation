@@ -28,3 +28,6 @@ metadata:
 3. 在明确的目标工程中导入源码或 XML。编译并回读后再保存。
 
 先调用 `plc_bridge_health`，再按需调用 `plc_health`。设计检查仅写新输出目录。新建工程需 create；维护既有工程需 write 与明确的测试工程绝对路径，不允许用后者替代新建权限。
+
+
+2.3.0：SCL新建用plc_build_scl_offline，要求create模式、新绝对输出目录和UTF-8源，禁止据此改用户已有工程。只有原厂编译、保存关闭、新Portal重开及源码回读均通过才说成功；两个合成FC不代表其他块型/CPU/版本或实机都已验证。现有测试工程的编译用plc_compile_report，须write和精确目标AP21，保留errors/warnings/path/parent/depth；旧编译调用isError=true时停止并读诊断。源码依赖导出只写新目录，核对diskVerified和SHA，样例外的完整库闭包未验证。

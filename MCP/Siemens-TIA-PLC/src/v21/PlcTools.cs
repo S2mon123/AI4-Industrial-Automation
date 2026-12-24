@@ -82,6 +82,27 @@ public sealed class PlcTools(ToolHost backend)
     [McpServerTool, Description("Compile the selected PLC software.")]
     public string plc_compile(string? softwarePath=null) => ToolHost.Run(()=>backend.Write(softwarePath,TiaSdk.Compile));
 
+    [McpServerTool, Description("Compile offline PLC software or one block and retain structured diagnostic paths, severity and message ancestry. Requires the exact authorized test project; does not save or connect to devices.")]
+    public string plc_compile_report(string? blockPath = null, string? softwarePath = null) =>
+        ToolHost.Run(() => backend.Write(softwarePath, plc => ToolHost.Json(CompilerReports.Capture(
+            PlcNavigator.Compile(blockPath == null ? plc : (IEngineeringServiceProvider)Block(plc, blockPath))))));
+
+    [McpServerTool, Description("Export a textual source for one exact SCL block, optionally including referenced blocks/types. Writes only a new directory and verifies nonempty output with SHA-256. No protected-block bypass.")]
+    public string plc_export_source_bundle(string blockPath, string outputDirectory, bool withDependencies = false,
+        string? softwarePath = null) => ToolHost.Run(() => backend.Read(softwarePath, plc =>
+    {
+        var block = Block(plc, blockPath);
+        if (!Same(block.ProgrammingLanguage.ToString(), "SCL"))
+            throw new InvalidOperationException("Source bundles currently require an SCL block; use native XML/document export for other languages.");
+        if (block is not IGenerateSource readable)
+            throw new InvalidOperationException("Selected block cannot generate textual source; use its native XML/document export.");
+        var folder = LadderProject.FreshArtifacts(outputDirectory);
+        var file = new FileInfo(Path.Combine(folder.FullName, "source.scl"));
+        plc.ExternalSourceGroup.GenerateSource(new[] { readable }, file,
+            withDependencies ? GenerateOptions.WithDependencies : GenerateOptions.None);
+        return ToolHost.Json(LadderProject.SourceEvidence(file, block.Name, withDependencies));
+    }));
+
     [McpServerTool, Description("Create a PLC tag with its address and data type.")]
     public string plc_create_tag(string tagTablePath,string name,string dataType,string logicalAddress="",string? softwarePath=null) =>
         ToolHost.Run(()=>backend.Write(softwarePath,plc=>Table(plc,tagTablePath).Tags.Create(name,dataType,logicalAddress).Name));

@@ -18,6 +18,13 @@ public sealed class LadDesignTools(ToolHost backend)
         return LadderProject.BuildDesignFromMcp(designPath, outputDirectory);
     });
 
+    [McpServerTool, Description("Create a NEW offline AP21 from a UTF-8 .scl file, generate program blocks, vendor-compile, export sources, save, close and reopen in a new headless Portal for exact source readback. Uses a synthetic S7-1214C V4.2 target; no I/O connection or download. Requires create mode.")]
+    public string plc_build_scl_offline(string sourcePath, string outputDirectory) => ToolHost.Run(() =>
+    {
+        backend.Require(AccessMode.Create);
+        return LadderProject.BuildScl(sourcePath, outputDirectory);
+    });
+
     [McpServerTool, Description("Build and verify a PLC from a graph-based logic plan.")]
     public string plc_build_logic_plan(string planPath, string outputDirectory) => ToolHost.Run(() =>
     {

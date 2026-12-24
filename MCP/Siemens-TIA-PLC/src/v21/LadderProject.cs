@@ -106,12 +106,14 @@ internal static partial class LadderProject
                     Mark("compile PLC software");
                     var sw = PlcNavigator.Compile(plc);
                     state["softwareCompile"] = PlcNavigator.DescribeCompilerResult(sw);
+                    state["softwareCompileReport"] = CompilerReports.Capture(sw);
                     if (sw.ErrorCount != 0) throw new InvalidOperationException("PLC software compile failed.");
                     if (plan.CompileHardware)
                     {
                         Mark("compile station hardware");
                         var hw = PlcNavigator.Compile(FindStation(project, plc, plan.Station));
                         state["hardwareCompile"] = PlcNavigator.DescribeCompilerResult(hw);
+                        state["hardwareCompileReport"] = CompilerReports.Capture(hw);
                         if (hw.ErrorCount != 0) throw new InvalidOperationException("Station hardware compile failed.");
                     }
 

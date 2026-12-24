@@ -20,6 +20,7 @@ internal static class Program
             var command = args.FirstOrDefault();
             var result = command switch
             {
+                "--plc-scl-readback" when args.Length == 2 => LadderProject.ReadbackScl(args[1]),
                 "--plc-check-design" when args.Length == 3 => LadderProject.CheckDesign(args[1], args[2]),
                 "--plc-build-design" when args.Length == 3 => LadderProject.BuildDesign(args[1], args[2]),
                 "--plc-analyze-logic" when args.Length == 3 => LadderProject.AnalyzeLogic(args[1], args[2]),

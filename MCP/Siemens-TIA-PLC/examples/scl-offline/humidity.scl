@@ -1,0 +1,21 @@
+// Synthetic internal FCs; no physical I/O, communications or runtime proof.
+FUNCTION "HumidityDemand" : Bool
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    Humidity : Int;
+    Limit : Int;
+END_VAR
+BEGIN
+    #HumidityDemand := (#Humidity < #Limit);
+END_FUNCTION
+
+FUNCTION "HumidityCall" : Bool
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+VAR_INPUT
+    Humidity : Int;
+END_VAR
+BEGIN
+    #HumidityCall := "HumidityDemand"(Humidity := #Humidity, Limit := 500);
+END_FUNCTION

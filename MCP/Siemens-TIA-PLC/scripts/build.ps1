@@ -20,6 +20,6 @@ if (-not $OutputDirectory) { $OutputDirectory = Join-Path $plugin 'runtime\v21' 
 $OutputDirectory = [System.IO.Path]::GetFullPath($OutputDirectory)
 $intermediate = Join-Path $OutputDirectory 'obj'
 $project = Join-Path $plugin 'src\v21\SiemensPlcMcp.csproj'
-dotnet build $project -c Release --nologo -o $OutputDirectory "-p:BaseIntermediateOutputPath=$intermediate/" "-p:TiaPortalLocation=$TiaRoot"
+dotnet build $project -c Release --nologo -p:RestoreLockedMode=true -o $OutputDirectory "-p:BaseIntermediateOutputPath=$intermediate/" "-p:TiaPortalLocation=$TiaRoot"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Write-Output "Local executable: $(Join-Path $OutputDirectory 'SiemensPlcMcp.exe')"
