@@ -1,0 +1,6 @@
+repository=https://github.com/jkdodin2003/inovance-autoshop-mcp
+commit=3a2fea780faef81c3065e3dcce3e8c7397d7f9cb
+commit_date=2026-12-14T09:53:34Z
+retrieved=2026-12-19
+license=MIT
+local_changes=add interceptedDialogs to compile response; keep 120000 ms compile-completion wait

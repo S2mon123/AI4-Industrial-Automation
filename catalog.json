@@ -119,6 +119,44 @@
         "SIEMENS_UPPER_PROFILE",
         "SIEMENS_UPPER_MODE"
       ]
+    },
+    {
+      "id": "inovance-autoshop-plc",
+      "directory": "MCP/Inovance-AutoShop-PLC",
+      "version": "0.12.0",
+      "name": {
+        "zh-CN": "汇川 AutoShop PLC（离线试用）",
+        "en": "Inovance AutoShop PLC (offline trial)"
+      },
+      "description": {
+        "zh-CN": "后台创建合成内部梯形图、原厂编译回读；H5U 自写 ST，固定版本离线试用。",
+        "en": "Build synthetic internal ladder projects, vendor compile/readback, and author bounded H5U ST using a pinned offline backend."
+      },
+      "platform": "win-x64",
+      "support": "AutoShop 4.12.0.0 exact hashes / H5U, H3U, H3U-XA, H2U-XP, H1U-XP internal LD only",
+      "python": "3.12",
+      "transport": "stdio",
+      "argv": [
+        "{python}",
+        "-u",
+        "{module}/start_mcp.py"
+      ],
+      "cwd": "{module}",
+      "requirements": "requirements.txt",
+      "skill": "SKILL.md",
+      "icon": "icon.svg",
+      "health": "autoshop_health",
+      "prompts": [
+        "先检查环境，再在新工作区创建 H3U 内部触点和线圈示例，原厂编译并回读，不连接设备。",
+        "为 H5U 创建自写 ST 离线算例，记录真实编译诊断与重新打开结果。"
+      ],
+      "environment": [
+        "AUTOSHOP_ROOT",
+        "AUTOSHOP_MCP_WORKSPACE",
+        "AUTOSHOP_HELP_ROOT",
+        "AUTOSHOP_FILE_CLI",
+        "AUTOSHOP_BASE_HCP"
+      ]
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "negative": {
+    "shell_exit": 1,
+    "status": "NATIVE_COMPILE_FAILED",
+    "native_compile": false,
+    "compiler_errors": 1,
+    "worker_transport_exit": 0
+  },
+  "positive": {
+    "shell_exit": 0,
+    "status": "NATIVE_COMPILED",
+    "native_compile": true,
+    "compiler_errors": 0,
+    "worker_transport_exit": 0
+  }
+}

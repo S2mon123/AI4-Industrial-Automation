@@ -1,0 +1,292 @@
+[
+  {
+    "wheel": "mcp-1.27.1-py3-none-any.whl",
+    "name": "mcp",
+    "version": "1.27.1",
+    "license": "MIT",
+    "license_files": [
+      "mcp-1.27.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "pydantic-2.13.4-py3-none-any.whl",
+    "name": "pydantic",
+    "version": "2.13.4",
+    "license": "MIT",
+    "license_files": [
+      "pydantic-2.13.4.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "pillow-11.2.1-cp312-cp312-win_amd64.whl",
+    "name": "pillow",
+    "version": "11.2.1",
+    "license": "MIT-CMU",
+    "license_files": [
+      "pillow-11.2.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "pydantic_core-2.46.4-cp312-cp312-win_amd64.whl",
+    "name": "pydantic_core",
+    "version": "2.46.4",
+    "license": "MIT",
+    "license_files": [
+      "pydantic_core-2.46.4.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "annotated_types-0.8.0-py3-none-any.whl",
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "license": "MIT",
+    "license_files": [
+      "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "anyio-4.16.0-py3-none-any.whl",
+    "name": "anyio",
+    "version": "4.16.0",
+    "license": "MIT",
+    "license_files": [
+      "anyio-4.16.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "httpx-0.29.0-py3-none-any.whl",
+    "name": "httpx",
+    "version": "0.29.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "httpx-0.29.0.dist-info/licenses/LICENSE.md"
+    ]
+  },
+  {
+    "wheel": "httpcore-1.0.9-py3-none-any.whl",
+    "name": "httpcore",
+    "version": "1.0.9",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+    ]
+  },
+  {
+    "wheel": "httpx_sse-0.4.3-py3-none-any.whl",
+    "name": "httpx-sse",
+    "version": "0.4.3",
+    "license": "MIT",
+    "license_files": [
+      "httpx_sse-0.4.3.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "jsonschema-4.26.0-py3-none-any.whl",
+    "name": "jsonschema",
+    "version": "4.26.0",
+    "license": "MIT",
+    "license_files": [
+      "jsonschema-4.26.0.dist-info/licenses/COPYING"
+    ]
+  },
+  {
+    "wheel": "pydantic_settings-2.16.4-py3-none-any.whl",
+    "name": "pydantic-settings",
+    "version": "2.16.4",
+    "license": "MIT",
+    "license_files": [
+      "pydantic_settings-2.16.4.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "pyjwt-2.15.1-py3-none-any.whl",
+    "name": "PyJWT",
+    "version": "2.15.1",
+    "license": "MIT",
+    "license_files": [
+      "pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst",
+      "pyjwt-2.15.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "python_multipart-0.0.37-py3-none-any.whl",
+    "name": "python-multipart",
+    "version": "0.0.37",
+    "license": "Apache-2.0",
+    "license_files": [
+      "python_multipart-0.0.37.dist-info/licenses/LICENSE.txt"
+    ]
+  },
+  {
+    "wheel": "pywin32-312-cp312-cp312-win_amd64.whl",
+    "name": "pywin32",
+    "version": "312",
+    "license": "PSF",
+    "license_files": [
+      "pywin32-312.dist-info/licenses/adodbapi/license.txt",
+      "pywin32-312.dist-info/licenses/com/License.txt",
+      "pywin32-312.dist-info/licenses/com/win32comext/mapi/src/MAPIStubLibrary/LICENSE",
+      "pywin32-312.dist-info/licenses/isapi/README.txt",
+      "pywin32-312.dist-info/licenses/pythonwin/License.txt",
+      "pywin32-312.dist-info/licenses/pythonwin/Scintilla/License.txt",
+      "pywin32-312.dist-info/licenses/pythonwin/pywin/idle/LICENSE.txt",
+      "pywin32-312.dist-info/licenses/win32/License.txt"
+    ]
+  },
+  {
+    "wheel": "sse_starlette-4.0.1-py3-none-any.whl",
+    "name": "sse-starlette",
+    "version": "4.0.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "sse_starlette-4.0.1.dist-info/licenses/AUTHORS",
+      "sse_starlette-4.0.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "starlette-1.11.1-py3-none-any.whl",
+    "name": "starlette",
+    "version": "1.11.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "starlette-1.11.1.dist-info/licenses/LICENSE.md"
+    ]
+  },
+  {
+    "wheel": "typing_extensions-4.16.0-py3-none-any.whl",
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0",
+    "license_files": [
+      "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "typing_inspection-0.4.5-py3-none-any.whl",
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "license": "MIT",
+    "license_files": [
+      "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "uvicorn-0.58.0-py3-none-any.whl",
+    "name": "uvicorn",
+    "version": "0.58.0",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "uvicorn-0.58.0.dist-info/licenses/LICENSE.md"
+    ]
+  },
+  {
+    "wheel": "attrs-26.1.0-py3-none-any.whl",
+    "name": "attrs",
+    "version": "26.1.0",
+    "license": "MIT",
+    "license_files": [
+      "attrs-26.1.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "click-8.5.1-py3-none-any.whl",
+    "name": "click",
+    "version": "8.5.1",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "click-8.5.1.dist-info/licenses/LICENSE.txt"
+    ]
+  },
+  {
+    "wheel": "cryptography-51.0.1-cp311-abi3-win_amd64.whl",
+    "name": "cryptography",
+    "version": "51.0.1",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "license_files": [
+      "cryptography-51.0.1.dist-info/licenses/LICENSE",
+      "cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+      "cryptography-51.0.1.dist-info/licenses/LICENSE.BSD"
+    ]
+  },
+  {
+    "wheel": "h11-0.16.0-py3-none-any.whl",
+    "name": "h11",
+    "version": "0.16.0",
+    "license": "MIT",
+    "license_files": [
+      "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+    ]
+  },
+  {
+    "wheel": "idna-3.22-py3-none-any.whl",
+    "name": "idna",
+    "version": "3.22",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "idna-3.22.dist-info/licenses/LICENSE.md"
+    ]
+  },
+  {
+    "wheel": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+    "name": "jsonschema-specifications",
+    "version": "2025.9.1",
+    "license": "MIT",
+    "license_files": [
+      "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+    ]
+  },
+  {
+    "wheel": "python_dotenv-1.2.4-py3-none-any.whl",
+    "name": "python-dotenv",
+    "version": "1.2.4",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "python_dotenv-1.2.4.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "referencing-0.37.0-py3-none-any.whl",
+    "name": "referencing",
+    "version": "0.37.0",
+    "license": "MIT",
+    "license_files": [
+      "referencing-0.37.0.dist-info/licenses/COPYING"
+    ]
+  },
+  {
+    "wheel": "rpds_py-2026.9.1-cp312-cp312-win_amd64.whl",
+    "name": "rpds-py",
+    "version": "2026.9.1",
+    "license": "MIT",
+    "license_files": [
+      "rpds_py-2026.9.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "certifi-2026.11.20-py3-none-any.whl",
+    "name": "certifi",
+    "version": "2026.11.20",
+    "license": "MPL-2.0",
+    "license_files": [
+      "certifi-2026.11.20.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "cffi-2.1.1-cp312-cp312-win_amd64.whl",
+    "name": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0",
+    "license_files": [
+      "cffi-2.1.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "wheel": "pycparser-3.12-py3-none-any.whl",
+    "name": "pycparser",
+    "version": "3.12",
+    "license": "BSD-3-Clause",
+    "license_files": [
+      "pycparser-3.12.dist-info/licenses/LICENSE"
+    ]
+  }
+]
