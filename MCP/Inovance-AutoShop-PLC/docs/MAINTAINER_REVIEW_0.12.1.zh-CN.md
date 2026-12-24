@@ -1,3 +1,5 @@
+> 记录阶段：以下为上传前的本地验收，保留其当时的NOT RUN状态。用户随后授权上传修复候选并复验；准确远端SHA和新拉取结果以源仓PR及Connector docs-only提案为准。原生执行与安全/厂商准入仍BLOCKED。
+
 # 维护者反馈处理：0.12.1 本地候选
 
 反馈来源：[Cai-aa PR#4评论](https://github.com/Cai-aa/EngiAxis-Connector/pull/4#issuecomment-8028687194)。原版本c34d896的两个JSON锁用了工作区CRLF哈希，Git原始blob与GitHub tarball是LF，维护者指出的问题已在本机复现。

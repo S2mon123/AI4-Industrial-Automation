@@ -10,4 +10,4 @@
 
 [维护者反馈处理和分发测试](docs/MAINTAINER_REVIEW_0.12.1.zh-CN.md)、[安全与厂商接口评估](docs/SECURITY_REVIEW_0.12.1.zh-CN.md)列明PASS/FAIL/BLOCKED/NOT RUN。0.12.0原生LD/ST/编译证据保留为历史记录，不能称本候选原生可执行。InoTouchPad本轮没有新增工作，既有CSV/静态预览不作为原生界面证据。
 
-本轮仅本地提交和交付，没有推送、公开回复、合并、发布、提权、系统安全配置变更、GUI自动化或设备连接/下载。其他PLC/HMI模块保持原提交字节。
+本地复测阶段没有推送。随后用户授权将修复分支上传并进行GitHub原始字节/归档复验；准确远端SHA与结果记录在对应PR及Connector docs-only提案，不把上传视作准入。没有合并、发布、提权、系统安全配置变更、GUI自动化或设备连接/下载。其他PLC/HMI模块保持原提交字节。
