@@ -297,6 +297,7 @@ internal static partial class LadderProject
                         Stage("compile hardware-only project");
                         var check = PlcNavigator.Compile(FindStation(project, plc, data.Station));
                         evidence["hardwareCompile"] = PlcNavigator.DescribeCompilerResult(check);
+                        evidence["hardwareCompileReport"] = CompilerReports.Capture(check);
                         if (check.ErrorCount != 0) throw new InvalidOperationException("Hardware compile failed.");
                         project.Save();
                         saveSucceeded = true;
@@ -352,8 +353,10 @@ internal static partial class LadderProject
                     Stage("compile reconstructed PLC");
                     var sw = PlcNavigator.Compile(plc);
                     evidence["softwareCompile"] = PlcNavigator.DescribeCompilerResult(sw);
+                    evidence["softwareCompileReport"] = CompilerReports.Capture(sw);
                     var hw = PlcNavigator.Compile(FindStation(project, plc, data.Station));
                     evidence["hardwareCompile"] = PlcNavigator.DescribeCompilerResult(hw);
+                    evidence["hardwareCompileReport"] = CompilerReports.Capture(hw);
                     Stage("read back reconstructed hardware and blocks");
                     var actual = PlcNavigator.AllBlocks(plc).ToList();
                     var differences = new List<string>();

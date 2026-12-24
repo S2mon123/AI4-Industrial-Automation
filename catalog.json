@@ -8,14 +8,14 @@
     {
       "id": "siemens-tia-plc",
       "directory": "MCP/Siemens-TIA-PLC",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "name": {
         "zh-CN": "西门子博途 PLC",
         "en": "Siemens TIA PLC"
       },
       "description": {
-        "zh-CN": "设计、校验并在离线工程中生成可编辑梯形图。",
-        "en": "Design and verify editable ladder programs in offline projects."
+        "zh-CN": "生成LAD/SCL离线程序，原厂编译回读、依赖导出和结构化诊断。",
+        "en": "Generate offline LAD/SCL programs with native compile/readback, dependency source export and structured diagnostics."
       },
       "platform": "win-x64",
       "support": "V21 / STEP 7",
@@ -36,7 +36,7 @@
         "读取已打开测试工程的 PLC 块和变量表，说明每个输出的写入者。"
       ],
       "bridge": "prebuilt/SiemensPlcMcp.exe",
-      "sha256": "3ef4aba68e6e2ec8f145f06361718df20fe36b39d628f3becf0c647fe8a5aee1",
+      "sha256": "59f0bbfe758837e4251a3730252460a7bb33be60b945d7d39ad349bd6e08ec29",
       "manifest": "bridge.json",
       "environment": [
         "SIEMENS_TIA_V21_ROOT",

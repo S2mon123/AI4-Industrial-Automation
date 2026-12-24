@@ -1,4 +1,4 @@
-# Siemens-TIA-PLC
+# Siemens-TIA-PLC 2.3.0（候选）
 
 独立目录用法：在本目录用隔离的 Python 3.12 安装依赖。连接器已安装依赖时只需执行第二行，入口也支持绝对路径及任意工作目录。
 
@@ -24,3 +24,9 @@ Windows x64 / .NET Framework 4.8。保留完整 `prebuilt/`、`tools.json` 和 `
 - [梯形图设计清单](references/design-plan.md) · [工程工作流](docs/V21_LAD_WORKFLOW.zh-CN.md)
 - 用 `plc_check_lad_design` 校验 `examples/direction-design.json`，将 `outputDirectory` 设置为尚不存在的绝对路径。执行 `python scripts/test_demo_scan.py` 进行布尔扫描测试。
 - [V16 旧后端](src/v16/README.md) 独立运行，未接入 V21 入口。跨目录的三端契约测试仅在整仓运行。
+
+## 2.3.0新增
+
+PLC标准入口33工具。新增从SCL新建离线AP21并原厂编译、保存重开核对；带依赖的源码落盘导出；带对象路径、父子层级的结构化编译诊断。旧编译工具的真实错误也会返回MCP失败。MCP运行库保持2.2.0，NuGet传递依赖由packages.lock.json锁定。
+
+见 [开源对比、许可与采纳项](docs/OPENSOURCE_REVIEW.zh-CN.md) 和 [使用、实测与复现](docs/SCL_DIAGNOSTICS.zh-CN.md)。本轮SCL仅实测V21 2100.0.121.1 / S7-1214C V4.2的两个合成内部FC；不扩大到其他版本、CPU或现场运行。

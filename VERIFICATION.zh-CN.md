@@ -57,3 +57,9 @@ dotnet run --project MCP/Siemens-TIA-HMI/tests/native -c Release
 ## 发布维护者重建预编译资产
 
 客户运行无需此步。构建机需要已安装 V21、net48 目标支持、SDK、NuGet 依赖和 Python MCP 依赖。运行 `& ./MCP/Siemens-TIA-PLC/scripts/build.ps1`、`& ./MCP/Siemens-TIA-HMI/scripts/build.ps1`，然后 `python tools/package.py`。脚本核对 NuGet 资产原始字节、许可证和工具数量，生成本机桥接、依赖、NOTICE、工具契约与 SHA-256。核对并同步 catalog.json 的版本及 EXE 摘要后重新执行探活与 `tools/bundle.py`。SHA-256 用于核对包内一致性，不是数字签名。更新重复的独立入口或探活脚本时须同步，打包器检查一致性。保持 prebuilt 字节和 tools.json 的 LF，不添加 PDB、Siemens DLL 或客户数据。
+
+## 2.3.0 PLC候选 · 开源对比后增补
+
+原2.2.0验收保留。新增SCL、依赖导出和编译诊断的边界与实测，见 [本轮记录](MCP/Siemens-TIA-PLC/docs/SCL_DIAGNOSTICS.zh-CN.md) 和其evidence文件；不能将本轮结论扩大到HMI原生新功能、其他TIA版本或实机。
+
+本轮最终：PLC 33工具、HMI7、上位机9的协议与退出检查通过；SCL包内原厂正反例、独立进程重开、12项输入拒绝、依赖导出开/关、结构化和旧编译错误、SCL并发拒绝通过；原LAD原厂回归软件0错0警告、硬件0错1警告。保留过渡候选的原厂回读异常记录，后续版本及市场验收仍未进行。

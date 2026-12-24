@@ -1,5 +1,6 @@
 """Package only our binaries and byte-identical, licensed NuGet runtime assets."""
 import asyncio
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -72,7 +73,7 @@ async def package(module, build, exe):
             async with ClientSession(*streams) as client:
                 await client.initialize()
                 tools = (await client.list_tools()).tools
-    if len(tools) != (29 if module.endswith('PLC') else 6):
+    if len(tools) != (32 if module.endswith('PLC') else 6):
         raise ValueError('Review changed native tool set')
     dump(root/'tools.json', [t.model_dump(by_alias=True, exclude_none=True) for t in sorted(tools,key=lambda t:t.name)])
     dump(root/'bridge.json', {'version':version,'platform':'win-x64/net48','executable':exe, 'packages':packages,
@@ -81,8 +82,13 @@ async def package(module, build, exe):
 
 
 async def main():
-    await package('Siemens-TIA-PLC', 'runtime/v21', 'SiemensPlcMcp.exe')
-    await package('Siemens-TIA-HMI', 'runtime', 'TiaHmiMcp.exe')
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--module', choices=('Siemens-TIA-PLC', 'Siemens-TIA-HMI'), action='append')
+    selected = cli.parse_args().module or ['Siemens-TIA-PLC', 'Siemens-TIA-HMI']
+    if 'Siemens-TIA-PLC' in selected:
+        await package('Siemens-TIA-PLC', 'runtime/v21', 'SiemensPlcMcp.exe')
+    if 'Siemens-TIA-HMI' in selected:
+        await package('Siemens-TIA-HMI', 'runtime', 'TiaHmiMcp.exe')
 
 
 if __name__ == '__main__':

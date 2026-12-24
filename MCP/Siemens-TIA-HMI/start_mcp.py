@@ -24,8 +24,8 @@ BUNDLE = ROOT / 'prebuilt'
 EXE = BUNDLE / ('SiemensPlcMcp.exe' if PLC else 'TiaHmiMcp.exe')
 NATIVE = [types.Tool.model_validate(t) for t in json.loads((ROOT / 'tools.json').read_bytes())]
 SERVER = Server(NAME, version=VERSION)
-CREATE = {'plc_build_lad_design', 'plc_build_logic_plan', 'plc_lad_build_offline', 'plc_rebuild_blank'}
-WRITE = {'plc_compile', 'plc_compile_block', 'plc_save_project', 'plc_create_tag', 'plc_delete_tag',
+CREATE = {'plc_build_lad_design', 'plc_build_logic_plan', 'plc_lad_build_offline', 'plc_rebuild_blank', 'plc_build_scl_offline'}
+WRITE = {'plc_compile_report', 'plc_compile', 'plc_compile_block', 'plc_save_project', 'plc_create_tag', 'plc_delete_tag',
          'plc_update_tag', 'plc_import_block_xml', 'plc_import_block_source', 'plc_import_tag_table',
          'plc_rebuild_open_project', 'Hmi_ImportScreen', 'Hmi_SaveProject', 'Hmi_Compile'}
 OFFLINE = {'plc_check_lad_design', 'plc_lad_render_plan', 'plc_analyze_logic_plan'}
@@ -154,6 +154,15 @@ async def forward(name, args, root):
             return result('OPENNESS_ACCESS_DENIED', True)
         detail = re.sub(r'(?i)(?:[a-z]:[\\/]|\\\\)[^\n|]+', '<local path>', text)
         return result('NATIVE_ERROR', True, detail=detail[:1200])
+    # Compiler transport success does not imply a successful engineering compilation.
+    if name in {'plc_compile', 'plc_compile_block', 'plc_compile_report'}:
+        try:
+            report = json.loads(text)
+        except ValueError:
+            header = re.match(r'^state=(\w+) errors=(\d+) warnings=(\d+)', text)
+            report = dict(state=header[1], errors=int(header[2]), warnings=int(header[3]), diagnostics=text) if header else None
+        if isinstance(report, dict) and (report.get('errors', 0) or report.get('state') == 'Error'):
+            return result('COMPILE_FAILED', True, compilation=report)
     return reply
 
 

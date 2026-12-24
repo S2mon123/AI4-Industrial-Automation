@@ -263,7 +263,7 @@
     "ModelContextProtocol.Core.dll": "837c944d50a399f38d38cde978949895d74e68a069c65911a0282de6ee39bc49",
     "ModelContextProtocol.dll": "36ee55408714e206427e8715654f74e3097f4c80519cd4f6ee5a88e936eecdc5",
     "NOTICES.txt": "2cf7dd50484e69ae4fce038ce764f48cdf1b7c00d83b5acae6b2b6187e3df9e2",
-    "SiemensPlcMcp.exe": "3ef4aba68e6e2ec8f145f06361718df20fe36b39d628f3becf0c647fe8a5aee1",
+    "SiemensPlcMcp.exe": "59f0bbfe758837e4251a3730252460a7bb33be60b945d7d39ad349bd6e08ec29",
     "SiemensPlcMcp.exe.config": "b4d803358fcaf6114cd371def044dff337de57bdc10ce2a15424a3a148173da4",
     "System.Buffers.dll": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
     "System.Collections.Immutable.dll": "dc9713cf707d99589f557309c51acd3ea6cf478dc615e9655041930a82fd1e4e",
@@ -279,6 +279,6 @@
     "System.Threading.Tasks.Extensions.dll": "af4e13ef418fd89b432de20cd1dfb7fa10a7179c8dd049c9856316e50c5949ca",
     "plc_logic_plan.py": "1b97c892f8512d552828f25ca350c9bbd9db16f38ed91adef3781e942926ae4b"
   },
-  "tools_sha256": "db58c61d3a547c2747909b23e6bc3bf1504bd1806605daae16197ec7573daffa",
-  "version": "2.2.0"
+  "tools_sha256": "505458e46bf076d49e6e5fed56ac0ce324dd6ab16687f5065fee89b9811d9c17",
+  "version": "2.3.0"
 }

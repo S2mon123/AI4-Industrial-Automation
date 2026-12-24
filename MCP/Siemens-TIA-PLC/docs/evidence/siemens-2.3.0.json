@@ -1,0 +1,810 @@
+{
+  "version": "2.3.0",
+  "vendor_version": "TIA Portal V21 2100.0.121.1",
+  "api": "PublicAPI V21 net48 21.0.0.0",
+  "scope": "Synthetic S7-1214C V4.2 / two FCs / no physical runtime",
+  "positive": {
+    "status": "saved",
+    "inputSha256": "7097ae522fccbe144235e4051d9477566d7d3c7a95231f95f84b9c6112cd6416",
+    "stagedSha256": "c2d65cdf232a55ddd26bb4880628f5cd28f9d2aab284ed015c3988b623f3b91e",
+    "cpu": "OrderNumber:6ES7 214-1AG40-0XB0/V4.2",
+    "engine": "TIA Portal V21 Openness / new offline SCL project",
+    "runtimeVerified": false,
+    "generated": [
+      {
+        "Name": "HumidityDemand",
+        "Number": 1,
+        "language": "SCL"
+      },
+      {
+        "Name": "HumidityCall",
+        "Number": 2,
+        "language": "SCL"
+      }
+    ],
+    "softwareCompile": {
+      "status": "COMPILED",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [
+        {
+          "index": 0,
+          "parent": null,
+          "depth": 0,
+          "path": "OfflineCPU",
+          "state": "Success",
+          "description": "",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 1,
+          "parent": 0,
+          "depth": 1,
+          "path": "Program blocks",
+          "state": "Success",
+          "description": "",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 2,
+          "parent": 1,
+          "depth": 2,
+          "path": "Main (OB1)",
+          "state": "Success",
+          "description": "Block was successfully compiled.",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 3,
+          "parent": 1,
+          "depth": 2,
+          "path": "HumidityCall (FC2)",
+          "state": "Success",
+          "description": "Block was successfully compiled.",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 4,
+          "parent": 1,
+          "depth": 2,
+          "path": "HumidityDemand (FC1)",
+          "state": "Success",
+          "description": "Block was successfully compiled.",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 5,
+          "parent": null,
+          "depth": 0,
+          "path": null,
+          "state": "Success",
+          "description": "Compiling finished (errors: 0; warnings: 0)",
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "truncated": false,
+      "runtimeVerified": false
+    },
+    "exports": [
+      {
+        "block": "HumidityDemand",
+        "file": "<test-output>\\packaged RC3 SCL 中文\\positive\\exports\\000.scl",
+        "bytes": 308,
+        "sha256": "f6b047e767abe88064da8ef7724710513b96f956a8051c4173b77306ae7cc6b6",
+        "withDependencies": false,
+        "dependencyClosureVerified": false,
+        "diskVerified": true
+      },
+      {
+        "block": "HumidityCall",
+        "file": "<test-output>\\packaged RC3 SCL 中文\\positive\\exports\\001.scl",
+        "bytes": 239,
+        "sha256": "4ab96c1d2befa93f5336ffbb922cc84e2cd4962531a0bf33e8e2cfd5d848d8af",
+        "withDependencies": false,
+        "dependencyClosureVerified": false,
+        "diskVerified": true
+      }
+    ],
+    "reopen": [
+      {
+        "name": "HumidityDemand",
+        "file": "<test-output>\\packaged RC3 SCL 中文\\positive\\reopened\\000.scl",
+        "sha256": "f6b047e767abe88064da8ef7724710513b96f956a8051c4173b77306ae7cc6b6",
+        "sourceMatches": true
+      },
+      {
+        "name": "HumidityCall",
+        "file": "<test-output>\\packaged RC3 SCL 中文\\positive\\reopened\\001.scl",
+        "sha256": "4ab96c1d2befa93f5336ffbb922cc84e2cd4962531a0bf33e8e2cfd5d848d8af",
+        "sourceMatches": true
+      }
+    ],
+    "creatorPid": 24728,
+    "readerPid": 29656,
+    "independentReadbackProcess": true
+  },
+  "negative": {
+    "status": "failed",
+    "inputSha256": "8c72327a3cdc3f8fdb14372043f3f00085b09138f2f17d8c18b497dfd4355f4c",
+    "stagedSha256": "7c09815b68dcd3d8bc7846f88420a6192ab6e65b69b1e1ff70521f0158aa6d3a",
+    "cpu": "OrderNumber:6ES7 214-1AG40-0XB0/V4.2",
+    "engine": "TIA Portal V21 Openness / new offline SCL project",
+    "runtimeVerified": false,
+    "generated": [
+      {
+        "Name": "BadProof",
+        "Number": 1,
+        "language": "SCL"
+      }
+    ],
+    "softwareCompile": {
+      "status": "COMPILE_FAILED",
+      "state": "Error",
+      "errors": 1,
+      "warnings": 0,
+      "messages": [
+        {
+          "index": 0,
+          "parent": null,
+          "depth": 0,
+          "path": "OfflineCPU",
+          "state": "Error",
+          "description": "",
+          "errors": 1,
+          "warnings": 0
+        },
+        {
+          "index": 1,
+          "parent": 0,
+          "depth": 1,
+          "path": "Program blocks",
+          "state": "Error",
+          "description": "",
+          "errors": 1,
+          "warnings": 0
+        },
+        {
+          "index": 2,
+          "parent": 1,
+          "depth": 2,
+          "path": "Main (OB1)",
+          "state": "Success",
+          "description": "Block was successfully compiled.",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 3,
+          "parent": 1,
+          "depth": 2,
+          "path": "BadProof (FC1)",
+          "state": "Error",
+          "description": "",
+          "errors": 1,
+          "warnings": 0
+        },
+        {
+          "index": 4,
+          "parent": 3,
+          "depth": 3,
+          "path": "1",
+          "state": "Error",
+          "description": "Tag #MissingProof not defined.",
+          "errors": 1,
+          "warnings": 0
+        },
+        {
+          "index": 5,
+          "parent": null,
+          "depth": 0,
+          "path": null,
+          "state": "Error",
+          "description": "Compiling finished (errors: 1; warnings: 0)",
+          "errors": 1,
+          "warnings": 0
+        }
+      ],
+      "truncated": false,
+      "runtimeVerified": false
+    },
+    "phase": "compile software",
+    "error": "SCL software compile failed."
+  },
+  "actual_mcp_tools": {
+    "fixture_reused": true,
+    "scope": "Synthetic S7-1214C V4.2 / V21 only",
+    "calls": [
+      {
+        "tool": "plc_compile_report",
+        "isError": false,
+        "result": {
+          "status": "COMPILED",
+          "state": "Success",
+          "errors": 0,
+          "warnings": 0,
+          "messages": [
+            {
+              "index": 0,
+              "parent": null,
+              "depth": 0,
+              "path": "OfflineCPU",
+              "state": "Information",
+              "description": "",
+              "errors": 0,
+              "warnings": 0
+            },
+            {
+              "index": 1,
+              "parent": 0,
+              "depth": 1,
+              "path": "Program blocks",
+              "state": "Information",
+              "description": "",
+              "errors": 0,
+              "warnings": 0
+            },
+            {
+              "index": 2,
+              "parent": 1,
+              "depth": 2,
+              "path": null,
+              "state": "Information",
+              "description": "No block was compiled. All blocks are up-to-date.",
+              "errors": 0,
+              "warnings": 0
+            },
+            {
+              "index": 3,
+              "parent": null,
+              "depth": 0,
+              "path": null,
+              "state": "Success",
+              "description": "Compiling finished (errors: 0; warnings: 0)",
+              "errors": 0,
+              "warnings": 0
+            }
+          ],
+          "truncated": false,
+          "runtimeVerified": false
+        }
+      },
+      {
+        "tool": "plc_export_source_bundle",
+        "isError": false,
+        "result": {
+          "block": "HumidityCall",
+          "file": "<test-output>\\diagnostics final sequential 中文\\dependency source 中文\\source.scl",
+          "bytes": 544,
+          "sha256": "20afe2460532e5a69dcf745bfb0d8bfa7953a09be50a38e829bec715f51db83e",
+          "withDependencies": true,
+          "dependencyClosureVerified": false,
+          "diskVerified": true
+        }
+      },
+      {
+        "tool": "plc_export_source_bundle",
+        "isError": false,
+        "result": {
+          "block": "HumidityCall",
+          "file": "<test-output>\\diagnostics final sequential 中文\\single source\\source.scl",
+          "bytes": 239,
+          "sha256": "4ab96c1d2befa93f5336ffbb922cc84e2cd4962531a0bf33e8e2cfd5d848d8af",
+          "withDependencies": false,
+          "dependencyClosureVerified": false,
+          "diskVerified": true
+        }
+      },
+      {
+        "tool": "plc_export_source_bundle",
+        "isError": true,
+        "result": {
+          "status": "NATIVE_ERROR",
+          "detail": "ERROR\nUse a new output directory: <local path>",
+          "hint": "Check the selected object, input, output destination and TIA diagnostics."
+        }
+      },
+      {
+        "tool": "plc_export_source_bundle",
+        "isError": true,
+        "result": {
+          "status": "NATIVE_ERROR",
+          "detail": "ERROR\nSource bundles currently require an SCL block; use native XML/document export for other languages.",
+          "hint": "Check the selected object, input, output destination and TIA diagnostics."
+        }
+      },
+      {
+        "tool": "plc_compile_report",
+        "isError": true,
+        "result": {
+          "status": "COMPILE_FAILED",
+          "compilation": {
+            "status": "COMPILE_FAILED",
+            "state": "Error",
+            "errors": 1,
+            "warnings": 0,
+            "messages": [
+              {
+                "index": 0,
+                "parent": null,
+                "depth": 0,
+                "path": "OfflineCPU",
+                "state": "Error",
+                "description": "",
+                "errors": 1,
+                "warnings": 0
+              },
+              {
+                "index": 1,
+                "parent": 0,
+                "depth": 1,
+                "path": "Program blocks",
+                "state": "Error",
+                "description": "",
+                "errors": 1,
+                "warnings": 0
+              },
+              {
+                "index": 2,
+                "parent": 1,
+                "depth": 2,
+                "path": "BadCompile (FC3)",
+                "state": "Error",
+                "description": "",
+                "errors": 1,
+                "warnings": 0
+              },
+              {
+                "index": 3,
+                "parent": 2,
+                "depth": 3,
+                "path": "2",
+                "state": "Error",
+                "description": "Tag #MissingProof not defined.",
+                "errors": 1,
+                "warnings": 0
+              },
+              {
+                "index": 4,
+                "parent": null,
+                "depth": 0,
+                "path": null,
+                "state": "Error",
+                "description": "Compiling finished (errors: 1; warnings: 0)",
+                "errors": 1,
+                "warnings": 0
+              }
+            ],
+            "truncated": false,
+            "runtimeVerified": false
+          }
+        }
+      },
+      {
+        "tool": "plc_compile",
+        "isError": true,
+        "result": {
+          "status": "COMPILE_FAILED",
+          "compilation": {
+            "state": "Error",
+            "errors": 1,
+            "warnings": 0,
+            "diagnostics": "state=Error errors=1 warnings=0\r\nTag #MissingProof not defined.\r\nCompiling finished (errors: 1; warnings: 0)"
+          }
+        }
+      },
+      {
+        "tool": "plc_compile_block",
+        "isError": true,
+        "result": {
+          "status": "COMPILE_FAILED",
+          "compilation": {
+            "state": "Error",
+            "errors": 1,
+            "warnings": 0,
+            "diagnostics": "state=Error errors=1 warnings=0\r\nTag #MissingProof not defined.\r\nCompiling finished (errors: 1; warnings: 0)"
+          }
+        }
+      }
+    ],
+    "dependency_definitions_verified": [
+      "HumidityCall",
+      "HumidityDemand"
+    ],
+    "read_mode_rejection": "PASS",
+    "status": "PASS"
+  },
+  "input_rejections": [
+    {
+      "case": "relative",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nUse an absolute local-drive UTF-8 .scl source.",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "drive_relative_source",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nUse an absolute local-drive UTF-8 .scl source.",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "root_relative_source",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nUse an absolute local-drive UTF-8 .scl source.",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "missing",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nExpected a nonempty .scl source of at most 1 MiB.",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "wrong",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nExpected a nonempty .scl source of at most 1 MiB.",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "empty",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nSource is empty.",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "binary",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\n无法将位于索引 -1 处的字节 [FF] 由指定的代码页转换为 Unicode。",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "huge",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nExpected a nonempty .scl source of at most 1 MiB.",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "existing",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nUse a new output directory: <local path>",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "drive_relative_output",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nUse an absolute local-drive output directory.",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "root_relative_output",
+      "isError": true,
+      "result": {
+        "status": "NATIVE_ERROR",
+        "detail": "ERROR\nUse an absolute local-drive output directory.",
+        "hint": "Check the selected object, input, output destination and TIA diagnostics."
+      }
+    },
+    {
+      "case": "read_mode",
+      "isError": true,
+      "result": {
+        "status": "ACCESS_DENIED",
+        "hint": "Check mode and the exact authorized test AP21. No changes attempted."
+      }
+    }
+  ],
+  "checks": {
+    "plc_stdio_33_tools": "PASS",
+    "hmi_stdio_7_tools": "PASS",
+    "upper_stdio_9_tools": "PASS",
+    "real_compile_failure_mcp_isError": "PASS",
+    "native_scl_saved_reopened_sources_match": "PASS",
+    "dependency_flag_on_off_content_diff": "PASS",
+    "read_mode_and_wrong_language_and_existing_output_rejection": "PASS",
+    "offline_demo_scan_and_three_module_contract_negative_cases": "PASS",
+    "stalled_child_initialize_cleanup": "PASS",
+    "original_lad_native_regression": "PASS",
+    "second_machine_and_market_host": "NOT RUN",
+    "source_output_guard_12_cases": "PASS",
+    "clean_zip_all_three_protocols": "PASS",
+    "clean_zip_native_scl": "PASS_RC3",
+    "scl_concurrent_second_mcp_rejection": "PASS",
+    "independent_readback_process": "PASS",
+    "legacy_compiler_diagnostic_body_preserved": "PASS",
+    "native_existing_open_fixture_compile_export": "PASS",
+    "legacy_v16_offline_unit_15": "PASS_UNIT_ONLY",
+    "classic_hmi_offline_binding_checks": "PASS_OFFLINE_ONLY"
+  },
+  "lad_regression": {
+    "status": "saved",
+    "softwareCompileReport": {
+      "status": "COMPILED",
+      "state": "Success",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [
+        {
+          "index": 0,
+          "parent": null,
+          "depth": 0,
+          "path": "DesignCPU",
+          "state": "Success",
+          "description": "",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 1,
+          "parent": 0,
+          "depth": 1,
+          "path": "Program blocks",
+          "state": "Success",
+          "description": "",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 2,
+          "parent": 1,
+          "depth": 2,
+          "path": "Main (OB1)",
+          "state": "Success",
+          "description": "Block was successfully compiled.",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 3,
+          "parent": null,
+          "depth": 0,
+          "path": null,
+          "state": "Success",
+          "description": "Compiling finished (errors: 0; warnings: 0)",
+          "errors": 0,
+          "warnings": 0
+        }
+      ],
+      "truncated": false,
+      "runtimeVerified": false
+    },
+    "hardwareCompileReport": {
+      "status": "COMPILED",
+      "state": "Warning",
+      "errors": 0,
+      "warnings": 1,
+      "messages": [
+        {
+          "index": 0,
+          "parent": null,
+          "depth": 0,
+          "path": "DesignCPU",
+          "state": "Warning",
+          "description": "",
+          "errors": 0,
+          "warnings": 1
+        },
+        {
+          "index": 1,
+          "parent": 0,
+          "depth": 1,
+          "path": "Hardware configuration",
+          "state": "Warning",
+          "description": "",
+          "errors": 0,
+          "warnings": 1
+        },
+        {
+          "index": 2,
+          "parent": 1,
+          "depth": 2,
+          "path": "DesignStation",
+          "state": "Warning",
+          "description": " ",
+          "errors": 0,
+          "warnings": 1
+        },
+        {
+          "index": 3,
+          "parent": 2,
+          "depth": 3,
+          "path": "Rack_0",
+          "state": "Warning",
+          "description": " ",
+          "errors": 0,
+          "warnings": 1
+        },
+        {
+          "index": 4,
+          "parent": 3,
+          "depth": 4,
+          "path": "DesignCPU",
+          "state": "Warning",
+          "description": " ",
+          "errors": 0,
+          "warnings": 1
+        },
+        {
+          "index": 5,
+          "parent": 4,
+          "depth": 5,
+          "path": "DesignCPU",
+          "state": "Warning",
+          "description": " ",
+          "errors": 0,
+          "warnings": 1
+        },
+        {
+          "index": 6,
+          "parent": 5,
+          "depth": 6,
+          "path": "",
+          "state": "Warning",
+          "description": "DesignCPU does not contain a configured protection level",
+          "errors": 0,
+          "warnings": 1
+        },
+        {
+          "index": 7,
+          "parent": 0,
+          "depth": 1,
+          "path": "Program blocks",
+          "state": "Information",
+          "description": "",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 8,
+          "parent": 7,
+          "depth": 2,
+          "path": null,
+          "state": "Information",
+          "description": "No block was compiled. All blocks are up-to-date.",
+          "errors": 0,
+          "warnings": 0
+        },
+        {
+          "index": 9,
+          "parent": null,
+          "depth": 0,
+          "path": null,
+          "state": "Warning",
+          "description": "Compiling finished (errors: 0; warnings: 1)",
+          "errors": 0,
+          "warnings": 1
+        }
+      ],
+      "truncated": false,
+      "runtimeVerified": false
+    },
+    "tagReadback": [
+      {
+        "name": "Ready",
+        "type": "Bool",
+        "address": "%M40.0"
+      },
+      {
+        "name": "Fault",
+        "type": "Bool",
+        "address": "%M40.1"
+      },
+      {
+        "name": "Finish1",
+        "type": "Bool",
+        "address": "%M40.2"
+      },
+      {
+        "name": "Request1",
+        "type": "Bool",
+        "address": "%M40.3"
+      },
+      {
+        "name": "Seen1",
+        "type": "Bool",
+        "address": "%M40.4"
+      },
+      {
+        "name": "Accepted1",
+        "type": "Bool",
+        "address": "%M40.5"
+      },
+      {
+        "name": "Result1",
+        "type": "Bool",
+        "address": "%M40.6"
+      },
+      {
+        "name": "Request2",
+        "type": "Bool",
+        "address": "%M40.7"
+      },
+      {
+        "name": "Seen2",
+        "type": "Bool",
+        "address": "%M41.0"
+      },
+      {
+        "name": "Accepted2",
+        "type": "Bool",
+        "address": "%M41.1"
+      },
+      {
+        "name": "Result2",
+        "type": "Bool",
+        "address": "%M41.2"
+      },
+      {
+        "name": "Heartbeat",
+        "type": "Bool",
+        "address": "%M41.3"
+      },
+      {
+        "name": "Finish2",
+        "type": "Bool",
+        "address": "%M41.4"
+      }
+    ],
+    "readback": [
+      {
+        "language": "LAD",
+        "sha256": "49bf1b0052403b570c85a4de230d1a93a8cc670bb0380875a7fdcb5c64b6447c",
+        "generated": true,
+        "normalizedBodyMatches": true
+      }
+    ]
+  },
+  "retained_failed_trial": {
+    "status": "failed",
+    "phase": "reopen in new Portal and compare sources",
+    "error": "Access to a disposed object of type 'Siemens.Engineering.ProjectComposition' is not possible.\n\nSystem.Runtime.Remoting.RemotingException : TIA Portal cannot be accessed because it has either been killed or is no longer running.",
+    "compiler_errors": 0,
+    "root_cause": "Not established by vendor/Windows records; original same-worker second Portal failed. No automatic retry."
+  },
+  "concurrent_scl": {
+    "isError": true,
+    "result": {
+      "status": "NATIVE_ERROR",
+      "detail": "ERROR\nAnother offline SCL job is running; reconcile its result before starting a new job.",
+      "hint": "Check the selected object, input, output destination and TIA diagnostics."
+    },
+    "output_created": false
+  },
+  "binary_sha256": "59f0bbfe758837e4251a3730252460a7bb33be60b945d7d39ad349bd6e08ec29",
+  "dependency_lock_sha256": "5fcebff3968359358be8e3139c7157ff86b751d1041fc11a27c7501d3b5a9153"
+}
