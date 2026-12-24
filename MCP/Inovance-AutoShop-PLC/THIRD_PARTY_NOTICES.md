@@ -1,3 +1,5 @@
+> 0.12.1审阅候选保留研究资产供完整性复现，原生执行BLOCKED。许可清单不构成厂商批准或独立安全评估。
+
 # Third-party notices
 
 This module's original code and synthetic examples are MIT (see LICENSE).

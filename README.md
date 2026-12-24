@@ -1,6 +1,6 @@
 # AI4 Industrial Automation
 
-四个可单独拉取的工业自动化 MCP 源码目录。面向 Windows x64 和隔离 Python 3.12。这里交付的是连接器使用的组件；Suite 面板分类、五端注册、授权和市场发布由接入方完成。西门子接入版本：2.2.0；汇川离线候选：0.12.0。
+四个可单独拉取的工业自动化 MCP 源码目录。面向 Windows x64 和隔离 Python 3.12。这里交付的是连接器使用的组件；Suite 面板分类、五端注册、授权和市场发布由接入方完成。西门子接入版本：2.2.0；汇川本地审阅候选：0.12.1（原生执行待审阻塞）。
 
 | 独立目录 | 相对入口 | 健康工具 | 默认工具数 |
 |---|---|---|---:|
@@ -32,3 +32,5 @@
 见 [验收记录及复现步骤](VERIFICATION.zh-CN.md)。原 `plugins/chatgpt` 不在源码树重复维护。需要旧版独立插件布局时，执行 `python tools/bundle.py ../codex-compat.zip --codex`，在 ZIP 内生成独立插件目录、独立清单和 Skill；宿主需使用已装依赖的 Python。该兼容包不用于 EngiAxis 拉取。源码包：`python tools/bundle.py ../source.zip`，只接受新输出文件。
 
 自有代码见 [MIT](LICENSE)。原生运行库的来源、版权及 SHA-256 见对应 `bridge.json` 与 `prebuilt/NOTICES.txt`。不包含 Siemens SDK、授权文件或实际工程。不依赖 EngiAxis 的私有源码。
+
+汇川0.12.1按维护者复核修复LF资产锁并保持原生后台安全门禁；具体分发与准入状态见模块README，不视为市场发布。

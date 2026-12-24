@@ -34,6 +34,18 @@ async def run(out):
             results["server_version"] = init.serverInfo.version
             results["tool_count"] = len((await client.list_tools()).tools)
             assert results["tool_count"] == 31
+            health = await client.call_tool("autoshop_health", {})
+            status = health.structuredContent or json.loads(health.content[0].text)
+            if not status.get("native_compile"):
+                out.write_text(
+                    json.dumps(dict(status="BLOCKED", health=status), indent=2) + "\n",
+                    encoding="utf-8",
+                )
+                print(
+                    "BLOCKED: native backend is unavailable; no native test executed",
+                    file=sys.stderr,
+                )
+                raise SystemExit(2)
 
             async def call(name, **kw):
                 response = await client.call_tool(name, kw)

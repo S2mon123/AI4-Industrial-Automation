@@ -18,7 +18,7 @@ server = FastMCP("inovance-autoshop-plc")
 Text = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=256)
 ]
-server._mcp_server.version = "0.12.0"
+server._mcp_server.version = "0.12.1"
 
 
 class Model(BaseModel):
@@ -83,10 +83,32 @@ class Frame(Model):
     value: bool | int | float | None = None
 
 
+NATIVE_EXECUTION_TOOLS = {
+    "autoshop_compile_h5u_native",
+    "autoshop_synthetic_native_workflow",
+    "autoshop_list_cpu_models",
+    "autoshop_cpu_ladder_demo",
+    "autoshop_build_cpu_ladder",
+    "autoshop_author_three_ack_st",
+    "autoshop_documented_timer_counter",
+}
+
+
 def tool(fn):
+    if fn.__name__ in NATIVE_EXECUTION_TOOLS:
+        fn.__doc__ = (
+            "BLOCKED: independent security and vendor-interface review required. "
+            + (fn.__doc__ or "")
+        )
+
     @functools.wraps(fn)
     def run(*a, **kw) -> dict[str, Any]:
         try:
+            if fn.__name__ in NATIVE_EXECUTION_TOOLS:
+                from .native_compile import worker_path, require_native_execution
+
+                worker_path()  # Preserve strict integrity diagnostics before policy rejection.
+                require_native_execution()
             return fn(*a, **kw)
         except c.Problem as e:
             return dict(status="ERROR", code=str(e))
@@ -133,6 +155,16 @@ def review(job):
     return result
 
 
+def worker_asset_integrity():
+    from .native_compile import worker_path
+
+    try:
+        worker_path()
+        return "VERIFIED"
+    except c.Problem as error:
+        return str(error)
+
+
 @tool
 def autoshop_health() -> dict[str, Any]:
     """Check local configuration without launching engineering software."""
@@ -140,7 +172,7 @@ def autoshop_health() -> dict[str, Any]:
 
     native = native_capability()
     return dict(
-        version="0.12.0",
+        version="0.12.1",
         installation_id=os.getenv("AUTOSHOP_INSTALL_ID"),
         workspace=c.ROOT.is_dir(),
         demo=not bool(os.getenv("AUTOSHOP_MCP_WORKSPACE")),
@@ -150,6 +182,8 @@ def autoshop_health() -> dict[str, Any]:
         native_compile_backend=native.get("backend"),
         native_compile_profile=native.get("profile"),
         native_compile_code=native.get("code"),
+        native_execution_policy="BLOCKED_PENDING_INDEPENDENT_SECURITY_AND_VENDOR_REVIEW",
+        worker_asset_integrity=worker_asset_integrity(),
         device_write=False,
         adapters=["H5uTcpMonitor", "mapped"],
     )

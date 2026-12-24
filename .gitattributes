@@ -3,3 +3,7 @@
 *.exe binary
 **/prebuilt/** -text whitespace=cr-at-eol
 **/prebuilt/NOTICES.txt -text whitespace=cr-at-eol,-blank-at-eof
+
+# Worker JSON bytes are part of native/worker-lock.json; Git and archives must ship LF.
+MCP/Inovance-AutoShop-PLC/native/worker/*.json text eol=lf
+MCP/Inovance-AutoShop-PLC/native/worker-lock.json text eol=lf

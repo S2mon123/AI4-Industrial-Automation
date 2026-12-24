@@ -119,7 +119,7 @@ if __name__ == "__main__":
         with client(
             module / "start_mcp.py",
             base,
-            "0.12.0",
+            "0.12.1",
             {"AUTOSHOP_MCP_WORKSPACE": str(module / "examples")},
         ) as (names, call, listed):
             assert len(names) == 31

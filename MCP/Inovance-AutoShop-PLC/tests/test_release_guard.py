@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src import core as c
-from src.native_compile import worker_call
+from src.native_compile import _worker_call_unlocked
 from src.worker_guard import WorkerGuard
 
 
@@ -59,7 +59,9 @@ class ReleaseGuard(unittest.TestCase):
 
         with patch("src.native_compile.subprocess.Popen", side_effect=spawn):
             with self.assertRaisesRegex(c.Problem, "TIMEOUT"):
-                worker_call(Path("unused"), Path("unused"), "doctor", {}, timeout=0.2)
+                _worker_call_unlocked(
+                    Path("unused"), Path("unused"), "doctor", {}, timeout=0.2
+                )
         self.assertIsNotNone(children[0].poll())
         with WorkerGuard():
             pass

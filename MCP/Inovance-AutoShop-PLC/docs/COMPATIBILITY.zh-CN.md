@@ -1,3 +1,5 @@
+> 0.12.1当前状态：原生后台执行BLOCKED，等待独立安全与厂商准入评估。以下0.12.0及更早原厂记录为历史证据，不是本候选可执行能力。见MAINTAINER_REVIEW_0.12.1.zh-CN.md。
+
 # 0.12.0 兼容矩阵
 
 唯一原厂实测工具链是 AutoShop 4.12.0.0，详见两个 native/profiles/*.json 的原始版本与 SHA-256。不能只看显示版本相同而跳过文件指纹。Windows x64、Python 3.12 x64，原生子进程 .NET 8 x86。未安装 AutoShop 时，协议/CSV 检查仍可运行；原生功能拒绝。

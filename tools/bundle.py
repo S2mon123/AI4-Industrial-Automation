@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import re
@@ -43,6 +44,13 @@ def check(root, item):
         meta["tool"]["engiaxis"]["entry"],
     ):
         assert (folder / f).is_file(), f
+    if item["id"] == "inovance-autoshop-plc":
+        spec = importlib.util.spec_from_file_location(
+            "inovance_asset_check", folder / "src/worker_assets.py"
+        )
+        assets = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(assets)
+        assets.verify(folder / "native")
     if "manifest" in item:
         manifest = json.loads((folder / item["manifest"]).read_bytes())
         assert (

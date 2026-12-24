@@ -1,3 +1,5 @@
+> 0.12.1当前状态：原生后台执行BLOCKED，等待独立安全与厂商准入评估。以下0.12.0及更早原厂记录为历史证据，不是本候选可执行能力。见MAINTAINER_REVIEW_0.12.1.zh-CN.md。
+
 # 0.12.0 验证与复现
 
 测试日期 2026-12-24。所有原生操作通过包内 STDIO MCP 入口，在新生成合成工程中进行；没有 GUI/Computer Use、现场连接或下载。厂商工具链 AutoShop 4.12.0.0，原始指纹见 native/profiles；worker 摘要见 native/worker-lock.json。

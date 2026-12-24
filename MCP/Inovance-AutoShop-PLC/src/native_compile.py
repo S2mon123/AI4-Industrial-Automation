@@ -28,37 +28,25 @@ RESULT = "@@AUTOSHOP_RES@@"
 STATUS = "NATIVE_COMPILED"
 
 
+NATIVE_EXECUTION_BLOCK = "NATIVE_BACKEND_SECURITY_REVIEW_REQUIRED"
+
+
+def require_native_execution():
+    # No environment override: security/vendor review is not a user-toggle approval.
+    c.need(False, NATIVE_EXECUTION_BLOCK)
+
+
 def worker_path():
-    override = os.getenv("AUTOSHOP_NATIVE_WORKER", "")
-    if override:
-        c.need(False, "WORKER_OVERRIDE_DISABLED_IN_CANDIDATE")
-        path = Path(override)
-        c.need(
-            path.is_absolute() and path.is_file() and path.suffix.lower() == ".exe",
-            "NATIVE_WORKER_REQUIRED",
-        )
-        return path
-    candidates = [
-        BUNDLED_WORKER,
-        MODULE
-        / "native"
-        / "autoshop-headless"
-        / "bin"
-        / "Release"
-        / "net8.0-windows"
-        / "InovanceAutoshop.Worker.exe",
-    ]
-    for path in candidates:
-        if path.is_file():
-            lock = json.loads((MODULE / "native/worker-lock.json").read_bytes())
-            for rel, digest in lock.items():
-                asset = MODULE / "native" / rel
-                c.need(
-                    asset.is_file() and c.digest(asset.read_bytes()) == digest,
-                    "NATIVE_WORKER_ASSET_MISMATCH",
-                )
-            return path
-    c.need(False, "NATIVE_WORKER_REQUIRED")
+    from .worker_assets import verify
+
+    c.need(
+        not os.getenv("AUTOSHOP_NATIVE_WORKER"), "WORKER_OVERRIDE_DISABLED_IN_CANDIDATE"
+    )
+    try:
+        verify(MODULE / "native")
+    except (OSError, ValueError) as error:
+        raise c.Problem(str(error)) from error
+    return BUNDLED_WORKER
 
 
 def load_profile():
@@ -103,9 +91,14 @@ def capability():
         profile = load_profile()
         base, _ = toolchain()
     except c.Problem as error:
-        return dict(available=False, code=str(error))
+        return dict(
+            available=False, code=str(error), worker_asset_integrity="NOT_VERIFIED"
+        )
     return dict(
-        available=True,
+        available=False,
+        code=NATIVE_EXECUTION_BLOCK,
+        worker_asset_integrity="VERIFIED",
+        execution_policy="BLOCKED_PENDING_INDEPENDENT_SECURITY_AND_VENDOR_REVIEW",
         backend="autoshop_h530_headless",
         profile=profile["name"],
         product_version=profile["product_version"],
@@ -345,7 +338,7 @@ def compile_h5u(folder):
         source_folder=folder,
         directory=token,
         project="H5U/Humidity4.hcp",
-        driver_version="0.12.0",
+        driver_version="0.12.1",
         toolchain=dict(
             profile=profile["name"],
             product_version=profile["product_version"],
@@ -393,6 +386,7 @@ def compile_h5u(folder):
 
 
 def worker_call(worker, autoshop_dir, action, args, timeout=180):
+    require_native_execution()
     from .worker_guard import WorkerGuard
 
     with WorkerGuard():

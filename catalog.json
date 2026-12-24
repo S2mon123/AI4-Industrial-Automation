@@ -123,17 +123,17 @@
     {
       "id": "inovance-autoshop-plc",
       "directory": "MCP/Inovance-AutoShop-PLC",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "name": {
         "zh-CN": "汇川 AutoShop PLC（离线试用）",
         "en": "Inovance AutoShop PLC (offline trial)"
       },
       "description": {
-        "zh-CN": "后台创建合成内部梯形图、原厂编译回读；H5U 自写 ST，固定版本离线试用。",
-        "en": "Build synthetic internal ladder projects, vendor compile/readback, and author bounded H5U ST using a pinned offline backend."
+        "zh-CN": "CSV与离线检查可用；原生后台因安全与厂商准入评估保持阻塞。",
+        "en": "CSV and offline review; native backend blocked pending independent security and vendor review."
       },
       "platform": "win-x64",
-      "support": "AutoShop 4.12.0.0 exact hashes / H5U, H3U, H3U-XA, H2U-XP, H1U-XP internal LD only",
+      "support": "Windows CPython 3.12 x64 / native execution BLOCKED_PENDING_REVIEW",
       "python": "3.12",
       "transport": "stdio",
       "argv": [

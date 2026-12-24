@@ -1,3 +1,5 @@
+> 0.12.1当前状态：原生后台执行BLOCKED，等待独立安全与厂商准入评估。以下0.12.0及更早原厂记录为历史证据，不是本候选可执行能力。见MAINTAINER_REVIEW_0.12.1.zh-CN.md。
+
 # Upstream review and commercial provenance
 
 Reviewed 2026-12-24. Repository names and README claims do not establish local support.

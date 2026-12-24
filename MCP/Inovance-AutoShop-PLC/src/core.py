@@ -203,7 +203,7 @@ def snapshot(
         sources.append(b)
     return dict(
         schema_version=1,
-        adapter="0.12.0",
+        adapter="0.12.1",
         backend="offline_export",
         sources=sources,
         variables=rows,
