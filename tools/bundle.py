@@ -71,11 +71,14 @@ def compat(root, dest, mods):
         "interface": {"displayName": "AI4 Industrial Automation"},
         "plugins": [],
     }
-    for mod, name in zip(
-        mods,
-        ["siemens-plc-engineering", "siemens-hmi-design", "siemens-upper-computer"],
-        strict=True,
-    ):
+    names = {
+        "siemens-tia-plc": "siemens-plc-engineering",
+        "siemens-tia-hmi": "siemens-hmi-design",
+        "siemens-upper-computer": "siemens-upper-computer",
+        "inovance-offline-review": "inovance-offline-review",
+    }
+    for mod in mods:
+        name = names[mod["id"]]
         path = "plugins/chatgpt/" + name
         folder = shutil.copytree(root / mod["directory"], dest / path)
         skills = folder / "skills" / mod["id"]
@@ -128,7 +131,14 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("out", type=Path)
     cli.add_argument("--codex", action="store_true")
+    cli.add_argument("--module", help="Select one source catalog module")
     args = cli.parse_args()
+    catalog = json.loads((ROOT / "catalog.json").read_bytes())
+    if args.module:
+        catalog["modules"] = [m for m in catalog["modules"] if m["id"] == args.module]
+        if not catalog["modules"]:
+            raise ValueError("Unknown module")
+    selected = {m["directory"] for m in catalog["modules"]}
     if args.out.resolve().is_relative_to(ROOT):
         raise ValueError("Choose an output outside the repository")
     paths = (
@@ -144,6 +154,10 @@ def main():
         for name in paths:
             src = ROOT / name
             if not name or not src.exists():
+                continue
+            if name.startswith("MCP/") and not any(
+                name.startswith(d + "/") for d in selected
+            ):
                 continue
             if not (
                 name.startswith(("MCP/", "tools/"))
@@ -188,12 +202,12 @@ def main():
                     raise ValueError("Local data: " + name)
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, root / name)
-        mods = json.loads((root / "catalog.json").read_bytes())["modules"]
-        assert len(mods) == 3
+        save(root / "catalog.json", catalog)
+        mods = catalog["modules"]
         for mod in mods:
             check(root, mod)
-        assert len({sha(p) for p in root.glob("MCP/*/tests/probe.py")}) == 1
-        assert len({sha(p) for p in root.glob("MCP/*/start_mcp.py")}) == 1
+        assert len({sha(p) for p in root.glob("MCP/Siemens-*/tests/probe.py")}) <= 1
+        assert len({sha(p) for p in root.glob("MCP/Siemens-*/start_mcp.py")}) <= 1
         if args.codex:
             dest = Path(temp) / "codex"
             compat(root, dest, mods)
