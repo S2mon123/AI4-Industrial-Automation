@@ -36,4 +36,3 @@ ComSvgexport 的 SetObject 面向注释层或组，不能据名称推断其等�
 原厂 GetApplicationExt 连接成功，LicenceHasModule 的 script、stab、stabemt、qdynsim 标志由接口读取。模块标志和一次合法运行不等于对许可合同用途的认证。仅在用户本机已授权接口范围内运行，未改变许可配置、激活文件或容器。
 
 归档包含原创代码、候选清单、测试和生成结果证据，以及保留许可证元数据的第三方依赖 wheel。原厂二进制、库数据库、示例 PFD、许可值、文档全文和临时 session.ini 均排除。原厂教程仍位于本机合法安装中，测试只保存来源摘要和结果，不分发原始工程。
-

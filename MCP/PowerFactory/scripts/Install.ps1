@@ -63,4 +63,3 @@ $McpConfiguration | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Pat
 & $EnvironmentPython -m powerfactory_bridge.cli --config $ConfigurationPath health
 if ($LASTEXITCODE -ne 0) { throw 'Environment check failed. Read the structured error above' }
 Write-Output 'Installed. The generated mcp.installed.json contains this machine''s launch configuration.'
-

@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "scope": "Published core bytes match the tested local candidate core. Only repository metadata, portable documentation, and sanitized evidence were prepared for publication.",
+  "scope": "Published core content matches the native-tested candidate. Git normalizes text line endings to LF. Digests below identify canonical Git blob bytes.",
   "files": {
     "cli.py": "9abf15010066212bc0d94c619d5e2e23c8e8b5cb322796280582a9461919c8c7",
     "config.py": "ac64ab47f12a2cd52a0073db8bc525cdccf5c1e3e5578ecf092ab2a3263a834c",
@@ -14,9 +14,9 @@
     "reports.py": "48ef05c73256578fd6ba7af3104527f0e7ad8aa9a36392d0e5fea52ac9711ad6",
     "worker.py": "81c09ac9437ed35e4739f087fa1b1824f2404382d7a0e6f1db90e67281b1172c",
     "workspace.py": "eb720d850c73e237773cc73c04ca196cefa463b2488e9b6915a8920390000cc8",
-    "__init__.py": "00fd51169ecb6bd569e7b8af6a47aa795cd4a1764063765dd7eeaf67fa11bee1",
+    "__init__.py": "6b462636851be6b339b0705ba2a3e5090677521afe929cb9ee9b79bfa875d05a",
     "adapters/pf2024.py": "c671fa141b449fe75db8ccc772e4c8855cb358315fa251de34f459b0235a30e0",
     "adapters/__init__.py": "f79651ee47e7f2334e10a139cc74c7296bb7589e996a6f861d5770345e8c1bbc",
-    "data/object-model.json": "4d6071a277b607a9308bb134ac9a475d14e3dce32a2f7bb47d1705abbc20190d"
+    "data/object-model.json": "3ca4ae4031e3bd13df13643fe052e12eea4476c88cffd8b7b1a4a74b6d96e142"
   }
 }

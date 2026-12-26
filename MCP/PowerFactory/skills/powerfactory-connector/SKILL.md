@@ -44,4 +44,3 @@ CLI 连续操作使用 `python cli.py session` 的 JSON-lines 请求。需要动
 超时或进程断开后，先显式重连并回读。不能自动重放写操作，也不能把失败响应解释为没有写入。许可错误保留原厂编号并使用原厂授权流程，不修改许可证。
 
 把原厂实测、接口发现、模拟单元测试和计划功能分别说明。验收逐项采用 PASS、FAIL、BLOCKED、NOT RUN。当前版本基线和恢复行为见 [工作流说明](references/workflows.md)。
-

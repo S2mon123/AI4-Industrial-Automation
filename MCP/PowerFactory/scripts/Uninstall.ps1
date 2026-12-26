@@ -24,4 +24,3 @@ $GeneratedMcpPath = Join-Path $PackageRoot 'mcp.installed.json'
 if (Test-Path -LiteralPath $GeneratedMcpPath) { Remove-Item -LiteralPath $GeneratedMcpPath -Force }
 Remove-Item -LiteralPath $RecordPath -Force
 Write-Output 'Uninstalled the connector. Environments created by this installer were removed. Reused environments, configuration, source, reports, and offline workspaces were preserved.'
-

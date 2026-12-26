@@ -4,4 +4,3 @@
   {"tool": "pf_list_projects", "arguments": {"limit": 50}},
   {"tool": "pf_disconnect"}
 ]
-

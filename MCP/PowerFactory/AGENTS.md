@@ -29,4 +29,3 @@ This new module has no Git history establishing a commit convention. Use concise
 ## Native Engineering Boundaries
 
 Default to read-only operation. Persist changes only in explicitly authorized, initialized offline workspaces. Never replay a timed-out write automatically. Keep vendor binaries, manuals, databases, credentials, and generated environments out of release archives.
-
