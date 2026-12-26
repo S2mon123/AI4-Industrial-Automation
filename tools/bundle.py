@@ -66,7 +66,13 @@ def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('out',type=Path)
     cli.add_argument('--codex',action='store_true')
+    cli.add_argument('--module',help='Select one source catalog module')
     args=cli.parse_args()
+    catalog=json.loads((ROOT/'catalog.json').read_bytes())
+    if args.module:
+        catalog['modules']=[m for m in catalog['modules'] if m['id']==args.module]
+        if not catalog['modules']: raise ValueError('Unknown module')
+    selected={m['directory'] for m in catalog['modules']}
     if args.out.resolve().is_relative_to(ROOT):
         raise ValueError('Choose an output outside the repository')
     paths=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard','-z'],cwd=ROOT).decode().split('\0')
@@ -75,6 +81,7 @@ def main():
         for name in paths:
             src=ROOT/name
             if not name or not src.exists(): continue
+            if name.startswith('MCP/') and not any(name.startswith(d+'/') for d in selected): continue
             if not (name.startswith(('MCP/','tools/')) or name in {'.gitattributes','.gitignore','README.md','LICENSE','VERIFICATION.zh-CN.md','catalog.json'}):
                 raise ValueError('Review unexpected source: '+name)
             if src.is_symlink() or not src.resolve().is_relative_to(ROOT) or re.search(r'(?i)(/Siemens\.Engineering.*\.dll$|\.(?:ap\d+|zap\d+|pfx|pdb|key|mp4|log|pyc|zip)$|/(?:bin|obj|runtime|\.codex-plugin)/)',name):
@@ -90,12 +97,13 @@ def main():
                     raise ValueError('Local data: '+name)
             (root/name).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(src,root/name)
-        mods=json.loads((root/'catalog.json').read_bytes())['modules']
+        save(root/'catalog.json',catalog)
+        mods=catalog['modules']
         assert mods and len({mod['id'] for mod in mods})==len(mods)
         assert len({mod['directory'] for mod in mods})==len(mods)
         for mod in mods: check(root,mod)
-        assert len({sha(p) for p in root.glob('MCP/Siemens-*/tests/probe.py')})==1
-        assert len({sha(p) for p in root.glob('MCP/Siemens-*/start_mcp.py')})==1
+        assert len({sha(p) for p in root.glob('MCP/Siemens-*/tests/probe.py')})<=1
+        assert len({sha(p) for p in root.glob('MCP/Siemens-*/start_mcp.py')})<=1
         if args.codex:
             dest=Path(temp)/'codex'
             compat(root,dest,mods)

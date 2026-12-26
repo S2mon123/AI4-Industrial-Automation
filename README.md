@@ -9,6 +9,10 @@
 | [上位机（Visual Studio）](MCP/Siemens-Upper-Computer/README.md) | `src/server.py` | `upper_health` | 9 |
 | [PowerFactory 原厂接口](MCP/PowerFactory/README.md) | `start_mcp.py` | `pf_health` | 28 |
 
+| [汇川离线点表审阅](MCP/Inovance-Offline-Review/README.zh-CN.md) | `start_mcp.py` | `inovance_offline_health` | 7 |
+
+汇川新增模块只审阅导出CSV/快照与声明绑定，运行态使用独立纯文本分发提交，不包含工程后台。
+
 ## 连接器接入
 
 [机器可读目录](catalog.json) 提供 IA 分类建议、模块 ID、中英文名称与介绍、各两条示范、图标、入口参数、环境变量名和 EXE 摘要。以各子目录 `pyproject.toml` 中的 `project.version` 检查版本，不解析 README。安装单位为完整子目录，不是 wheel。每个目录的 `requirements.txt` 是唯一 Python 依赖入口，打包元数据动态读取。固定 MCP 与上位机直接依赖，HMI 的 Pillow 有下限；传递依赖未做完整锁定。可将依赖安装到连接器管理的独立环境，之后不要求 setup、编译或联网。

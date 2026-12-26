@@ -1,0 +1,408 @@
+{
+  "module": "inovance-offline-review",
+  "version": "0.1.0",
+  "tool_count": 7,
+  "real_stdio": {
+    "calls": [
+      {
+        "tool": "inovance_offline_health",
+        "isError": false,
+        "result": {
+          "status": "READY",
+          "version": "0.1.0",
+          "demo": false,
+          "workspace_exists": true,
+          "software_required": false,
+          "engineering_backend": false,
+          "device_write": false,
+          "native_tools": 0,
+          "tool_count": 7,
+          "scope": "Offline exported CSV/TSV + declared binding contracts only"
+        }
+      },
+      {
+        "tool": "inovance_normalize_export",
+        "isError": false,
+        "result": {
+          "schema_version": 1,
+          "adapter": "inovance-offline-review/0.1.0",
+          "backend": "offline_export",
+          "sources": [
+            {
+              "source": "base.csv",
+              "sha256": "fe351bd728d505c47e0f56119f379d2365db9a4cb3fad04a985d5b5164a6aec0",
+              "encoding": "utf-8-sig",
+              "delimiter": ",",
+              "kind": "mapped"
+            }
+          ],
+          "variables": [
+            {
+              "values": {
+                "scope": "global",
+                "symbol": "DemoReady",
+                "type": "BOOL",
+                "namespace": "symbolic",
+                "access": "read",
+                "comment": "准备好"
+              },
+              "source_row": 2,
+              "raw": {
+                "scope": "global",
+                "symbol": "DemoReady",
+                "type": "BOOL",
+                "namespace": "symbolic",
+                "access": "read",
+                "comment": "准备好"
+              }
+            }
+          ],
+          "cpu_model": "unknown",
+          "project_id": "unknown",
+          "tool_build": "unknown",
+          "firmware_target": "unknown",
+          "total": 1,
+          "issues": []
+        }
+      },
+      {
+        "tool": "inovance_check_bindings",
+        "isError": false,
+        "result": {
+          "status": "PASS",
+          "issues": [],
+          "missing_information": [],
+          "unused": [],
+          "sources": [
+            {
+              "source": "base.csv",
+              "sha256": "fe351bd728d505c47e0f56119f379d2365db9a4cb3fad04a985d5b5164a6aec0",
+              "encoding": "utf-8-sig",
+              "delimiter": ",",
+              "kind": "mapped"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "InoTouchPad.Lamp",
+              "scope": "global",
+              "symbol": "DemoReady",
+              "row": 2,
+              "peer_row": null
+            }
+          ],
+          "checked": 1
+        }
+      },
+      {
+        "tool": "inovance_compare_snapshots",
+        "isError": false,
+        "result": {
+          "possible_renames": [],
+          "mode": "export_only",
+          "changes": [
+            {
+              "scope": "global",
+              "symbol": "DemoNew",
+              "action": "added",
+              "rows": [
+                null,
+                3
+              ],
+              "fields": {
+                "access": [
+                  null,
+                  "read"
+                ],
+                "comment": [
+                  null,
+                  "新增"
+                ],
+                "namespace": [
+                  null,
+                  "symbolic"
+                ],
+                "scope": [
+                  null,
+                  "global"
+                ],
+                "symbol": [
+                  null,
+                  "DemoNew"
+                ],
+                "type": [
+                  null,
+                  "BOOL"
+                ]
+              }
+            },
+            {
+              "scope": "global",
+              "symbol": "DemoReady",
+              "action": "changed",
+              "rows": [
+                2,
+                2
+              ],
+              "fields": {
+                "comment": [
+                  "准备好",
+                  "状态"
+                ],
+                "type": [
+                  "BOOL",
+                  "INT"
+                ]
+              }
+            }
+          ],
+          "baseline_issues": [],
+          "candidate_issues": [],
+          "sources": [
+            [
+              {
+                "source": "base.csv",
+                "sha256": "fe351bd728d505c47e0f56119f379d2365db9a4cb3fad04a985d5b5164a6aec0",
+                "encoding": "utf-8-sig",
+                "delimiter": ",",
+                "kind": "mapped"
+              }
+            ],
+            [
+              {
+                "source": "next.csv",
+                "sha256": "1871f6a272d357ec3d651740c223c084a0baf3b1171828d68aa6103196fd734a",
+                "encoding": "utf-8-sig",
+                "delimiter": ",",
+                "kind": "mapped"
+              }
+            ]
+          ],
+          "metadata": [
+            {
+              "cpu_model": "unknown",
+              "project_id": "unknown",
+              "tool_build": "unknown",
+              "firmware_target": "unknown"
+            },
+            {
+              "cpu_model": "unknown",
+              "project_id": "unknown",
+              "tool_build": "unknown",
+              "firmware_target": "unknown"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "inovance_generate_report",
+        "isError": true,
+        "result": {
+          "status": "FAIL",
+          "directory": "reports/9df1f2d9f37f4773a9fcb80867202eeb",
+          "sha256": {
+            "review.json": "b829a8a288c1448eb2e0ce3f580f67dee86211db3c7d798868704e5321d91221",
+            "review.md": "f458c7c6878be6872547513e47461803b4d6ad2ed2eb8c3b733b4a6d7ab3c88b"
+          }
+        }
+      },
+      {
+        "tool": "inovance_validate_contract",
+        "isError": false,
+        "result": {
+          "status": "PASS",
+          "bindings": 1,
+          "duplicate_ids": [],
+          "sha256": "298aca4aeb06fb1da90f5bbf50075452b1ad5f4218d0ea911e14b41bff91e166"
+        }
+      },
+      {
+        "tool": "inovance_batch_review",
+        "isError": false,
+        "result": {
+          "results": [
+            {
+              "status": "PASS",
+              "points": 1,
+              "changes": 0,
+              "sources": [
+                {
+                  "source": "base.csv",
+                  "sha256": "fe351bd728d505c47e0f56119f379d2365db9a4cb3fad04a985d5b5164a6aec0",
+                  "encoding": "utf-8-sig",
+                  "delimiter": ",",
+                  "kind": "mapped"
+                }
+              ]
+            },
+            {
+              "status": "ERROR",
+              "code": "INVALID_REVIEW_INPUT"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "inovance_normalize_export",
+        "isError": true,
+        "result": {
+          "status": "ERROR",
+          "code": "PATH_DENIED"
+        }
+      },
+      {
+        "tool": "inovance_normalize_export",
+        "isError": true,
+        "result": {
+          "status": "ERROR",
+          "code": "PATH_DENIED"
+        }
+      },
+      {
+        "tool": "inovance_normalize_export",
+        "isError": true,
+        "result": {
+          "status": "ERROR",
+          "code": "PATH_DENIED"
+        }
+      },
+      {
+        "tool": "inovance_normalize_export",
+        "isError": true,
+        "result": {
+          "status": "ERROR",
+          "code": "PATH_DENIED"
+        }
+      },
+      {
+        "tool": "inovance_normalize_export",
+        "isError": true,
+        "result": {
+          "status": "ERROR",
+          "code": "SDK_VALIDATION",
+          "message": "Input validation error: Additional properties are not allowed ('unexpected' was unexpected)"
+        }
+      },
+      {
+        "tool": "autoshop_compile_h5u_native",
+        "isError": true,
+        "result": {
+          "status": "ERROR",
+          "code": "UNKNOWN_TOOL"
+        }
+      },
+      {
+        "tool": "inovance_normalize_export",
+        "isError": true,
+        "result": {
+          "status": "ERROR",
+          "code": "SDK_VALIDATION",
+          "message": "Input validation error: 501 is greater than the maximum of 500"
+        }
+      },
+      {
+        "tool": "inovance_validate_contract",
+        "isError": true,
+        "result": {
+          "status": "FAIL",
+          "bindings": 2,
+          "duplicate_ids": [
+            "InoTouchPad.Lamp"
+          ],
+          "sha256": "49a04554c9ddad3cb673cf675cfa036a8612558c09cf4041238510cbbc1be0e0"
+        }
+      },
+      {
+        "tool": "inovance_check_bindings",
+        "isError": false,
+        "result": {
+          "status": "UNKNOWN",
+          "issues": [],
+          "missing_information": [
+            [
+              "InoTouchPad.Lamp",
+              "access"
+            ]
+          ],
+          "unused": [],
+          "sources": [
+            {
+              "source": "unknown.csv",
+              "sha256": "ab5e83662d70ef4e2673ad99102f3db21385dfcd73a6aa9b275c5854dc232bdf",
+              "encoding": "utf-8",
+              "delimiter": ",",
+              "kind": "mapped"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "InoTouchPad.Lamp",
+              "scope": "global",
+              "symbol": "DemoReady",
+              "row": 2,
+              "peer_row": null
+            }
+          ],
+          "checked": 1
+        }
+      },
+      {
+        "tool": "inovance_generate_report",
+        "isError": false,
+        "result": {
+          "status": "PASS",
+          "directory": "reports/fb65fc4a88234df0b647a924b16f4898",
+          "sha256": {
+            "review.json": "ff9fc335fa3f547f60ed0c9b00069cd0909f67145c0450fd5b1b135b66da813a",
+            "review.md": "2981e5dfa5bc009ae8236053a3dd09856be17362a9f0132cfb8d8ba97957fb57"
+          }
+        }
+      }
+    ],
+    "version": "0.1.0",
+    "tools": [
+      "inovance_batch_review",
+      "inovance_check_bindings",
+      "inovance_compare_snapshots",
+      "inovance_generate_report",
+      "inovance_normalize_export",
+      "inovance_offline_health",
+      "inovance_validate_contract"
+    ],
+    "status": "PASS",
+    "input_unchanged": true,
+    "missing_software": "PASS",
+    "prompt_workflows": "PASS",
+    "protocol_stdout_json_only": true,
+    "eof": "PASS"
+  },
+  "unit_tests": {
+    "status": "PASS",
+    "count": 12
+  },
+  "text_only_inventory": "PASS_30_LOCKED_PAYLOAD_FILES_PLUS_MANIFEST",
+  "packaging_negative_tests": [
+    "extra_executable_rejected_before_output",
+    "unexpected_runtime_import_rejected",
+    "payload_hash_tamper_rejected",
+    "extra_cache_binary_rejected"
+  ],
+  "clean_zip_and_fresh_env_install": "PASS_REQUIRE_HASHES_30_PACKAGES",
+  "pip_check": "PASS",
+  "software_required": false,
+  "engineering_backend": "ABSENT",
+  "native_tools": "ABSENT",
+  "input_unchanged": true,
+  "subtitle_zh": "汇川点表与绑定审阅",
+  "subtitle_length": 9,
+  "full_host_install_and_market": "NOT RUN",
+  "second_machine_other_platform": "NOT RUN",
+  "research_0_12_admission": "STILL_BLOCKED_SEPARATE_MODULE",
+  "git_archive_byte_regression": "PASS_ALL_LOCKED_TEXT_WITH_CORE_AUTOCRLF_TRUE",
+  "retained_failed_remote_candidate": {
+    "revision": "9778a11b1912b5a899e5c970c9eb84a87cd3e3f3",
+    "status": "FAIL_PROVENANCE_LINE_ENDING_HASH",
+    "research_assets": 0,
+    "remediation": "Move provenance into canonical UTF-8/LF build payload before hashing; add real Git archive regression; new remote SHA must be reverified."
+  }
+}
