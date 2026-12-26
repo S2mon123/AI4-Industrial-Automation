@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "Published core bytes match the tested local candidate core. Only repository metadata, portable documentation, and sanitized evidence were prepared for publication.",
+  "files": {
+    "cli.py": "9abf15010066212bc0d94c619d5e2e23c8e8b5cb322796280582a9461919c8c7",
+    "config.py": "ac64ab47f12a2cd52a0073db8bc525cdccf5c1e3e5578ecf092ab2a3263a834c",
+    "contracts.py": "aeee973ec9b9d1b21ad80d9ed7c323b55282fb3cb93f56106aad31b3e6f71484",
+    "controller.py": "dcf739315485f80d3983337d84d27c1d9eb0b4e848fb46c313737cca1b8f6040",
+    "discovery.py": "625a0682d4816a0196f39340d690eaeef8ce31cd978f14352bf92fae30d47287",
+    "embedded.py": "872cfcb0045b3fc83daff3c47b78d333de6f42e57b9f231af0e4153530884868",
+    "errors.py": "ae064d25a425913d09dd0ba9f0d76f60288e4099cff9d78e7d1e9a206e59fa90",
+    "mcp_server.py": "46375167fdf305305a351c8da26fc5152c7b6d298f9ad08d3fe8708cdc7247ad",
+    "native.py": "ac011fe3e8fd2b0ac415e7a362733d28707e7f9af97a4adbb74c4e360923de0d",
+    "reports.py": "48ef05c73256578fd6ba7af3104527f0e7ad8aa9a36392d0e5fea52ac9711ad6",
+    "worker.py": "81c09ac9437ed35e4739f087fa1b1824f2404382d7a0e6f1db90e67281b1172c",
+    "workspace.py": "eb720d850c73e237773cc73c04ca196cefa463b2488e9b6915a8920390000cc8",
+    "__init__.py": "00fd51169ecb6bd569e7b8af6a47aa795cd4a1764063765dd7eeaf67fa11bee1",
+    "adapters/pf2024.py": "c671fa141b449fe75db8ccc772e4c8855cb358315fa251de34f459b0235a30e0",
+    "adapters/__init__.py": "f79651ee47e7f2334e10a139cc74c7296bb7589e996a6f861d5770345e8c1bbc",
+    "data/object-model.json": "4d6071a277b607a9308bb134ac9a475d14e3dce32a2f7bb47d1705abbc20190d"
+  }
+}

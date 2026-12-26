@@ -25,7 +25,7 @@ def save(path, data):
 def check(root, item):
     folder=root/item['directory']
     meta=tomllib.loads((folder/'pyproject.toml').read_text(encoding='utf-8'))
-    assert item['version']==meta['project']['version'] and item['id']==meta['project']['name']
+    assert item['version']==meta['project']['version'] and item.get('distribution',item['id'])==meta['project']['name']
     assert item['health']==meta['tool']['engiaxis']['health']
     assert item['argv'][-1]=='{module}/'+meta['tool']['engiaxis']['entry']
     for f in ('LICENSE','README.md','SKILL.md','icon.svg','requirements.txt',meta['tool']['engiaxis']['entry']):
@@ -42,14 +42,17 @@ def check(root, item):
 
 def compat(root, dest, mods):
     market = {'name':'ai4-industrial-automation','interface':{'displayName':'AI4 Industrial Automation'},'plugins':[]}
-    for mod, name in zip(mods, ['siemens-plc-engineering','siemens-hmi-design','siemens-upper-computer'], strict=True):
+    legacy_names={'siemens-tia-plc':'siemens-plc-engineering','siemens-tia-hmi':'siemens-hmi-design','siemens-upper-computer':'siemens-upper-computer'}
+    for mod in mods:
+        name=legacy_names.get(mod['id'],mod['id']+'-engineering')
         path='plugins/chatgpt/'+name
         folder=shutil.copytree(root/mod['directory'],dest/path)
-        skills=folder/'skills'/mod['id']
-        skills.mkdir(parents=True)
-        shutil.copyfile(folder/'SKILL.md',skills/'SKILL.md')
-        if (folder/'references').exists():
-            shutil.copytree(folder/'references',skills/'references')
+        if not any((folder/'skills').glob('*/SKILL.md')):
+            skills=folder/'skills'/mod['id']
+            skills.mkdir(parents=True)
+            shutil.copyfile(folder/'SKILL.md',skills/'SKILL.md')
+            if (folder/'references').exists():
+                shutil.copytree(folder/'references',skills/'references')
         save(folder/'.codex-plugin/plugin.json',dict(name=name,version=mod['version'],description=mod['description']['en'],
             requires_local_executor=True,skills='./skills/',mcpServers='./.mcp.json',author={'name':'S2mon123'},license='MIT',
             interface=dict(displayName=mod['name']['en'],category='Engineering',shortDescription=mod['description']['zh-CN'])))
@@ -88,10 +91,11 @@ def main():
             (root/name).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(src,root/name)
         mods=json.loads((root/'catalog.json').read_bytes())['modules']
-        assert len(mods)==3
+        assert mods and len({mod['id'] for mod in mods})==len(mods)
+        assert len({mod['directory'] for mod in mods})==len(mods)
         for mod in mods: check(root,mod)
-        assert len({sha(p) for p in root.glob('MCP/*/tests/probe.py')})==1
-        assert len({sha(p) for p in root.glob('MCP/*/start_mcp.py')})==1
+        assert len({sha(p) for p in root.glob('MCP/Siemens-*/tests/probe.py')})==1
+        assert len({sha(p) for p in root.glob('MCP/Siemens-*/start_mcp.py')})==1
         if args.codex:
             dest=Path(temp)/'codex'
             compat(root,dest,mods)

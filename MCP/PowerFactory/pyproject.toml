@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "powerfactory-bridge"
+version = "0.2.0"
+description = "Local, isolated PowerFactory Python API bridge for MCP and CLI clients"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==1.30.0"]
+dev = ["pytest>=8,<9", "ruff>=0.15,<1", "build>=1,<2", "pytest-cov>=5,<8", "setuptools>=75", "wheel>=0.45,<1"]
+
+[project.scripts]
+pfbridge = "powerfactory_bridge.cli:main"
+pfbridge-mcp = "powerfactory_bridge.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+powerfactory_bridge = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["native: requires a licensed local PowerFactory installation"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+
+[tool.engiaxis]
+module-id = "powerfactory"
+entry = "start_mcp.py"
+health = "pf_health"
+category = "cae"
+transport = "stdio"

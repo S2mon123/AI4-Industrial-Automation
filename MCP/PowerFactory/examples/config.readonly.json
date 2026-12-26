@@ -1,0 +1,6 @@
+{
+  "allow_write": false,
+  "timeout_seconds": 60,
+  "artifact_root": "../runs"
+}
+

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "Candidate data and launch contract only. No production host was imported or configured.",
+  "sourceModule": "MCP/PowerFactory",
+  "launch": [
+    "{python}",
+    "-u",
+    "{module}/start_mcp.py"
+  ],
+  "dependencyLines": 30,
+  "requiredFiles": [
+    "start_mcp.py",
+    "cli.py",
+    "requirements.txt",
+    "runtime-requirements-lock.txt",
+    "module.json",
+    "tools.json",
+    "SKILL.md",
+    "src/powerfactory_bridge/native.py"
+  ]
+}

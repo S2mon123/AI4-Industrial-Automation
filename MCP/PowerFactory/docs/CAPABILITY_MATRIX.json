@@ -1,0 +1,873 @@
+{
+  "version": "0.2.0",
+  "dimensions": {
+    "implementation": [
+      "IMPLEMENTED",
+      "PARTIAL",
+      "NOT_IMPLEMENTED"
+    ],
+    "validation": [
+      "PASS",
+      "FAIL",
+      "BLOCKED",
+      "NOT RUN"
+    ]
+  },
+  "limits": "PASS applies only to verified_scope. Library discovery is not modelling validation. Unit tests are not native simulation evidence.",
+  "rows": [
+    {
+      "id": "discovery",
+      "capability": "安装发现、ABI、版本",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_health",
+        "pf_connect"
+      ],
+      "native_methods": [
+        "powerfactory.__version__",
+        "PE machine"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf",
+        "Help/AdvancedInstallationAndConfigurationManual_en.pdf"
+      ],
+      "verified_scope": "本机 24.0.2 / 24.0.2.0、CPython 3.12.7 x64，其他 ABI 组合未测试",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "connect"
+        }
+      ]
+    },
+    {
+      "id": "sdk",
+      "capability": "实际原厂 SDK 加载",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_context"
+      ],
+      "native_methods": [
+        "GetApplicationExt",
+        "module.__file__"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "runtime_info 记录原厂 pyd 路径/摘要和桥接加载位置，仅证明实际加载与运行能力",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "context_and_licence_modules"
+        }
+      ]
+    },
+    {
+      "id": "license",
+      "capability": "自动化许可与运行能力",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_context",
+        "pf_run_load_flow"
+      ],
+      "native_methods": [
+        "LicenceHasModule",
+        "ComLdf.Execute"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf",
+        "Help/DIgSILENT_Licence_Agreement.pdf"
+      ],
+      "verified_scope": "script/stab/stabemt/qdynsim 为会话标志，已执行原厂潮流，不对许可合同用途作认证",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "context_and_licence_modules"
+        }
+      ]
+    },
+    {
+      "id": "mode",
+      "capability": "外部 Engine 会话",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_connect",
+        "pf_disconnect"
+      ],
+      "native_methods": [
+        "GetApplicationExt",
+        "GetWorkspaceDirectory"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "拥有独立 worker，显式重连，不绑定已有 GUI",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/cli/acceptance.json",
+          "step": "fresh_native_session"
+        }
+      ]
+    },
+    {
+      "id": "readonly",
+      "capability": "默认只读与离线写边界",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_connect",
+        "write tools"
+      ],
+      "native_methods": [
+        "/readonlymode",
+        "/database.driver sqlite"
+      ],
+      "sources": [
+        "Help/AdvancedInstallationAndConfigurationManual_en.pdf"
+      ],
+      "verified_scope": "公开 MCP 只读连接及拒写已测试，未对生产数据库做变更测试",
+      "evidence": [
+        {
+          "file": "docs/validation/readonly.json",
+          "scope": "default native read-only and write denial"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "capability": "工程及研究案例选择",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_list_projects",
+        "pf_activate_project",
+        "pf_list_study_cases",
+        "pf_activate_study_case"
+      ],
+      "native_methods": [
+        "GetCurrentUser",
+        "GetContents",
+        "IntPrj.Activate",
+        "IntCase.Activate"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "精确路径、复制工程和案例选择",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "reopen_study_case"
+        }
+      ]
+    },
+    {
+      "id": "objects",
+      "capability": "模型对象、参数、单位、引用",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_list_objects",
+        "pf_get_attributes"
+      ],
+      "native_methods": [
+        "HasAttribute",
+        "GetAttribute",
+        "GetAttributeUnit",
+        "GetAttributeType",
+        "GetAttributeDescription"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "白名单对象与具名属性，完整原厂类库与属性全集未开放",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "read_device_parameters_and_units"
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "capability": "类型库与真实类型查询",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_list_types"
+      ],
+      "native_methods": [
+        "GetGlobalLibrary",
+        "GetContents"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "实际 TypLne 原厂库及工程类型引用，未验证全部设备类型",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "read_vendor_type_library"
+        }
+      ]
+    },
+    {
+      "id": "topology",
+      "capability": "拓扑和端口引用",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_topology"
+      ],
+      "native_methods": [
+        "GetAttribute(bus*)",
+        "StaCubic.GetParent",
+        "obj_id"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf",
+        "Help/UserManual_en.pdf"
+      ],
+      "verified_scope": "母线、线路、负荷、外网、两绕组和同步机端口，未实现全面拓扑算法",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "read_topology"
+        }
+      ]
+    },
+    {
+      "id": "terminal",
+      "capability": "母线建模与电压",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_create_demo",
+        "pf_read_results"
+      ],
+      "native_methods": [
+        "ElmTerm",
+        "m:u",
+        "m:phiu"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "合成 20 kV 双母线以及原厂教程八母线",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/cli/acceptance.json",
+          "step": "read_voltages_and_line_power"
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "capability": "线路与线缆类型",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_create_demo",
+        "pf_read_results",
+        "pf_list_types"
+      ],
+      "native_methods": [
+        "ElmLne",
+        "TypLne",
+        "m:P:bus1",
+        "c:loading"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf",
+        "Help/TechRef/TechRef_CableSystem.pdf"
+      ],
+      "verified_scope": "线路潮流和电缆类型查询已验证，ElmCabsys 专用系统建模未实现",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "read_voltages_and_line_power"
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "capability": "负荷建模、编辑与持久化",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_create_demo",
+        "pf_set_attributes"
+      ],
+      "native_methods": [
+        "ElmLod",
+        "plini",
+        "qlini"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf",
+        "Help/TechRef/TechRef_GeneralLoad.pdf"
+      ],
+      "verified_scope": "合成及教程负荷复制编辑，不以输入值替代求解结果",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/cli/acceptance.json",
+          "step": "saved_value_persisted"
+        }
+      ]
+    },
+    {
+      "id": "xnet",
+      "capability": "外部参考电网",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_create_demo"
+      ],
+      "native_methods": [
+        "ElmXnet"
+      ],
+      "sources": [
+        "Help/TechRef/TechRef_ExternalGrid.pdf"
+      ],
+      "verified_scope": "合成模型中的原厂参考源，其余外网工况未专项验证",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/cli/acceptance.json",
+          "step": "create_synthetic_model"
+        }
+      ]
+    },
+    {
+      "id": "transformer2",
+      "capability": "两绕组变压器",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_list_objects",
+        "pf_get_attributes"
+      ],
+      "native_methods": [
+        "ElmTr2",
+        "TypTr2",
+        "bushv",
+        "buslv",
+        "m:P:bushv"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf",
+        "Help/TechRef/TechRef_2-W-Transformer_3Phase.pdf"
+      ],
+      "verified_scope": "原厂教程两台变压器在潮流中参与计算，已回读一台的类型、连接和功率，独立从零建模未测试",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "read_parameters_units_and_results_ElmTr2"
+        }
+      ]
+    },
+    {
+      "id": "generator",
+      "capability": "同步发电机",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_list_objects",
+        "pf_get_attributes"
+      ],
+      "native_methods": [
+        "ElmSym",
+        "TypSym",
+        "pgini",
+        "m:P:bus1"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "原厂教程三台机器参与潮流，回读一台参数与功率，独立动态机器模型未测试",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "read_parameters_units_and_results_ElmSym"
+        }
+      ]
+    },
+    {
+      "id": "transformer3",
+      "capability": "三绕组与其他变压器",
+      "implementation": "PARTIAL",
+      "validation": "NOT RUN",
+      "tools": [
+        "pf_create_object",
+        "pf_get_attributes"
+      ],
+      "native_methods": [
+        "ElmTr3",
+        "TypTr3"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "通用白名单和文档发现，未做专项实例与计算验收",
+      "evidence": []
+    },
+    {
+      "id": "pv",
+      "capability": "光伏与面板",
+      "implementation": "PARTIAL",
+      "validation": "NOT RUN",
+      "tools": [
+        "pf_create_object",
+        "pf_get_attributes"
+      ],
+      "native_methods": [
+        "ElmPvsys",
+        "TypPvpanel"
+      ],
+      "sources": [
+        "Help/TechRef/TechRef_PV_System.pdf"
+      ],
+      "verified_scope": "原厂文档和通用类发现，PV 独立建模、限功率及动态控制未验证",
+      "evidence": []
+    },
+    {
+      "id": "storage_static",
+      "capability": "储能静态充放电注入",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_bess_case",
+        "pf_set_attributes"
+      ],
+      "native_methods": [
+        "ElmGenstat",
+        "pgini",
+        "qgini"
+      ],
+      "sources": [
+        "Help/TechRef/TechRef_StaticGenerator.pdf"
+      ],
+      "verified_scope": "正负 0.25 MW 稳态注入及线路功率响应，不含 SOC",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/cli/acceptance.json",
+          "step": "static_charge_discharge_response"
+        }
+      ]
+    },
+    {
+      "id": "storage_dc",
+      "capability": "原厂直流 Battery 模型",
+      "implementation": "NOT_IMPLEMENTED",
+      "validation": "NOT RUN",
+      "tools": [],
+      "native_methods": [
+        "ElmBattery",
+        "ElmBatterybi"
+      ],
+      "sources": [
+        "Help/TechRef/TechRef_Battery.pdf"
+      ],
+      "verified_scope": "文档已调查，当前未开放创建工具，需 DC 网络及变流器验证",
+      "evidence": []
+    },
+    {
+      "id": "storage_dynamic",
+      "capability": "SOC、WECC BESS、RMS/EMT",
+      "implementation": "NOT_IMPLEMENTED",
+      "validation": "NOT RUN",
+      "tools": [],
+      "native_methods": [
+        "ComInc",
+        "ComSim"
+      ],
+      "sources": [
+        "Help/TechRef/Templates/TechRef_WECC_BESS.pdf"
+      ],
+      "verified_scope": "许可标志不代替动态仿真，未执行时域/SOC 验收",
+      "evidence": []
+    },
+    {
+      "id": "pfd",
+      "capability": "PFD 隔离导入",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_import_project"
+      ],
+      "native_methods": [
+        "ComPfdimport",
+        "g_file",
+        "g_target"
+      ],
+      "sources": [
+        "Help/UserManual_en.pdf"
+      ],
+      "verified_scope": "原文件哈希不变，新离线文件夹导入，原厂 PFD 不分发",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "import_vendor_pfd_copy"
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "capability": "副本编辑与源工程保护",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_copy_project",
+        "pf_set_attributes"
+      ],
+      "native_methods": [
+        "Deactivate",
+        "AddCopy",
+        "SetAttribute"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "修改副本后回读原始工程输入",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "original_input_preserved_after_copy_edit"
+        }
+      ]
+    },
+    {
+      "id": "persistence",
+      "capability": "保存、关闭、重开、回读",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_save_project",
+        "pf_connect"
+      ],
+      "native_methods": [
+        "WriteChangesToDb",
+        "IntPrj.Activate"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "新 worker 中回读输入并重新计算，不把 flush 等同事务保证",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "saved_value_persisted"
+        }
+      ]
+    },
+    {
+      "id": "loadflow",
+      "capability": "原厂平衡交流潮流",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_prepare_load_flow",
+        "pf_run_load_flow"
+      ],
+      "native_methods": [
+        "ComLdf.Execute",
+        "IsLdfValid"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "合成与原厂教程，iopt_net=0，其他求解模式未验收",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "native_loadflow"
+        }
+      ]
+    },
+    {
+      "id": "other_calculations",
+      "capability": "短路、谐波、OPF、保护等",
+      "implementation": "NOT_IMPLEMENTED",
+      "validation": "NOT RUN",
+      "tools": [],
+      "native_methods": [
+        "ComShc and other native commands"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf",
+        "Help/UserManual_en.pdf"
+      ],
+      "verified_scope": "已发现原厂能力，未暴露执行工具或完成工程验收",
+      "evidence": []
+    },
+    {
+      "id": "results",
+      "capability": "电压、线路功率及单位结果",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_read_results",
+        "pf_get_attributes"
+      ],
+      "native_methods": [
+        "GetCalcRelevantObjects",
+        "m:*",
+        "c:loading"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf",
+        "Help/TechRef/TechRef_CommonResultVariables_LoadFlow.pdf"
+      ],
+      "verified_scope": "run_id 与原厂有效性门禁；矩阵中列明的量已测试",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "read_voltages_and_line_power"
+        }
+      ]
+    },
+    {
+      "id": "crosscheck",
+      "capability": "原厂报告数值交叉核对",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_native_report"
+      ],
+      "native_methods": [
+        "ElmRes.AddVariable",
+        "InitialiseWriting",
+        "Write",
+        "ComRes.Execute"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "66 个教程量与 9 个合成量，绝对容差 1e-6，两个提取路径来自同次原厂求解",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "independent_extraction_crosscheck"
+        }
+      ]
+    },
+    {
+      "id": "charts",
+      "capability": "JSON/CSV/HTML 与电压 SVG",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_export_results"
+      ],
+      "native_methods": [
+        "Native attribute input; connector file output"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "连接器生成报表与图表，不称作原厂单线图",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/cli/acceptance.json",
+          "step": "export_result_files"
+        }
+      ]
+    },
+    {
+      "id": "diagram_objects",
+      "capability": "单线图容器及图形引用",
+      "implementation": "PARTIAL",
+      "validation": "PASS",
+      "tools": [
+        "pf_create_diagram",
+        "pf_create_object",
+        "pf_list_diagrams"
+      ],
+      "native_methods": [
+        "IntGrfnet",
+        "IntGrf",
+        "pDataObj"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "创建/回读模型引用，完整新图布局与样式设计未实现",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/cli/acceptance.json",
+          "step": "create_native_graphic_reference"
+        }
+      ]
+    },
+    {
+      "id": "diagram_export",
+      "capability": "真正原厂单线图 SVG 导出",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "pf_export_diagram"
+      ],
+      "native_methods": [
+        "IntGrfnet.Show",
+        "ComWr.ExportGraphicTab"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "原厂教程既有单线图，校验 SVG 图元与文件摘要，无截屏",
+      "evidence": [
+        {
+          "file": "docs/validation/public-entry/mcp/acceptance.json",
+          "step": "native_svg_verified"
+        }
+      ]
+    },
+    {
+      "id": "pdf",
+      "capability": "标准 PDF 报告模板",
+      "implementation": "NOT_IMPLEMENTED",
+      "validation": "NOT RUN",
+      "tools": [],
+      "native_methods": [
+        "ComReport"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf",
+        "Help/UserManual_en.pdf"
+      ],
+      "verified_scope": "仅发现标准原厂报告接口，未配置或执行 PDF 模板",
+      "evidence": []
+    },
+    {
+      "id": "pfd_export",
+      "capability": "PFD 工程导出",
+      "implementation": "NOT_IMPLEMENTED",
+      "validation": "NOT RUN",
+      "tools": [],
+      "native_methods": [],
+      "sources": [
+        "Help/UserManual_en.pdf"
+      ],
+      "verified_scope": "当前保存在隔离 SQLite 工作区，未提供 PFD export",
+      "evidence": []
+    },
+    {
+      "id": "embedded",
+      "capability": "GUI 绑定与 ComPython 嵌入启动",
+      "implementation": "PARTIAL",
+      "validation": "BLOCKED",
+      "tools": [
+        "embedded read job"
+      ],
+      "native_methods": [
+        "ComPython.Execute",
+        "GetApplication"
+      ],
+      "sources": [
+        "Help/PythonReference_en.pdf"
+      ],
+      "verified_scope": "历史原厂拒绝 Python 内嵌套 ComPython，查询核心有旧记录，实际 GUI 启动未验收",
+      "evidence": [
+        {
+          "file": "docs/validation/embedded-constraint.json",
+          "scope": "original nesting limitation"
+        }
+      ]
+    },
+    {
+      "id": "c_api",
+      "capability": "C++ API、DPL、外部 C 接口",
+      "implementation": "NOT_IMPLEMENTED",
+      "validation": "NOT RUN",
+      "tools": [],
+      "native_methods": [],
+      "sources": [
+        "Api/PowerFactory Api.pdf",
+        "Dpl/External DPL Functions.pdf",
+        "External C Interface/External_CInterface.pdf"
+      ],
+      "verified_scope": "资源已清点，当前运行核心仅用原厂 Python API，没有编译这些替代桥接",
+      "evidence": []
+    },
+    {
+      "id": "recovery",
+      "capability": "超时、断开与拒绝自动重放",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [
+        "all tools"
+      ],
+      "native_methods": [
+        "owned worker restart"
+      ],
+      "sources": [
+        "Help/ErrorCodeReference_en.pdf"
+      ],
+      "verified_scope": "控制器单元测试覆盖超时和协议错误，实际公开入口覆盖正常断开重连；未在长时间原厂求解中强杀测试",
+      "evidence": [
+        {
+          "file": "docs/validation/automated-tests.txt",
+          "scope": "fake worker boundary tests"
+        },
+        {
+          "file": "docs/validation/public-entry/cli/acceptance.json",
+          "step": "fresh_native_session"
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "capability": "源目录与宿主格式映射",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [],
+      "native_methods": [],
+      "sources": [],
+      "verified_scope": "依据本地 EngiAxis 文档与 1.10.0 字段的静态验证，未加载正式宿主",
+      "evidence": [
+        {
+          "file": "docs/validation/catalog-contract.json"
+        }
+      ]
+    },
+    {
+      "id": "host",
+      "capability": "正式 NGX 宿主、面板与多端",
+      "implementation": "NOT_IMPLEMENTED",
+      "validation": "NOT RUN",
+      "tools": [],
+      "native_methods": [],
+      "sources": [],
+      "verified_scope": "无单独 NGX 私有开发树，候选契约保留，未改正式宿主",
+      "evidence": []
+    },
+    {
+      "id": "versions",
+      "capability": "PowerFactory 2025/2026",
+      "implementation": "NOT_IMPLEMENTED",
+      "validation": "NOT RUN",
+      "tools": [],
+      "native_methods": [],
+      "sources": [],
+      "verified_scope": "仅 24.0 适配器；其他版本没有实测，不宣称支持",
+      "evidence": []
+    },
+    {
+      "id": "distribution",
+      "capability": "离线安装、重定位、卸载",
+      "implementation": "IMPLEMENTED",
+      "validation": "PASS",
+      "tools": [],
+      "native_methods": [],
+      "sources": [],
+      "verified_scope": "在新中文/空格目录安装 wheel，从安装后的模块入口复测，并验证已有环境保护",
+      "evidence": [
+        {
+          "file": "docs/validation/installation.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "input_archive_sha256": "488a0a43b4975b9c11ef8398fa10879249dae47a3631c36deccc271eff5c4a18",
+  "installed_wheel_sha256": "f49932b0ea6919cdd30794a862f1deaed566010fd80efc878f9f4f521a424448",
+  "checks": [
+    {
+      "check": "archive_integrity",
+      "status": "PASS",
+      "verification": {
+        "status": "PASS",
+        "archive": "<LOCAL_CANDIDATE>/dist/PowerFactory-NGX-Candidate-0.2.0-Win64-Python312-Offline.zip",
+        "sha256": "488a0a43b4975b9c11ef8398fa10879249dae47a3631c36deccc271eff5c4a18",
+        "version": "0.2.0",
+        "source_files": 283,
+        "runtime_wheels": 31
+      }
+    },
+    {
+      "check": "offline_install",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_PATH>",
+        "-NoProfile",
+        "-File",
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/scripts/Install.ps1",
+        "-PythonExecutable",
+        "<LOCAL_CANDIDATE>/.venv/Scripts/python.exe",
+        "-Offline"
+      ]
+    },
+    {
+      "check": "pip_check",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+        "-m",
+        "pip",
+        "check"
+      ]
+    },
+    {
+      "check": "installed_code_location",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+        "-c",
+        "import json,powerfactory_bridge; print(json.dumps({'version':powerfactory_bridge.__version__,'file':powerfactory_bridge.__file__}))"
+      ]
+    },
+    {
+      "check": "installed_cli_tools",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+        "-m",
+        "powerfactory_bridge.cli",
+        "tools"
+      ]
+    },
+    {
+      "check": "installed_cli_health",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+        "-m",
+        "powerfactory_bridge.cli",
+        "--config",
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/config.local.json",
+        "health"
+      ]
+    },
+    {
+      "check": "installed_configuration_matches_test_entry",
+      "status": "PASS",
+      "configuration": {
+        "cwd": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory",
+        "command": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+        "args": [
+          "-m",
+          "powerfactory_bridge.mcp_server",
+          "--config",
+          "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/config.local.json"
+        ]
+      }
+    },
+    {
+      "check": "installed_full_native_workflow",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/scripts/acceptance_entrypoints.py",
+        "--entry-mode",
+        "installed",
+        "--python",
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+        "--output",
+        "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints",
+        "--workspace-root",
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces"
+      ]
+    },
+    {
+      "check": "native_worker_uses_installed_wheel",
+      "status": "PASS",
+      "runtimes": [
+        {
+          "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+          "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+          "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+          "sdk_hash_source": "controller-before-native-session",
+          "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+          "native_python_version": [
+            3,
+            12,
+            7
+          ],
+          "native_python_bits": 64,
+          "api_mode": "external-GetApplicationExt-owned-process"
+        },
+        {
+          "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+          "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+          "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+          "sdk_hash_source": "controller-before-native-session",
+          "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+          "native_python_version": [
+            3,
+            12,
+            7
+          ],
+          "native_python_bits": 64,
+          "api_mode": "external-GetApplicationExt-owned-process"
+        }
+      ]
+    },
+    {
+      "check": "uninstall_owned_environment",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_PATH>",
+        "-NoProfile",
+        "-File",
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/scripts/Uninstall.ps1"
+      ]
+    },
+    {
+      "check": "create_preexisting_environment",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_CANDIDATE>/.venv/Scripts/python.exe",
+        "-m",
+        "venv",
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv"
+      ]
+    },
+    {
+      "check": "install_reusing_environment",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_PATH>",
+        "-NoProfile",
+        "-File",
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/scripts/Install.ps1",
+        "-Offline"
+      ]
+    },
+    {
+      "check": "uninstall_reused_environment",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_PATH>",
+        "-NoProfile",
+        "-File",
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/scripts/Uninstall.ps1"
+      ]
+    },
+    {
+      "check": "preexisting_environment_usable",
+      "status": "PASS",
+      "exit_code": 0,
+      "argv": [
+        "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+        "-c",
+        "import importlib.util; assert importlib.util.find_spec('powerfactory_bridge') is None; print('Environment preserved and connector removed')"
+      ]
+    }
+  ],
+  "work_directory": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73",
+  "installed_module": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory",
+  "scope": "Strict hash offline install, real installed-module MCP and CLI native workflows, owned and preexisting environment uninstall paths."
+}

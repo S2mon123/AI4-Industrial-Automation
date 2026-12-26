@@ -119,6 +119,45 @@
         "SIEMENS_UPPER_PROFILE",
         "SIEMENS_UPPER_MODE"
       ]
+    },
+    {
+      "id": "powerfactory",
+      "directory": "MCP/PowerFactory",
+      "version": "0.2.0",
+      "name": {
+        "zh-CN": "PowerFactory 原厂接口连接器",
+        "en": "PowerFactory Native API Connector"
+      },
+      "description": {
+        "zh-CN": "通过原厂 Python API 查询工程，在授权隔离副本中建模、计算、核对及导出结果。",
+        "en": "Inspect projects and model, solve, verify, and export authorized offline copies through the original Python API."
+      },
+      "platform": "win-x64",
+      "support": "PowerFactory 24.0.2 / executable 24.0.2.0, CPython 3.12.7 x64 native acceptance baseline",
+      "python": "3.12",
+      "transport": "stdio",
+      "argv": [
+        "{python}",
+        "-u",
+        "{module}/start_mcp.py"
+      ],
+      "cwd": "{module}",
+      "requirements": "requirements.txt",
+      "skill": "SKILL.md",
+      "icon": "icon.svg",
+      "health": "pf_health",
+      "prompts": [
+        "检查本机 PowerFactory 安装、版本与连接状态，保持只读。",
+        "在授权的离线副本上计算潮流，核对电压与线路功率，并导出原厂结果和单线图。"
+      ],
+      "environment": [
+        "PFBRIDGE_CONFIG",
+        "PF_INSTALL_DIR",
+        "PF_PYTHON_EXECUTABLE"
+      ],
+      "candidateOnly": true,
+      "distribution": "powerfactory-bridge",
+      "category": "cae"
     }
   ]
 }

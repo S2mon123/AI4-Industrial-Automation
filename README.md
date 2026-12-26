@@ -1,12 +1,13 @@
 # AI4 Industrial Automation
 
-三个可单独拉取的工业自动化 MCP 源码目录。面向 Windows x64 和隔离 Python 3.12。这里交付的是连接器使用的组件；Suite 面板分类、五端注册、授权和市场发布由接入方完成。PLC候选2.3.0；HMI和上位机保持2.2.0。
+可单独拉取的工业自动化及工程仿真 MCP 源码目录。面向 Windows x64 和隔离 Python 3.12。这里交付的是连接器使用的组件；Suite 面板分类、五端注册、授权和市场发布由接入方完成。PLC候选2.3.0；HMI和上位机保持2.2.0；PowerFactory候选0.2.0。
 
 | 独立目录 | 相对入口 | 健康工具 | 默认工具数 |
 |---|---|---|---:|
 | [Siemens TIA PLC](MCP/Siemens-TIA-PLC/README.md) | `start_mcp.py` | `plc_bridge_health` | 33 |
 | [Siemens TIA HMI](MCP/Siemens-TIA-HMI/README.md) | `start_mcp.py` | `hmi_bridge_health` | 7 |
 | [上位机（Visual Studio）](MCP/Siemens-Upper-Computer/README.md) | `src/server.py` | `upper_health` | 9 |
+| [PowerFactory 原厂接口](MCP/PowerFactory/README.md) | `start_mcp.py` | `pf_health` | 28 |
 
 ## 连接器接入
 
@@ -25,8 +26,14 @@
 
 ## 构建与验证
 
-见 [验收记录及复现步骤](VERIFICATION.zh-CN.md)。原 `plugins/chatgpt` 不在源码树重复维护。需要旧版独立插件布局时，执行 `python tools/bundle.py ../codex-compat.zip --codex`，在 ZIP 内生成旧的三个插件目录、独立清单和 Skill；宿主需使用已装依赖的 Python。该兼容包不用于 EngiAxis 拉取。源码包：`python tools/bundle.py ../source.zip`，只接受新输出文件。
+见 [验收记录及复现步骤](VERIFICATION.zh-CN.md)。原 `plugins/chatgpt` 不在源码树重复维护。需要旧版独立插件布局时，执行 `python tools/bundle.py ../codex-compat.zip --codex`，按目录清单生成各模块插件目录、独立清单和 Skill，保留已有 Siemens 兼容名称；宿主需使用已装依赖的 Python。该兼容包不用于 EngiAxis 拉取。源码包：`python tools/bundle.py ../source.zip`，只接受新输出文件。
 
 自有代码见 [MIT](LICENSE)。原生运行库的来源、版权及 SHA-256 见对应 `bridge.json` 与 `prebuilt/NOTICES.txt`。不包含 Siemens SDK、授权文件或实际工程。不依赖 EngiAxis 的私有源码。
+
+## PowerFactory 候选
+
+PowerFactory 模块通过用户本机原厂 Python API 连接 2024，默认只读，仅在明确授权的隔离工作区建模和编辑。目录清单中的 `distribution` 区分软件条目 `powerfactory` 与 Python 发行名 `powerfactory-bridge`。该条目的 CAE 分类为 EngiAxis 接入建议，原有 IA 分类及 Siemens 模块保持。
+
+该模块固定了完整运行依赖版本并提供哈希锁。实际公开 CLI/MCP 进程完成合成网络、原厂教程副本、潮流、数值核对、原厂单线图 SVG、保存重开及安装卸载回归。详见 [PowerFactory 验收](MCP/PowerFactory/docs/ACCEPTANCE.md) 与 [能力矩阵](MCP/PowerFactory/docs/CAPABILITY_MATRIX.md)。不包含原厂二进制、许可、PFD、数据库或手册全文。
 
 西门子开源对比及本轮改进见 [PLC对比报告](MCP/Siemens-TIA-PLC/docs/OPENSOURCE_REVIEW.zh-CN.md)。

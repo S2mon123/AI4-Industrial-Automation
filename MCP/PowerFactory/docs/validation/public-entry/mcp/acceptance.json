@@ -1,0 +1,3643 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "name": "mcp_initialize",
+      "status": "PASS",
+      "evidence": "transport",
+      "detail": {
+        "protocol": "2025-11-25",
+        "server": {
+          "name": "powerfactory-bridge",
+          "title": null,
+          "version": "0.2.0",
+          "websiteUrl": null,
+          "icons": null
+        }
+      }
+    },
+    {
+      "name": "mcp_tools_list",
+      "status": "PASS",
+      "evidence": "transport",
+      "detail": {
+        "tool_count": 28
+      }
+    },
+    {
+      "name": "health",
+      "status": "PASS",
+      "evidence": "environment",
+      "detail": {
+        "bridge_version": "0.2.0",
+        "installations": [
+          {
+            "install_dir": "<PF_INSTALL_DIR>",
+            "executable": "<PF_INSTALL_DIR>/PowerFactory.exe",
+            "bits": 64,
+            "python_modules": [
+              "3.10",
+              "3.11",
+              "3.12",
+              "3.8",
+              "3.9"
+            ]
+          }
+        ],
+        "python": {
+          "version": [
+            3,
+            12,
+            7
+          ],
+          "bits": 64,
+          "executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe"
+        },
+        "matching_installations": 1,
+        "native_connection_tested": false,
+        "license_status": "NOT_RUN",
+        "mode": "sandbox-write",
+        "version_policy": "24.0 adapter only. Other releases require a separately tested adapter.",
+        "connected": false
+      }
+    },
+    {
+      "name": "connect",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": true,
+        "session_id": "f2b7a94c999a4fb7b0bade658feb19b8",
+        "native_version": "24.0.2",
+        "interface_version": 0,
+        "runtime_info": {
+          "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+          "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+          "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+          "sdk_hash_source": "controller-before-native-session",
+          "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+          "native_python_version": [
+            3,
+            12,
+            7
+          ],
+          "native_python_bits": 64,
+          "api_mode": "external-GetApplicationExt-owned-process"
+        },
+        "installation": "<PF_INSTALL_DIR>/",
+        "workspace": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces/mcp/中文 工作区/",
+        "database_driver": "sqlite",
+        "mode": "sandbox-write",
+        "native_database_read_only": false,
+        "user": {
+          "name": "DELL",
+          "class_name": "IntUser",
+          "path": "/DELL.IntUser"
+        },
+        "project": null,
+        "study_case": null,
+        "license_modules": {
+          "script": true,
+          "stab": true,
+          "stabemt": true,
+          "qdynsim": true
+        },
+        "license_scope": "Native module availability only. Entitlement terms and unexecuted calculations are not certified.",
+        "last_run": null
+      }
+    },
+    {
+      "name": "context_and_licence_modules",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": true,
+        "session_id": "f2b7a94c999a4fb7b0bade658feb19b8",
+        "native_version": "24.0.2",
+        "interface_version": 0,
+        "runtime_info": {
+          "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+          "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+          "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+          "sdk_hash_source": "controller-before-native-session",
+          "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+          "native_python_version": [
+            3,
+            12,
+            7
+          ],
+          "native_python_bits": 64,
+          "api_mode": "external-GetApplicationExt-owned-process"
+        },
+        "installation": "<PF_INSTALL_DIR>/",
+        "workspace": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces/mcp/中文 工作区/",
+        "database_driver": "sqlite",
+        "mode": "sandbox-write",
+        "native_database_read_only": false,
+        "user": {
+          "name": "DELL",
+          "class_name": "IntUser",
+          "path": "/DELL.IntUser"
+        },
+        "project": null,
+        "study_case": null,
+        "license_modules": {
+          "script": true,
+          "stab": true,
+          "stabemt": true,
+          "qdynsim": true
+        },
+        "license_scope": "Native module availability only. Entitlement terms and unexecuted calculations are not certified.",
+        "last_run": null
+      }
+    },
+    {
+      "name": "import_vendor_pfd_copy",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "projects": [
+          {
+            "name": "LDF",
+            "class_name": "IntPrj",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj"
+          }
+        ],
+        "folder": {
+          "name": "Entry Tutorial",
+          "class_name": "IntFolder",
+          "path": "/DELL.IntUser/Entry Tutorial"
+        },
+        "source_file": "<PF_INSTALL_DIR>/localisation/en-GB/tutorials/Base/LoadFlow.pfd",
+        "source_sha256": "ea120226c59a37de19f285201949b8e01deb962b47595628b0a06a563624652f",
+        "source_preserved": true,
+        "staged_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces/mcp/中文 工作区/pfbridge-inputs/a00c6517173649f7a14902c93d8dacdf/LoadFlow.pfd",
+        "native_command": "ComPfdimport",
+        "native_return_code": 0,
+        "activated": false,
+        "temporary_command_removed": true
+      }
+    },
+    {
+      "name": "activate_imported_project",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "LDF",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj"
+        }
+      }
+    },
+    {
+      "name": "read_study_cases",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "Study Case",
+            "class_name": "IntCase",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Study Cases.IntPrjfolder/Study Case.IntCase"
+          }
+        ],
+        "total": 1,
+        "truncated": false
+      }
+    },
+    {
+      "name": "activate_study_case",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "study_case": {
+          "name": "Study Case",
+          "class_name": "IntCase",
+          "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Study Cases.IntPrjfolder/Study Case.IntCase"
+        }
+      }
+    },
+    {
+      "name": "prepare_native_loadflow",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "command": {
+          "name": "Load Flow Calculation",
+          "class_name": "ComLdf",
+          "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Study Cases.IntPrjfolder/Study Case.IntCase/Load Flow Calculation.ComLdf"
+        },
+        "created": true,
+        "mode": "balanced-ac",
+        "iopt_net": 0
+      }
+    },
+    {
+      "name": "read_projects",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "LDF",
+            "class_name": "IntPrj",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj"
+          },
+          {
+            "name": "Project",
+            "class_name": "IntPrj",
+            "path": "/DELL.IntUser/Set/Project.IntPrj"
+          }
+        ],
+        "total": 2,
+        "truncated": false
+      }
+    },
+    {
+      "name": "read_topology",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "terminals": {
+          "items": [
+            {
+              "name": "B1",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm"
+            },
+            {
+              "name": "B2",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm"
+            },
+            {
+              "name": "B3",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm"
+            },
+            {
+              "name": "B4",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm"
+            },
+            {
+              "name": "B5",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm"
+            },
+            {
+              "name": "B6",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm"
+            },
+            {
+              "name": "B7",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm"
+            },
+            {
+              "name": "B8",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm"
+            }
+          ],
+          "total": 8,
+          "truncated": false
+        },
+        "devices": [
+          {
+            "object": {
+              "name": "Line_5-6",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-6.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_2",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm/Cub_2.StaCubic"
+                },
+                "terminal": {
+                  "name": "B5",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_2",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm/Cub_2.StaCubic"
+                },
+                "terminal": {
+                  "name": "B6",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Line_5-7",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-7.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_3",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm/Cub_3.StaCubic"
+                },
+                "terminal": {
+                  "name": "B5",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm/Cub_1.StaCubic"
+                },
+                "terminal": {
+                  "name": "B7",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Line_6-8",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-8.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_3",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm/Cub_3.StaCubic"
+                },
+                "terminal": {
+                  "name": "B6",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm/Cub_1.StaCubic"
+                },
+                "terminal": {
+                  "name": "B8",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Line_7-8",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_7-8.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_6",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm/Cub_6.StaCubic"
+                },
+                "terminal": {
+                  "name": "B7",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_4",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm/Cub_4.StaCubic"
+                },
+                "terminal": {
+                  "name": "B8",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Line_6-7",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-7.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_4",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm/Cub_4.StaCubic"
+                },
+                "terminal": {
+                  "name": "B6",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_3",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm/Cub_3.StaCubic"
+                },
+                "terminal": {
+                  "name": "B7",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Line_1-2",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-2.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm/Cub_1.StaCubic"
+                },
+                "terminal": {
+                  "name": "B1",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm/Cub_1.StaCubic"
+                },
+                "terminal": {
+                  "name": "B2",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Line_1-3",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-3.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_2",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm/Cub_2.StaCubic"
+                },
+                "terminal": {
+                  "name": "B1",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm/Cub_1.StaCubic"
+                },
+                "terminal": {
+                  "name": "B3",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Line_2-3",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-3.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_2",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm/Cub_2.StaCubic"
+                },
+                "terminal": {
+                  "name": "B2",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_2",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm/Cub_2.StaCubic"
+                },
+                "terminal": {
+                  "name": "B3",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Line_2-4",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-4.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_3",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm/Cub_3.StaCubic"
+                },
+                "terminal": {
+                  "name": "B2",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm/Cub_1.StaCubic"
+                },
+                "terminal": {
+                  "name": "B4",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Line_3-4",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_3-4.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_3",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm/Cub_3.StaCubic"
+                },
+                "terminal": {
+                  "name": "B3",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Cub_2",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm/Cub_2.StaCubic"
+                },
+                "terminal": {
+                  "name": "B4",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "T1",
+              "class_name": "ElmTr2",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/T1.ElmTr2"
+            },
+            "connections": {
+              "bushv": {
+                "cubicle": {
+                  "name": "Cub_4",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm/Cub_4.StaCubic"
+                },
+                "terminal": {
+                  "name": "B3",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm"
+                }
+              },
+              "buslv": {
+                "cubicle": {
+                  "name": "Cub_1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm/Cub_1.StaCubic"
+                },
+                "terminal": {
+                  "name": "B5",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "T2",
+              "class_name": "ElmTr2",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/T2.ElmTr2"
+            },
+            "connections": {
+              "bushv": {
+                "cubicle": {
+                  "name": "Cub_3",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm/Cub_3.StaCubic"
+                },
+                "terminal": {
+                  "name": "B4",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm"
+                }
+              },
+              "buslv": {
+                "cubicle": {
+                  "name": "Cub_1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm/Cub_1.StaCubic"
+                },
+                "terminal": {
+                  "name": "B6",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "L7",
+              "class_name": "ElmLod",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L7.ElmLod"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_3",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm/Cub_3.StaCubic"
+                },
+                "terminal": {
+                  "name": "B8",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "L6",
+              "class_name": "ElmLod",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L6.ElmLod"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_4",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm/Cub_4.StaCubic"
+                },
+                "terminal": {
+                  "name": "B7",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "L4",
+              "class_name": "ElmLod",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L4.ElmLod"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_4",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm/Cub_4.StaCubic"
+                },
+                "terminal": {
+                  "name": "B5",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "L2",
+              "class_name": "ElmLod",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L2.ElmLod"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_5",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm/Cub_5.StaCubic"
+                },
+                "terminal": {
+                  "name": "B3",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "L3",
+              "class_name": "ElmLod",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L3.ElmLod"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_4",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm/Cub_4.StaCubic"
+                },
+                "terminal": {
+                  "name": "B4",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "L1",
+              "class_name": "ElmLod",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L1.ElmLod"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_4",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm/Cub_4.StaCubic"
+                },
+                "terminal": {
+                  "name": "B2",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "L5",
+              "class_name": "ElmLod",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L5.ElmLod"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_5",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm/Cub_5.StaCubic"
+                },
+                "terminal": {
+                  "name": "B6",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "G3",
+              "class_name": "ElmSym",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/G3.ElmSym"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_5",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm/Cub_5.StaCubic"
+                },
+                "terminal": {
+                  "name": "B7",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "G2",
+              "class_name": "ElmSym",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/G2.ElmSym"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_5",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm/Cub_5.StaCubic"
+                },
+                "terminal": {
+                  "name": "B2",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "G1",
+              "class_name": "ElmSym",
+              "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/G1.ElmSym"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Cub_3",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm/Cub_3.StaCubic"
+                },
+                "terminal": {
+                  "name": "B1",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm"
+                }
+              }
+            }
+          }
+        ],
+        "total_devices": 22,
+        "truncated": false
+      }
+    },
+    {
+      "name": "read_vendor_type_library",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "BD-FPE AL2-4x5   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE AL2-4x5   0.60 kV.TypLne"
+          },
+          {
+            "name": "BD-FPE AL2-4x6   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE AL2-4x6   0.60 kV.TypLne"
+          },
+          {
+            "name": "BD-FPE AL4-4x4   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE AL4-4x4   0.60 kV.TypLne"
+          },
+          {
+            "name": "BD-FPE AL4-4x6   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE AL4-4x6   0.60 kV.TypLne"
+          },
+          {
+            "name": "BD-FPE CU2-4x4   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE CU2-4x4   0.60 kV.TypLne"
+          }
+        ],
+        "total": 2006,
+        "truncated": true,
+        "scope": "vendor"
+      }
+    },
+    {
+      "name": "read_device_objects",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "L1",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L1.ElmLod"
+          },
+          {
+            "name": "L2",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L2.ElmLod"
+          },
+          {
+            "name": "L3",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L3.ElmLod"
+          },
+          {
+            "name": "L4",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L4.ElmLod"
+          },
+          {
+            "name": "L5",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L5.ElmLod"
+          },
+          {
+            "name": "L6",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L6.ElmLod"
+          },
+          {
+            "name": "L7",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L7.ElmLod"
+          }
+        ],
+        "total": 7,
+        "truncated": false
+      }
+    },
+    {
+      "name": "read_device_parameters_and_units",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "L1",
+          "class_name": "ElmLod",
+          "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L1.ElmLod"
+        },
+        "attributes": {
+          "plini": {
+            "value": 40.0,
+            "unit": "MW",
+            "description": "Operating Point: Active Power",
+            "type": "DOUBLE"
+          },
+          "qlini": {
+            "value": 17.039928436279297,
+            "unit": "Mvar",
+            "description": "Operating Point: Reactive Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "native_loadflow",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "9ff09b8791d64379be1ae28aa0ad89b5",
+        "session_id": "f2b7a94c999a4fb7b0bade658feb19b8",
+        "project": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj",
+        "study_case": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Study Cases.IntPrjfolder/Study Case.IntCase",
+        "native_version": "24.0.2",
+        "return_code": 0,
+        "native_valid": true,
+        "timestamp": "2026-12-25T03:06:01.953214+00:00",
+        "method": {
+          "iopt_net": 0,
+          "iopt_lim": 0,
+          "iopt_at": 0
+        },
+        "output_tail": [
+          "info - PFD file has been successfully imported from '<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces/mcp/中文 工作区/pfbridge-inputs/a00c6517173649f7a14902c93d8dacdf/LoadFlow.pfd'.  The following top-level objects have been created:\n       LDF.IntPrj",
+          "info - Activating Project LDF...",
+          "info - Study Case Study Case activated.",
+          "info - Project LDF activated.",
+          "info - Element 'G1' is local reference in separated area of 'B1'",
+          "info - Calculating load flow...",
+          "info - -------------------------------------------------------------------------------------",
+          "info - Start Newton-Raphson Algorithm...",
+          "info - Load flow iteration: 0",
+          "info - Load flow iteration: 1",
+          "info - Load flow iteration: 2",
+          "info - Load flow iteration: 3",
+          "info - Newton-Raphson converged with 3 iterations.",
+          "info - Load flow calculation successful.",
+          "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+          "info - Control conditions for all controllers of interest are fulfilled."
+        ]
+      }
+    },
+    {
+      "name": "read_voltages_and_line_power",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run": {
+          "run_id": "9ff09b8791d64379be1ae28aa0ad89b5",
+          "session_id": "f2b7a94c999a4fb7b0bade658feb19b8",
+          "project": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj",
+          "study_case": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Study Cases.IntPrjfolder/Study Case.IntCase",
+          "native_version": "24.0.2",
+          "return_code": 0,
+          "native_valid": true,
+          "timestamp": "2026-12-25T03:06:01.953214+00:00",
+          "method": {
+            "iopt_net": 0,
+            "iopt_lim": 0,
+            "iopt_at": 0
+          }
+        },
+        "groups": {
+          "ElmTerm": [
+            {
+              "object": {
+                "name": "B1",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 1.0,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": 0.0,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B2",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9998986577853889,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.09279494561014445,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B3",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9989482597567039,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.20412099436939174,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B4",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9984687285745311,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.23425838487737052,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B5",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9884466856186775,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -31.654158621503864,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B6",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9852965935724352,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -31.785612018587308,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B7",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9830492903658729,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -31.740099800084838,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B8",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9628939131795066,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -31.540984820961093,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ],
+          "ElmLne": [
+            {
+              "object": {
+                "name": "Line_1-2",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-2.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 26.296795836370418,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": -16.59428319079891,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -26.270104354752053,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": 13.077666641157867,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 52.109132020633865,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_1-3",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-3.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 54.42838948304509,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": -0.3613900950820206,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -54.391916610878226,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -12.01539110611327,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 36.78657307736576,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_2-3",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-3.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 20.449692226137202,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": -3.654850336374047,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -20.4414473651525,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -15.16317075200988,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 16.80818642402401,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_2-4",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-4.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 15.820412117616897,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": -10.028550176244886,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -15.811806966593453,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -21.34790663521631,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 17.552612941438156,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_3-4",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_3-4.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 32.59894690587813,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 4.676528607955244,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -32.58612572358157,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -6.07634629785403,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 55.63464839118999,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_5-6",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-6.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 3.2342984943224082,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 0.45337528989116427,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -3.2259367819293137,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -1.2429241829568025,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 14.615743171531712,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_5-7",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-7.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 3.945117186458931,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 2.378120965030162,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -3.9277164951708228,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -3.15491177806916,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 21.34766154224431,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_6-7",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-7.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 0.4753022450825934,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 0.6801484253065849,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -0.4732051689521108,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -1.8705636096813074,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 8.176046935014766,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_6-8",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-8.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 11.091545367058552,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 6.7132292725882925,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -10.810810982148737,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -6.808970324257066,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 98.78402501615012,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_7-8",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_7-8.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 9.400921653738195,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 5.45030439321828,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -9.189189021664586,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -5.5859147306354355,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 83.14574010982214,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ]
+        },
+        "counts": {
+          "ElmTerm": 8,
+          "ElmLne": 10
+        },
+        "truncated": false,
+        "sign_convention": "Native PowerFactory port-oriented values. Read port and unit for each measurement."
+      }
+    },
+    {
+      "name": "query_ElmTr2",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "T1",
+            "class_name": "ElmTr2",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/T1.ElmTr2"
+          },
+          {
+            "name": "T2",
+            "class_name": "ElmTr2",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/T2.ElmTr2"
+          }
+        ],
+        "total": 2,
+        "truncated": false
+      }
+    },
+    {
+      "name": "read_parameters_units_and_results_ElmTr2",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "T1",
+          "class_name": "ElmTr2",
+          "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/T1.ElmTr2"
+        },
+        "attributes": {
+          "typ_id": {
+            "value": {
+              "ref": {
+                "name": "90 MVA 132/33 kV",
+                "class_name": "TypTr2",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Library.IntPrjfolder/Equipment Type Library.IntPrjfolder/90 MVA 132/33 kV.TypTr2"
+              }
+            },
+            "unit": "TypTr2",
+            "description": "Type",
+            "type": "OBJECT"
+          },
+          "bushv": {
+            "value": {
+              "ref": {
+                "name": "Cub_4",
+                "class_name": "StaCubic",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm/Cub_4.StaCubic"
+              }
+            },
+            "unit": "StaCubic",
+            "description": "HV-Side",
+            "type": "OBJECT"
+          },
+          "buslv": {
+            "value": {
+              "ref": {
+                "name": "Cub_1",
+                "class_name": "StaCubic",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm/Cub_1.StaCubic"
+              }
+            },
+            "unit": "StaCubic",
+            "description": "LV-Side",
+            "type": "OBJECT"
+          },
+          "m:P:bushv": {
+            "value": 17.234417059175914,
+            "unit": "MW",
+            "description": "Active Power",
+            "type": "DOUBLE"
+          },
+          "m:Q:bushv": {
+            "value": 7.008425729109773,
+            "unit": "Mvar",
+            "description": "Reactive Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "query_ElmSym",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "G1",
+            "class_name": "ElmSym",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/G1.ElmSym"
+          },
+          {
+            "name": "G2",
+            "class_name": "ElmSym",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/G2.ElmSym"
+          },
+          {
+            "name": "G3",
+            "class_name": "ElmSym",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/G3.ElmSym"
+          }
+        ],
+        "total": 3,
+        "truncated": false
+      }
+    },
+    {
+      "name": "read_parameters_units_and_results_ElmSym",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "G1",
+          "class_name": "ElmSym",
+          "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/G1.ElmSym"
+        },
+        "attributes": {
+          "typ_id": {
+            "value": {
+              "ref": {
+                "name": "TypSym 132 kV",
+                "class_name": "TypSym",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Library.IntPrjfolder/Equipment Type Library.IntPrjfolder/TypSym 132 kV.TypSym"
+              }
+            },
+            "unit": "TypSym",
+            "description": "Type",
+            "type": "OBJECT"
+          },
+          "bus1": {
+            "value": {
+              "ref": {
+                "name": "Cub_3",
+                "class_name": "StaCubic",
+                "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm/Cub_3.StaCubic"
+              }
+            },
+            "unit": "StaCubic",
+            "description": "Terminal",
+            "type": "OBJECT"
+          },
+          "pgini": {
+            "value": 0.0,
+            "unit": "MW",
+            "description": "Dispatch: Active Power",
+            "type": "DOUBLE"
+          },
+          "qgini": {
+            "value": 0.0,
+            "unit": "Mvar",
+            "description": "Dispatch: Reactive Power",
+            "type": "DOUBLE"
+          },
+          "m:P:bus1": {
+            "value": 80.72518533041399,
+            "unit": "MW",
+            "description": "Active Power",
+            "type": "DOUBLE"
+          },
+          "m:Q:bus1": {
+            "value": -16.95567328588207,
+            "unit": "Mvar",
+            "description": "Reactive Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "native_elmres_comres_export",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "9ff09b8791d64379be1ae28aa0ad89b5",
+        "native_command": "ComRes",
+        "temporary_objects_removed": true,
+        "native_csv": "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/mcp/artifacts/9ff09b8791d64379be1ae28aa0ad89b5/native-comres.csv",
+        "comparison": {
+          "status": "PASS",
+          "absolute_tolerance": 1e-06,
+          "basis": "Native CSV is rounded to six decimal places",
+          "checks": [
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-2.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 26.296795836370418,
+              "native_csv": 26.296796,
+              "absolute_difference": 1.6362958277227335e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-2.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": -16.59428319079891,
+              "native_csv": -16.594283,
+              "absolute_difference": 1.9079891089290868e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-2.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -26.270104354752053,
+              "native_csv": -26.270104,
+              "absolute_difference": 3.547520535107651e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-2.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": 13.077666641157867,
+              "native_csv": 13.077667,
+              "absolute_difference": 3.588421328970526e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-2.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 52.109132020633865,
+              "native_csv": 52.109132,
+              "absolute_difference": 2.063386261852429e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-3.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 54.42838948304509,
+              "native_csv": 54.428389,
+              "absolute_difference": 4.830450848203327e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-3.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": -0.3613900950820206,
+              "native_csv": -0.36139,
+              "absolute_difference": 9.508202059027582e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-3.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -54.391916610878226,
+              "native_csv": -54.391917,
+              "absolute_difference": 3.891217730256358e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-3.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -12.01539110611327,
+              "native_csv": -12.015391,
+              "absolute_difference": 1.0611327105891633e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-3.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 36.78657307736576,
+              "native_csv": 36.786573,
+              "absolute_difference": 7.736576179695476e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-3.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 20.449692226137202,
+              "native_csv": 20.449692,
+              "absolute_difference": 2.2613720318531705e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-3.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": -3.654850336374047,
+              "native_csv": -3.65485,
+              "absolute_difference": 3.3637404683872774e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-3.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -20.4414473651525,
+              "native_csv": -20.441447,
+              "absolute_difference": 3.651524984604748e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-3.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -15.16317075200988,
+              "native_csv": -15.163171,
+              "absolute_difference": 2.4799012088294603e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-3.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 16.80818642402401,
+              "native_csv": 16.808186,
+              "absolute_difference": 4.2402401234653553e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-4.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 15.820412117616897,
+              "native_csv": 15.820412,
+              "absolute_difference": 1.1761689755473981e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-4.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": -10.028550176244886,
+              "native_csv": -10.02855,
+              "absolute_difference": 1.7624488712897346e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-4.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -15.811806966593453,
+              "native_csv": -15.811807,
+              "absolute_difference": 3.340654686212474e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-4.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -21.34790663521631,
+              "native_csv": -21.347907,
+              "absolute_difference": 3.6478368770076486e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-4.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 17.552612941438156,
+              "native_csv": 17.552613,
+              "absolute_difference": 5.8561845150961744e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_3-4.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 32.59894690587813,
+              "native_csv": 32.598947,
+              "absolute_difference": 9.412187296220509e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_3-4.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": 4.676528607955244,
+              "native_csv": 4.676529,
+              "absolute_difference": 3.9204475665854943e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_3-4.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -32.58612572358157,
+              "native_csv": -32.586126,
+              "absolute_difference": 2.764184330317221e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_3-4.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -6.07634629785403,
+              "native_csv": -6.076346,
+              "absolute_difference": 2.9785403032889235e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_3-4.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 55.63464839118999,
+              "native_csv": 55.634648,
+              "absolute_difference": 3.9118999239917684e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-6.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 3.2342984943224082,
+              "native_csv": 3.234298,
+              "absolute_difference": 4.943224083397979e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-6.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": 0.45337528989116427,
+              "native_csv": 0.453375,
+              "absolute_difference": 2.8989116429567474e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-6.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -3.2259367819293137,
+              "native_csv": -3.225937,
+              "absolute_difference": 2.1807068639745353e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-6.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -1.2429241829568025,
+              "native_csv": -1.242924,
+              "absolute_difference": 1.8295680259683422e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-6.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 14.615743171531712,
+              "native_csv": 14.615743,
+              "absolute_difference": 1.7153171150141588e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-7.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 3.945117186458931,
+              "native_csv": 3.945117,
+              "absolute_difference": 1.8645893096191912e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-7.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": 2.378120965030162,
+              "native_csv": 2.378121,
+              "absolute_difference": 3.496983813633392e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-7.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -3.9277164951708228,
+              "native_csv": -3.927716,
+              "absolute_difference": 4.951708225675588e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-7.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -3.15491177806916,
+              "native_csv": -3.154912,
+              "absolute_difference": 2.2193083992760876e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-7.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 21.34766154224431,
+              "native_csv": 21.347662,
+              "absolute_difference": 4.577556893536894e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-7.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 0.4753022450825934,
+              "native_csv": 0.475302,
+              "absolute_difference": 2.4508259338640315e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-7.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": 0.6801484253065849,
+              "native_csv": 0.680148,
+              "absolute_difference": 4.2530658495021356e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-7.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -0.4732051689521108,
+              "native_csv": -0.473205,
+              "absolute_difference": 1.6895211080170114e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-7.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -1.8705636096813074,
+              "native_csv": -1.870564,
+              "absolute_difference": 3.903186924780755e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-7.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 8.176046935014766,
+              "native_csv": 8.176047,
+              "absolute_difference": 6.49852349710045e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-8.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 11.091545367058552,
+              "native_csv": 11.091545,
+              "absolute_difference": 3.670585524417902e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-8.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": 6.7132292725882925,
+              "native_csv": 6.713229,
+              "absolute_difference": 2.7258829238263615e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-8.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -10.810810982148737,
+              "native_csv": -10.810811,
+              "absolute_difference": 1.7851261802093177e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-8.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -6.808970324257066,
+              "native_csv": -6.80897,
+              "absolute_difference": 3.242570656425414e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-8.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 98.78402501615012,
+              "native_csv": 98.784025,
+              "absolute_difference": 1.615012479305733e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_7-8.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 9.400921653738195,
+              "native_csv": 9.400922,
+              "absolute_difference": 3.4626180500652026e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_7-8.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": 5.45030439321828,
+              "native_csv": 5.450304,
+              "absolute_difference": 3.932182801591466e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_7-8.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -9.189189021664586,
+              "native_csv": -9.189189,
+              "absolute_difference": 2.166458479280209e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_7-8.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -5.5859147306354355,
+              "native_csv": -5.585915,
+              "absolute_difference": 2.693645644313847e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_7-8.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 83.14574010982214,
+              "native_csv": 83.14574,
+              "absolute_difference": 1.0982213893839798e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 1.0,
+              "native_csv": 1.0,
+              "absolute_difference": 0.0,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": 0.0,
+              "native_csv": 0.0,
+              "absolute_difference": 0.0,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 0.9998986577853889,
+              "native_csv": 0.999899,
+              "absolute_difference": 3.422146110931834e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": -0.09279494561014445,
+              "native_csv": -0.092795,
+              "absolute_difference": 5.438985554995224e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 0.9989482597567039,
+              "native_csv": 0.998948,
+              "absolute_difference": 2.597567039241966e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": -0.20412099436939174,
+              "native_csv": -0.204121,
+              "absolute_difference": 5.63060825742312e-09,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 0.9984687285745311,
+              "native_csv": 0.998469,
+              "absolute_difference": 2.714254689895057e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": -0.23425838487737052,
+              "native_csv": -0.234258,
+              "absolute_difference": 3.8487737052950166e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 0.9884466856186775,
+              "native_csv": 0.988447,
+              "absolute_difference": 3.143813224193437e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": -31.654158621503864,
+              "native_csv": -31.654159,
+              "absolute_difference": 3.784961357666816e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 0.9852965935724352,
+              "native_csv": 0.985297,
+              "absolute_difference": 4.064275648252291e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": -31.785612018587308,
+              "native_csv": -31.785612,
+              "absolute_difference": 1.8587307692996546e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 0.9830492903658729,
+              "native_csv": 0.983049,
+              "absolute_difference": 2.9036587290143245e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": -31.740099800084838,
+              "native_csv": -31.7401,
+              "absolute_difference": 1.9991516353456973e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 0.9628939131795066,
+              "native_csv": 0.962894,
+              "absolute_difference": 8.68204934612038e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": -31.540984820961093,
+              "native_csv": -31.540985,
+              "absolute_difference": 1.7903890636716824e-07,
+              "pass": true
+            }
+          ]
+        },
+        "comparison_file": "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/mcp/artifacts/9ff09b8791d64379be1ae28aa0ad89b5/native-comparison.json",
+        "scope": "Native ElmRes/ComRes snapshot versus direct API attributes. Same solver run. Standard ComReport PDF templates were not executed."
+      }
+    },
+    {
+      "name": "independent_extraction_crosscheck",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "measurements": 66,
+        "tolerance": 1e-06,
+        "basis": "Same original solver run, separate direct-attribute and original ElmRes/ComRes extraction paths"
+      }
+    },
+    {
+      "name": "export_result_files",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "9ff09b8791d64379be1ae28aa0ad89b5",
+        "files": [
+          "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/mcp/artifacts/9ff09b8791d64379be1ae28aa0ad89b5/results.json",
+          "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/mcp/artifacts/9ff09b8791d64379be1ae28aa0ad89b5/results.csv",
+          "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/mcp/artifacts/9ff09b8791d64379be1ae28aa0ad89b5/report.html",
+          "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/mcp/artifacts/9ff09b8791d64379be1ae28aa0ad89b5/voltages.svg"
+        ],
+        "evidence": "native-api",
+        "native_standard_pdf": false
+      }
+    },
+    {
+      "name": "copy_project",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Editable Copy",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj"
+        },
+        "source": {
+          "name": "LDF",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj"
+        }
+      }
+    },
+    {
+      "name": "read_copied_devices",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "L1",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L1.ElmLod"
+          },
+          {
+            "name": "L2",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L2.ElmLod"
+          },
+          {
+            "name": "L3",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L3.ElmLod"
+          },
+          {
+            "name": "L4",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L4.ElmLod"
+          },
+          {
+            "name": "L5",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L5.ElmLod"
+          },
+          {
+            "name": "L6",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L6.ElmLod"
+          },
+          {
+            "name": "L7",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L7.ElmLod"
+          }
+        ],
+        "total": 7,
+        "truncated": false
+      }
+    },
+    {
+      "name": "edit_copy",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "L1",
+          "class_name": "ElmLod",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L1.ElmLod"
+        },
+        "readback": {
+          "plini": {
+            "value": 40.20000076293945,
+            "unit": "MW",
+            "description": "Operating Point: Active Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "stale_results_rejected",
+      "status": "PASS",
+      "evidence": "bridge-policy",
+      "detail": {
+        "code": "STALE_RESULTS",
+        "message": "Results are unavailable, invalidated, or belong to another run",
+        "retryable": false,
+        "details": {}
+      }
+    },
+    {
+      "name": "save_copy",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Editable Copy",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj"
+        },
+        "flushed": true,
+        "reopen_verified": false
+      }
+    },
+    {
+      "name": "disconnect_before_reopen",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": false
+      }
+    },
+    {
+      "name": "fresh_native_session",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": true,
+        "session_id": "3dfb96af969d4083ad00b8be2b84d735",
+        "native_version": "24.0.2",
+        "interface_version": 0,
+        "runtime_info": {
+          "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+          "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+          "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+          "sdk_hash_source": "controller-before-native-session",
+          "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+          "native_python_version": [
+            3,
+            12,
+            7
+          ],
+          "native_python_bits": 64,
+          "api_mode": "external-GetApplicationExt-owned-process"
+        },
+        "installation": "<PF_INSTALL_DIR>/",
+        "workspace": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces/mcp/中文 工作区/",
+        "database_driver": "sqlite",
+        "mode": "sandbox-write",
+        "native_database_read_only": false,
+        "user": {
+          "name": "DELL",
+          "class_name": "IntUser",
+          "path": "/DELL.IntUser"
+        },
+        "project": null,
+        "study_case": null,
+        "license_modules": {
+          "script": true,
+          "stab": true,
+          "stabemt": true,
+          "qdynsim": true
+        },
+        "license_scope": "Native module availability only. Entitlement terms and unexecuted calculations are not certified.",
+        "last_run": null
+      }
+    },
+    {
+      "name": "reopen_project",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Editable Copy",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj"
+        }
+      }
+    },
+    {
+      "name": "reopen_study_case",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "study_case": {
+          "name": "Study Case",
+          "class_name": "IntCase",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Study Case.IntCase"
+        }
+      }
+    },
+    {
+      "name": "read_saved_value",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "L1",
+          "class_name": "ElmLod",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L1.ElmLod"
+        },
+        "attributes": {
+          "plini": {
+            "value": 40.20000076293945,
+            "unit": "MW",
+            "description": "Operating Point: Active Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "saved_value_persisted",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "requested_mw": 40.2,
+        "observed_mw": 40.20000076293945,
+        "absolute_tolerance_mw": 1e-05
+      }
+    },
+    {
+      "name": "reopened_native_loadflow",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "1a361219c226490091066aa240cdacbd",
+        "session_id": "3dfb96af969d4083ad00b8be2b84d735",
+        "project": "/DELL.IntUser/Entry Editable Copy.IntPrj",
+        "study_case": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Study Case.IntCase",
+        "native_version": "24.0.2",
+        "return_code": 0,
+        "native_valid": true,
+        "timestamp": "2026-12-25T03:06:24.799048+00:00",
+        "method": {
+          "iopt_net": 0,
+          "iopt_lim": 0,
+          "iopt_at": 0
+        },
+        "output_tail": [
+          "info - Activating Project Entry Editable Copy...",
+          "info - Study Case Study Case activated.",
+          "info - Project Entry Editable Copy activated.",
+          "info - Element 'G1' is local reference in separated area of 'B1'",
+          "info - Calculating load flow...",
+          "info - -------------------------------------------------------------------------------------",
+          "info - Start Newton-Raphson Algorithm...",
+          "info - Load flow iteration: 0",
+          "info - Load flow iteration: 1",
+          "info - Load flow iteration: 2",
+          "info - Load flow iteration: 3",
+          "info - Newton-Raphson converged with 3 iterations.",
+          "info - Load flow calculation successful.",
+          "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+          "info - Control conditions for all controllers of interest are fulfilled."
+        ]
+      }
+    },
+    {
+      "name": "reopened_results",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run": {
+          "run_id": "1a361219c226490091066aa240cdacbd",
+          "session_id": "3dfb96af969d4083ad00b8be2b84d735",
+          "project": "/DELL.IntUser/Entry Editable Copy.IntPrj",
+          "study_case": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Study Case.IntCase",
+          "native_version": "24.0.2",
+          "return_code": 0,
+          "native_valid": true,
+          "timestamp": "2026-12-25T03:06:24.799048+00:00",
+          "method": {
+            "iopt_net": 0,
+            "iopt_lim": 0,
+            "iopt_at": 0
+          }
+        },
+        "groups": {
+          "ElmTerm": [
+            {
+              "object": {
+                "name": "B1",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B1.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 1.0,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": 0.0,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B2",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B2.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9998921703359774,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.09310845357396572,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B3",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B3.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9989449833778494,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.20428186994339131,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B4",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B4.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9984650039197907,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.2344285956290257,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B5",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B5.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9884431784838845,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -31.654335078114674,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B6",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B6.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9852929723973772,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -31.78578833254695,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B7",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B7.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9830457076205088,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -31.740276403572828,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "B8",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/B8.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9628902284441115,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -31.541159528326023,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ],
+          "ElmLne": [
+            {
+              "object": {
+                "name": "Line_1-2",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-2.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 26.447813589140733,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": -16.548322722195497,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -26.420928570716093,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": 13.032027006777707,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 52.28243794379189,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_1-3",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_1-3.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 54.47760579991481,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": -0.32110445770942775,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -54.441061875954595,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -12.05524596269611,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 36.8240676075137,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_2-3",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-3.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 20.418091127675673,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": -3.681163208734936,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -20.40987530620549,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -15.136832790514237,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 16.78113290634978,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_2-4",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_2-4.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 15.802836669104794,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": -10.041797025581927,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -15.794252980593981,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -21.33445623936407,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 17.538634229144584,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_3-4",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_3-4.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 32.61645059093297,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 4.689909806798196,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -32.603614223817964,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -6.08969418408702,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 55.66782020288278,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_5-6",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-6.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 3.234342485978792,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 0.4534568203407605,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -3.2259804011416504,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -1.2429994865858358,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 14.616083431981677,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_5-7",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_5-7.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 3.945142815841732,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 2.378165784818858,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -3.9277416756445778,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -3.154950316174375,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 21.34792479778506,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_6-7",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-7.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 0.4752899230558948,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 0.6801282907233527,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -0.4731929154413066,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -1.8705348258652628,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 8.17594575433256,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_6-8",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_6-8.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 11.09153618393906,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 6.713224128389474,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -10.810800206427855,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -6.808963029109433,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 98.78430247927889,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Line_7-8",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/Line_7-8.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 9.400934580701264,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 5.45031414750696,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -9.189199797382644,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -5.585922025779286,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 83.14615878004015,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ]
+        },
+        "counts": {
+          "ElmTerm": 8,
+          "ElmLne": 10
+        },
+        "truncated": false,
+        "sign_convention": "Native PowerFactory port-oriented values. Read port and unit for each measurement."
+      }
+    },
+    {
+      "name": "read_native_single_line",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "diagram": {
+              "name": "Grid",
+              "class_name": "IntGrfnet",
+              "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet"
+            },
+            "graphics": {
+              "items": [
+                {
+                  "name": "ColLeg",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/ColLeg.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object1",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object1.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object10",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object10.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object11",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object11.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object12",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object12.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object14",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object14.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object15",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object15.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object16",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object16.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object17",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object17.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object18(1)",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object18(1).IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object18",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object18.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object19",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object19.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object2",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object2.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object20",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object20.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object21",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object21.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object22",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object22.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object23",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object23.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object24(1)",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object24(1).IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object24",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object24.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object25",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object25.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object26",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object26.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object27",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object27.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object28",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object28.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object3",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object3.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object30",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object30.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object4",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object4.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object5",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object5.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object6",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object6.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object7",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object7.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object8",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object8.IntGrf"
+                },
+                {
+                  "name": "Graphical Net Object9",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet/Graphical Net Object9.IntGrf"
+                }
+              ],
+              "total": 31,
+              "truncated": false
+            }
+          }
+        ],
+        "total": 1,
+        "truncated": false
+      }
+    },
+    {
+      "name": "export_original_single_line_svg",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "diagram": {
+          "name": "Grid",
+          "class_name": "IntGrfnet",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Grid.IntGrfnet"
+        },
+        "file": "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/mcp/artifacts/diagrams/e634827fd6c14f678ff5778dbf6d65b8/native-single-line.svg",
+        "sha256": "2afeed6b71f94b16c1db3e1b7fe500b040d6647da4c85f26b3ef583361d6f7db",
+        "bytes": 64882,
+        "native_command": "ComWr.ExportGraphicTab",
+        "native_show_code": 0,
+        "native_export_code": 0,
+        "graphical_elements": 400,
+        "model_graphic_references": 31,
+        "run_id": "1a361219c226490091066aa240cdacbd",
+        "provenance": "original-powerfactory-renderer",
+        "scope": "Activates the diagram inside this owned native session. No Application.Show, Computer Use, or screen capture is called."
+      }
+    },
+    {
+      "name": "native_svg_verified",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "sha256": "2afeed6b71f94b16c1db3e1b7fe500b040d6647da4c85f26b3ef583361d6f7db",
+        "bytes": 64882,
+        "graphical_elements": 400
+      }
+    },
+    {
+      "name": "original_vendor_file_preserved",
+      "status": "PASS",
+      "evidence": "file-integrity",
+      "detail": {
+        "source_sha256": "ea120226c59a37de19f285201949b8e01deb962b47595628b0a06a563624652f"
+      }
+    },
+    {
+      "name": "save_final_offline_copy",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Editable Copy",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj"
+        },
+        "flushed": true,
+        "reopen_verified": false
+      }
+    },
+    {
+      "name": "select_original_project",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "LDF",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj"
+        }
+      }
+    },
+    {
+      "name": "read_original_devices",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "L1",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L1.ElmLod"
+          },
+          {
+            "name": "L2",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L2.ElmLod"
+          },
+          {
+            "name": "L3",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L3.ElmLod"
+          },
+          {
+            "name": "L4",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L4.ElmLod"
+          },
+          {
+            "name": "L5",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L5.ElmLod"
+          },
+          {
+            "name": "L6",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L6.ElmLod"
+          },
+          {
+            "name": "L7",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L7.ElmLod"
+          }
+        ],
+        "total": 7,
+        "truncated": false
+      }
+    },
+    {
+      "name": "verify_original_project_value",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "L1",
+          "class_name": "ElmLod",
+          "path": "/DELL.IntUser/Entry Tutorial/LDF.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Grid.ElmNet/L1.ElmLod"
+        },
+        "attributes": {
+          "plini": {
+            "value": 40.0,
+            "unit": "MW",
+            "description": "Operating Point: Active Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "original_input_preserved_after_copy_edit",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "input_mw": 40.0
+      }
+    },
+    {
+      "name": "disconnect",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": false
+      }
+    }
+  ]
+}

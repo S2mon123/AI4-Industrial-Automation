@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "Final Python core and packaged knowledge resource match the wheel used for the full installed CLI/MCP workflow. Later changes are documentation, evidence and review helpers.",
+  "runtime_wheel_sha256": "f49932b0ea6919cdd30794a862f1deaed566010fd80efc878f9f4f521a424448",
+  "matched_runtime_files": [
+    "powerfactory_bridge/__init__.py",
+    "powerfactory_bridge/cli.py",
+    "powerfactory_bridge/config.py",
+    "powerfactory_bridge/contracts.py",
+    "powerfactory_bridge/controller.py",
+    "powerfactory_bridge/discovery.py",
+    "powerfactory_bridge/embedded.py",
+    "powerfactory_bridge/errors.py",
+    "powerfactory_bridge/mcp_server.py",
+    "powerfactory_bridge/native.py",
+    "powerfactory_bridge/reports.py",
+    "powerfactory_bridge/worker.py",
+    "powerfactory_bridge/workspace.py",
+    "powerfactory_bridge/adapters/__init__.py",
+    "powerfactory_bridge/adapters/pf2024.py",
+    "powerfactory_bridge/data/object-model.json"
+  ]
+}
