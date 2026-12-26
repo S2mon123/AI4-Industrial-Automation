@@ -1,0 +1,773 @@
+[
+  {
+    "name": "inovance_offline_health",
+    "description": "Check workspace readiness; no engineering software or device connection.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Empty",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "inovance_normalize_export",
+    "description": "Normalize exported CSV/TSV or a same-batch pair; return a bounded page with row/hash provenance.",
+    "inputSchema": {
+      "$defs": {
+        "Export": {
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "File",
+              "type": "string"
+            },
+            "peer": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Peer"
+            },
+            "encoding": {
+              "default": "utf-8",
+              "enum": [
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Encoding",
+              "type": "string"
+            },
+            "peer_encoding": {
+              "default": "",
+              "enum": [
+                "",
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Peer Encoding",
+              "type": "string"
+            },
+            "cpu_model": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Cpu Model",
+              "type": "string"
+            },
+            "project_id": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Project Id",
+              "type": "string"
+            },
+            "tool_build": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Tool Build",
+              "type": "string"
+            },
+            "firmware_target": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Firmware Target",
+              "type": "string"
+            },
+            "mapping": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "maxLength": 256,
+                    "minLength": 1
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Mapping"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "title": "Export",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Export"
+        },
+        "offset": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 50,
+          "maximum": 500,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "Normalize",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "inovance_compare_snapshots",
+    "description": "Compare exported point snapshots; report field changes, metadata and rename candidates for manual review.",
+    "inputSchema": {
+      "$defs": {
+        "Export": {
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "File",
+              "type": "string"
+            },
+            "peer": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Peer"
+            },
+            "encoding": {
+              "default": "utf-8",
+              "enum": [
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Encoding",
+              "type": "string"
+            },
+            "peer_encoding": {
+              "default": "",
+              "enum": [
+                "",
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Peer Encoding",
+              "type": "string"
+            },
+            "cpu_model": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Cpu Model",
+              "type": "string"
+            },
+            "project_id": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Project Id",
+              "type": "string"
+            },
+            "tool_build": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Tool Build",
+              "type": "string"
+            },
+            "firmware_target": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Firmware Target",
+              "type": "string"
+            },
+            "mapping": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "maxLength": 256,
+                    "minLength": 1
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Mapping"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "title": "Export",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/Export"
+        },
+        "candidate": {
+          "$ref": "#/$defs/Export"
+        },
+        "allow_cpu_mismatch": {
+          "default": false,
+          "title": "Allow Cpu Mismatch",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "baseline",
+        "candidate"
+      ],
+      "title": "Compare",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "inovance_check_bindings",
+    "description": "Check a declared InoTouchPad/HMI variable binding contract against exported points; preserve unknown mapping information.",
+    "inputSchema": {
+      "$defs": {
+        "Export": {
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "File",
+              "type": "string"
+            },
+            "peer": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Peer"
+            },
+            "encoding": {
+              "default": "utf-8",
+              "enum": [
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Encoding",
+              "type": "string"
+            },
+            "peer_encoding": {
+              "default": "",
+              "enum": [
+                "",
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Peer Encoding",
+              "type": "string"
+            },
+            "cpu_model": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Cpu Model",
+              "type": "string"
+            },
+            "project_id": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Project Id",
+              "type": "string"
+            },
+            "tool_build": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Tool Build",
+              "type": "string"
+            },
+            "firmware_target": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Firmware Target",
+              "type": "string"
+            },
+            "mapping": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "maxLength": 256,
+                    "minLength": 1
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Mapping"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "title": "Export",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/Export"
+        },
+        "contract": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Contract",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "contract"
+      ],
+      "title": "BindingReview",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "inovance_batch_review",
+    "description": "Review at most ten independent exported point-table jobs without stopping other jobs on one bad input.",
+    "inputSchema": {
+      "$defs": {
+        "Export": {
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "File",
+              "type": "string"
+            },
+            "peer": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Peer"
+            },
+            "encoding": {
+              "default": "utf-8",
+              "enum": [
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Encoding",
+              "type": "string"
+            },
+            "peer_encoding": {
+              "default": "",
+              "enum": [
+                "",
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Peer Encoding",
+              "type": "string"
+            },
+            "cpu_model": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Cpu Model",
+              "type": "string"
+            },
+            "project_id": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Project Id",
+              "type": "string"
+            },
+            "tool_build": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Tool Build",
+              "type": "string"
+            },
+            "firmware_target": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Firmware Target",
+              "type": "string"
+            },
+            "mapping": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "maxLength": 256,
+                    "minLength": 1
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Mapping"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "title": "Export",
+          "type": "object"
+        },
+        "Job": {
+          "additionalProperties": false,
+          "properties": {
+            "candidate": {
+              "$ref": "#/$defs/Export"
+            },
+            "baseline": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Export"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "contract": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Contract"
+            }
+          },
+          "required": [
+            "candidate"
+          ],
+          "title": "Job",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "jobs": {
+          "items": {
+            "$ref": "#/$defs/Job"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Jobs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "jobs"
+      ],
+      "title": "Batch",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "inovance_generate_report",
+    "description": "Recompute a review and create NEW JSON/Markdown report files inside the workspace; never overwrite source exports.",
+    "inputSchema": {
+      "$defs": {
+        "Export": {
+          "additionalProperties": false,
+          "properties": {
+            "file": {
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "File",
+              "type": "string"
+            },
+            "peer": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Peer"
+            },
+            "encoding": {
+              "default": "utf-8",
+              "enum": [
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Encoding",
+              "type": "string"
+            },
+            "peer_encoding": {
+              "default": "",
+              "enum": [
+                "",
+                "gb2312",
+                "gbk",
+                "utf-8"
+              ],
+              "title": "Peer Encoding",
+              "type": "string"
+            },
+            "cpu_model": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Cpu Model",
+              "type": "string"
+            },
+            "project_id": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Project Id",
+              "type": "string"
+            },
+            "tool_build": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Tool Build",
+              "type": "string"
+            },
+            "firmware_target": {
+              "default": "unknown",
+              "maxLength": 256,
+              "minLength": 1,
+              "title": "Firmware Target",
+              "type": "string"
+            },
+            "mapping": {
+              "anyOf": [
+                {
+                  "additionalProperties": {
+                    "maxLength": 256,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "propertyNames": {
+                    "maxLength": 256,
+                    "minLength": 1
+                  },
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Mapping"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "title": "Export",
+          "type": "object"
+        },
+        "Job": {
+          "additionalProperties": false,
+          "properties": {
+            "candidate": {
+              "$ref": "#/$defs/Export"
+            },
+            "baseline": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Export"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "contract": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Contract"
+            }
+          },
+          "required": [
+            "candidate"
+          ],
+          "title": "Job",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "job": {
+          "$ref": "#/$defs/Job"
+        }
+      },
+      "required": [
+        "job"
+      ],
+      "title": "Report",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "inovance_validate_contract",
+    "description": "Validate a local binding-contract JSON and duplicate IDs; this does not prove native HMI controls or addresses.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "maxLength": 256,
+          "minLength": 1,
+          "title": "Contract",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract"
+      ],
+      "title": "ContractFile",
+      "type": "object"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false
+    }
+  }
+]

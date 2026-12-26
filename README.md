@@ -1,12 +1,16 @@
 # AI4 Industrial Automation
 
-三个可单独拉取的工业自动化 MCP 源码目录。面向 Windows x64 和隔离 Python 3.12。这里交付的是连接器使用的组件；Suite 面板分类、五端注册、授权和市场发布由接入方完成。PLC候选2.3.0；HMI和上位机保持2.2.0。
+四个可单独拉取的工业自动化 MCP 源码目录。面向 Windows x64 和隔离 Python 3.12。这里交付的是连接器使用的组件；Suite 面板分类、五端注册、授权和市场发布由接入方完成。PLC候选2.3.0；HMI和上位机保持2.2.0。
 
 | 独立目录 | 相对入口 | 健康工具 | 默认工具数 |
 |---|---|---|---:|
 | [Siemens TIA PLC](MCP/Siemens-TIA-PLC/README.md) | `start_mcp.py` | `plc_bridge_health` | 33 |
 | [Siemens TIA HMI](MCP/Siemens-TIA-HMI/README.md) | `start_mcp.py` | `hmi_bridge_health` | 7 |
 | [上位机（Visual Studio）](MCP/Siemens-Upper-Computer/README.md) | `src/server.py` | `upper_health` | 9 |
+
+| [汇川离线点表审阅](MCP/Inovance-Offline-Review/README.zh-CN.md) | `start_mcp.py` | `inovance_offline_health` | 7 |
+
+新增模块只做CSV与声明绑定审阅，并有独立纯文本分发分支。
 
 ## 连接器接入
 

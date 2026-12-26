@@ -1,0 +1,3 @@
+﻿scope,symbol,type,namespace,access,comment
+global,DemoReady,INT,symbolic,read,状态
+global,DemoNew,BOOL,symbolic,read,新增

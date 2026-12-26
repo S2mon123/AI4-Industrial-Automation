@@ -1,0 +1,56 @@
+[
+  {
+    "prompt_index": 0,
+    "steps": [
+      {
+        "tool": "inovance_normalize_export",
+        "arguments": {
+          "source": {
+            "file": "base.csv"
+          }
+        }
+      },
+      {
+        "tool": "inovance_check_bindings",
+        "arguments": {
+          "source": {
+            "file": "base.csv"
+          },
+          "contract": "hmi.json"
+        },
+        "expected_status": "PASS"
+      }
+    ]
+  },
+  {
+    "prompt_index": 1,
+    "steps": [
+      {
+        "tool": "inovance_compare_snapshots",
+        "arguments": {
+          "baseline": {
+            "file": "base.csv"
+          },
+          "candidate": {
+            "file": "next.csv"
+          }
+        }
+      },
+      {
+        "tool": "inovance_generate_report",
+        "arguments": {
+          "job": {
+            "candidate": {
+              "file": "next.csv"
+            },
+            "baseline": {
+              "file": "base.csv"
+            },
+            "contract": "hmi.json"
+          }
+        },
+        "expected_status": "FAIL"
+      }
+    ]
+  }
+]

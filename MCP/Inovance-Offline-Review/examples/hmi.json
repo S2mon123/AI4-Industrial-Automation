@@ -1,0 +1,12 @@
+{
+  "bindings": [
+    {
+      "id": "InoTouchPad.Lamp",
+      "scope": "global",
+      "symbol": "DemoReady",
+      "type": "BOOL",
+      "namespace": "symbolic",
+      "direction": "read"
+    }
+  ]
+}
