@@ -110,7 +110,7 @@ def inspect_module(module):
     return result
 
 
-def build(module, destination):
+def build(module, destination, provenance=None):
     destination = Path(destination)
     files = inspect_module(module)
     destination.mkdir(parents=True, exist_ok=False)
@@ -137,6 +137,10 @@ def build(module, destination):
         b"# Inovance Offline Review distribution\n\nOnly the independent exported CSV/binding review module is included. See MCP/Inovance-Offline-Review/README.md. No engineering backend or compiled assets are in this distribution.\n"
     )
     payload[".gitattributes"] = b"* text=auto eol=lf\n"
+    if provenance is not None:
+        payload["PROVENANCE.json"] = (
+            json.dumps(provenance, ensure_ascii=False, indent=2) + "\n"
+        ).encode("utf-8")
     for name, raw in payload.items():
         out = destination / name
         out.parent.mkdir(parents=True, exist_ok=True)
