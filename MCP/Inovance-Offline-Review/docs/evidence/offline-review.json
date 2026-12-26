@@ -378,7 +378,7 @@
   },
   "unit_tests": {
     "status": "PASS",
-    "count": 11
+    "count": 12
   },
   "text_only_inventory": "PASS_30_LOCKED_PAYLOAD_FILES_PLUS_MANIFEST",
   "packaging_negative_tests": [
@@ -397,5 +397,12 @@
   "subtitle_length": 9,
   "full_host_install_and_market": "NOT RUN",
   "second_machine_other_platform": "NOT RUN",
-  "research_0_12_admission": "STILL_BLOCKED_SEPARATE_MODULE"
+  "research_0_12_admission": "STILL_BLOCKED_SEPARATE_MODULE",
+  "git_archive_byte_regression": "PASS_ALL_LOCKED_TEXT_WITH_CORE_AUTOCRLF_TRUE",
+  "retained_failed_remote_candidate": {
+    "revision": "9778a11b1912b5a899e5c970c9eb84a87cd3e3f3",
+    "status": "FAIL_PROVENANCE_LINE_ENDING_HASH",
+    "research_assets": 0,
+    "remediation": "Move provenance into canonical UTF-8/LF build payload before hashing; add real Git archive regression; new remote SHA must be reverified."
+  }
 }

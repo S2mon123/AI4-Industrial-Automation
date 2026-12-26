@@ -1,9 +1,8 @@
 {
   "development_repository": "https://github.com/S2mon123/AI4-Industrial-Automation",
-  "development_revision": "dbd9184199070dc2d71036c385d26c5abfbd0371",
-  "module_tree": "3d4f757df4061a5add53969c8622f83dd5a5085c",
-  "distribution_scope": "Independent offline review module and text metadata only",
+  "development_revision": "a815b973bb2537242b9da96cfa3db81b752d9a96",
+  "module_tree": "df090ead657466e609a629ec086d33a8a37893b3",
+  "scope": "Text-only independent offline review snapshot",
   "research_assets_included": false,
-  "other_modules_included": false,
-  "history": "Independent root snapshot; not a main-branch deletion or native-backend release"
+  "other_modules_included": false
 }

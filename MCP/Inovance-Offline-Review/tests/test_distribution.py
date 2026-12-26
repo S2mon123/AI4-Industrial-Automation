@@ -2,6 +2,10 @@ import importlib.util
 from pathlib import Path
 import shutil
 import tempfile
+import subprocess
+import tarfile
+import json
+import os
 import unittest
 
 MODULE = Path(__file__).resolve().parents[1]
@@ -58,3 +62,46 @@ class Distribution(unittest.TestCase):
             (out / ".venv/unexpected.dll").write_bytes(b"MZ")
             with self.assertRaisesRegex(ValueError, "INVENTORY_MISMATCH"):
                 package.verify(out)
+
+    @unittest.skipUnless(
+        shutil.which("git"), "Git required for archive byte regression"
+    )
+    def test_git_archive_preserves_all_locked_text_bytes(self):
+        with tempfile.TemporaryDirectory() as t:
+            out = Path(t) / "distribution"
+            package.build(
+                MODULE, out, provenance={"source": "a" * 40, "label": "来源元数据"}
+            )
+            env = os.environ.copy()
+            env["GIT_CONFIG_NOSYSTEM"] = "1"
+
+            def git(*args):
+                return subprocess.check_output(
+                    ["git", "-c", "safe.directory=" + str(out), *args],
+                    cwd=out,
+                    env=env,
+                    stderr=subprocess.PIPE,
+                )
+
+            git("init")
+            git("config", "core.autocrlf", "true")
+            git("add", ".")
+            git(
+                "-c",
+                "user.name=Test",
+                "-c",
+                "user.email=test@localhost",
+                "commit",
+                "-m",
+                "text snapshot",
+            )
+            archive = Path(t) / "source.tar"
+            git("archive", "--format=tar", "--output", str(archive), "HEAD")
+            extracted = Path(t) / "extracted"
+            extracted.mkdir()
+            with tarfile.open(archive) as archive_file:
+                archive_file.extractall(extracted, filter="data")
+            package.verify(extracted)
+            lock = json.loads((extracted / "files.lock.json").read_bytes())
+            self.assertIn("PROVENANCE.json", lock["sha256"])
+            self.assertNotIn(b"\r", (extracted / "PROVENANCE.json").read_bytes())
