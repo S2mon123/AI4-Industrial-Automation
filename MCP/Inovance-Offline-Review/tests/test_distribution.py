@@ -5,6 +5,7 @@ import tempfile
 import subprocess
 import tarfile
 import json
+import os
 import unittest
 
 MODULE = Path(__file__).resolve().parents[1]
@@ -71,7 +72,7 @@ class Distribution(unittest.TestCase):
             package.build(
                 MODULE, out, provenance={"source": "a" * 40, "label": "来源元数据"}
             )
-            env = __import__("os").environ.copy()
+            env = os.environ.copy()
             env["GIT_CONFIG_NOSYSTEM"] = "1"
 
             def git(*args):
