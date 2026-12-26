@@ -1,0 +1,317 @@
+[
+  {
+    "source": "{PF_INSTALL_DIR}/Help/PythonReference_en.pdf",
+    "pages": 661,
+    "sha256": "b933488655e42dd5b1d6f2fce66be78a9c66b74b0d398fb7104a588515791fe8",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/AdvancedInstallationAndConfigurationManual_en.pdf",
+    "pages": 98,
+    "sha256": "d23a6acb628c394ab01689a79787a3087e95ef73b8302152b0bf35399108d5a2",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/GettingStarted_en.pdf",
+    "pages": 17,
+    "sha256": "ae525a8a4acfe72b59aeb25dba90dc09be8748619a2bf8bf5a1d1bc4341b36d8",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/UserManual_en.pdf",
+    "pages": 1490,
+    "sha256": "3412071620a27345bfa4347baaae2975ad83c719c175565edf7b4ff514ae2b6c",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/LicenceExtensionReference_en.pdf",
+    "pages": 7,
+    "sha256": "da9bf3b1e2826f1495ee4498e09f0cab69f6fe7318b64b2f7bad9cdfe1b58fed",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/ErrorCodeReference_en.pdf",
+    "pages": 17,
+    "sha256": "af47122b4fc78b75927707e71ef303c8c31aa357a3c9dda92bd461861f08ad0a",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/DIgSILENT_Licence_Agreement.pdf",
+    "pages": 11,
+    "sha256": "b738b199972138d5a968ef98f0a3809e2d32829732bde9c629d25760986be048",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Api/PowerFactory Api.pdf",
+    "pages": 109,
+    "sha256": "288e36b26d37011a85dc55ff07678fdf6e7b1f9cf3545ccf1469ffa8d86f0ff9",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Dpl/External DPL Functions.pdf",
+    "pages": 14,
+    "sha256": "33dc994d1de972462285e599e10a706b05ba363e51a2dcdbbde3a6682620e2f7",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/TechRef/TechRef_CommonResultVariables_LoadFlow.pdf",
+    "pages": 60,
+    "sha256": "bee8b83e8f1b0dabdef7e6e65e679346172ad496118e63b6dd457b1d80d66994",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/TechRef/TechRef_Battery.pdf",
+    "pages": 13,
+    "sha256": "1887514328a59a5b99918ceb0325e0227178be42508dbd66373461e58aef7742",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/TechRef/TechRef_ExternalGrid.pdf",
+    "pages": 28,
+    "sha256": "646e1a2eb176ac552e63772473742e05e916451319b27e8eace80722c036496c",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/TechRef/TechRef_GeneralLoad.pdf",
+    "pages": 42,
+    "sha256": "13769e296168183d385e027fcc776ad5633002d1ca9a5233fbcb80eefe4458b3",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/TechRef/TechRef_StaticGenerator.pdf",
+    "pages": 57,
+    "sha256": "28c9f9f7273b4f1e0ee99de29f46ba0e92bc9fb1d83f47ad5e5bf88ce0485ad0",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/TechRef/TechRef_PV_System.pdf",
+    "pages": 22,
+    "sha256": "d668992d94eaa632faf69d029dd1fdd91abf71b451a6b103ba3c03ea6cf5e4f4",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/TechRef/TechRef_CableSystem.pdf",
+    "pages": 33,
+    "sha256": "b05310b181afb517c2c7adba0c04c190eeb1140b8b6fb6cfa5a63e14b3c90500",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/TechRef/TechRef_2-W-Transformer_3Phase.pdf",
+    "pages": 79,
+    "sha256": "80ade128562e739d300d5eb5bcd8cbffb3a11b2d5d9edcb12aa810c579966ec8",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/TechRef/Templates/TechRef_WECC_BESS.pdf",
+    "pages": 10,
+    "sha256": "db244a7037d34b16335e0243cbc373b952810e039b273f075c81a9eadfa54c85",
+    "applicable_version": "PowerFactory 2024",
+    "redistribution": "Not included. Locally licensed vendor documentation."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/PowerFactory.exe",
+    "bytes": 15425104,
+    "sha256": "7892a682c8540c30b0db9b3a74fd7e1c31a397aa3ca97ea02e0ddd14cda13b1b",
+    "applicable_version": "Installed PowerFactory 2024, with runtime fields verified as documented in SOURCES.md",
+    "redistribution": "Not included"
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Python/3.12/powerfactory.pyd",
+    "bytes": 219216,
+    "sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+    "applicable_version": "Installed PowerFactory 2024, with runtime fields verified as documented in SOURCES.md",
+    "redistribution": "Not included"
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Python/3.12/powerfactory.pyi",
+    "bytes": 18290,
+    "sha256": "4b228a629831da39fbc9ed9e6a83e87ba149c11ee04d6e76731abd7b76a847c9",
+    "applicable_version": "Installed PowerFactory 2024, with runtime fields verified as documented in SOURCES.md",
+    "redistribution": "Not included"
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Api/Example/src/ApiExample.cpp",
+    "bytes": 8420,
+    "sha256": "cacbb90a598a62144f5bd033eab004f8cc4b974c8266bdd8670451cd094de5d5",
+    "applicable_version": "Installed PowerFactory 2024, with runtime fields verified as documented in SOURCES.md",
+    "redistribution": "Not included"
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/datascheme.db",
+    "bytes": 2932736,
+    "sha256": "f71198710dadb1b215cdd3ae079671c33935d6c7b1b05b2c928a8d748865bc68",
+    "applicable_version": "Installed PowerFactory 2024, with runtime fields verified as documented in SOURCES.md",
+    "redistribution": "Not included",
+    "contained_schema_versions": [
+      "22.0.2 (22038)",
+      "23.0.5 (23033)"
+    ],
+    "use": "Candidate field discovery only. Not a runtime dependency."
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/localisation/en-GB/tutorials/Base/LoadFlow.pfd",
+    "bytes": 54176,
+    "sha256": "ea120226c59a37de19f285201949b8e01deb962b47595628b0a06a563624652f",
+    "applicable_version": "Installed PowerFactory 2024, with runtime fields verified as documented in SOURCES.md",
+    "redistribution": "Not included"
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/Help/DplReference_en.pdf",
+    "pages": 941,
+    "sha256": "a45c6fbd463c29640876d5a55f6c6d54f2d533432d2de03560ef780c5510421c",
+    "reading_scope": "Contents and selected scripting/interface sections. No native support is inferred from documentation alone.",
+    "reading_locations": [
+      {
+        "keyword": "General Description",
+        "pdf_page": 3,
+        "characters_read": 2605
+      },
+      {
+        "keyword": "General Description",
+        "pdf_page": 10,
+        "characters_read": 1283
+      },
+      {
+        "keyword": "General Description",
+        "pdf_page": 10,
+        "characters_read": 1283
+      },
+      {
+        "keyword": "Execute",
+        "pdf_page": 11,
+        "characters_read": 777
+      },
+      {
+        "keyword": "Execute",
+        "pdf_page": 17,
+        "characters_read": 1372
+      },
+      {
+        "keyword": "Execute",
+        "pdf_page": 925,
+        "characters_read": 1962
+      },
+      {
+        "keyword": "ComLdf",
+        "pdf_page": 5,
+        "characters_read": 3641
+      },
+      {
+        "keyword": "ComLdf",
+        "pdf_page": 27,
+        "characters_read": 1545
+      },
+      {
+        "keyword": "ComLdf",
+        "pdf_page": 932,
+        "characters_read": 1881
+      }
+    ],
+    "redistribution": "Original text and files are not distributed"
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/External C Interface/External_CInterface.pdf",
+    "pages": 15,
+    "sha256": "da4966a3a4e00cbf25e3919d66742df96fd712a807a0e597bb789e645b020dde",
+    "reading_scope": "Contents and selected scripting/interface sections. No native support is inferred from documentation alone.",
+    "reading_locations": [
+      {
+        "keyword": "interface",
+        "pdf_page": 1,
+        "characters_read": 91
+      },
+      {
+        "keyword": "interface",
+        "pdf_page": 3,
+        "characters_read": 1133
+      },
+      {
+        "keyword": "interface",
+        "pdf_page": 15,
+        "characters_read": 1544
+      },
+      {
+        "keyword": "example",
+        "pdf_page": 5,
+        "characters_read": 2244
+      },
+      {
+        "keyword": "example",
+        "pdf_page": 6,
+        "characters_read": 1562
+      },
+      {
+        "keyword": "example",
+        "pdf_page": 15,
+        "characters_read": 1544
+      }
+    ],
+    "redistribution": "Original text and files are not distributed"
+  },
+  {
+    "source": "{PF_INSTALL_DIR}/localisation/en-GB/tutorials/Python/Tutorial_Python.pdf",
+    "pages": 34,
+    "sha256": "bf5d5a21b6b94d90687a672623ee9950a014536df3d43f1151a1542386e38f2e",
+    "reading_scope": "Contents and selected scripting/interface sections. No native support is inferred from documentation alone.",
+    "reading_locations": [
+      {
+        "keyword": "Introduction",
+        "pdf_page": 1,
+        "characters_read": 1588
+      },
+      {
+        "keyword": "Introduction",
+        "pdf_page": 1,
+        "characters_read": 1588
+      },
+      {
+        "keyword": "Python",
+        "pdf_page": 1,
+        "characters_read": 1588
+      },
+      {
+        "keyword": "Python",
+        "pdf_page": 2,
+        "characters_read": 526
+      },
+      {
+        "keyword": "Python",
+        "pdf_page": 34,
+        "characters_read": 2004
+      },
+      {
+        "keyword": "script",
+        "pdf_page": 1,
+        "characters_read": 1588
+      },
+      {
+        "keyword": "script",
+        "pdf_page": 2,
+        "characters_read": 526
+      },
+      {
+        "keyword": "script",
+        "pdf_page": 34,
+        "characters_read": 2004
+      }
+    ],
+    "redistribution": "Original text and files are not distributed"
+  }
+]

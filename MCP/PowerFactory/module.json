@@ -1,0 +1,14 @@
+{
+  "id": "powerfactory",
+  "version": "0.2.0",
+  "transport": "stdio",
+  "entry": "start_mcp.py",
+  "cli": "cli.py",
+  "health": "pf_health",
+  "core": "src/powerfactory_bridge",
+  "tested_native_version": "24.0.2",
+  "tested_python": "3.12.7 x64",
+  "default_mode": "read-only",
+  "publication_status": "source-candidate",
+  "source_repository": "https://github.com/S2mon123/AI4-Industrial-Automation"
+}

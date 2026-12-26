@@ -1,0 +1,1552 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "name": "public_cli_process",
+      "status": "PASS",
+      "evidence": "transport",
+      "detail": {
+        "argv": [
+          "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+          "-u",
+          "-m",
+          "powerfactory_bridge.cli",
+          "--config",
+          "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces/cli.json",
+          "session"
+        ],
+        "pid": 3708
+      }
+    },
+    {
+      "name": "health",
+      "status": "PASS",
+      "evidence": "environment",
+      "detail": {
+        "bridge_version": "0.2.0",
+        "installations": [
+          {
+            "install_dir": "<PF_INSTALL_DIR>",
+            "executable": "<PF_INSTALL_DIR>/PowerFactory.exe",
+            "bits": 64,
+            "python_modules": [
+              "3.10",
+              "3.11",
+              "3.12",
+              "3.8",
+              "3.9"
+            ]
+          }
+        ],
+        "python": {
+          "version": [
+            3,
+            12,
+            7
+          ],
+          "bits": 64,
+          "executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe"
+        },
+        "matching_installations": 1,
+        "native_connection_tested": false,
+        "license_status": "NOT_RUN",
+        "mode": "sandbox-write",
+        "version_policy": "24.0 adapter only. Other releases require a separately tested adapter.",
+        "connected": false
+      }
+    },
+    {
+      "name": "connect",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": true,
+        "session_id": "9148135023314f60b40a049bedf8009d",
+        "native_version": "24.0.2",
+        "interface_version": 0,
+        "runtime_info": {
+          "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+          "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+          "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+          "sdk_hash_source": "controller-before-native-session",
+          "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+          "native_python_version": [
+            3,
+            12,
+            7
+          ],
+          "native_python_bits": 64,
+          "api_mode": "external-GetApplicationExt-owned-process"
+        },
+        "installation": "<PF_INSTALL_DIR>/",
+        "workspace": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces/cli/中文 工作区/",
+        "database_driver": "sqlite",
+        "mode": "sandbox-write",
+        "native_database_read_only": false,
+        "user": {
+          "name": "DELL",
+          "class_name": "IntUser",
+          "path": "/DELL.IntUser"
+        },
+        "project": null,
+        "study_case": null,
+        "license_modules": {
+          "script": true,
+          "stab": true,
+          "stabemt": true,
+          "qdynsim": true
+        },
+        "license_scope": "Native module availability only. Entitlement terms and unexecuted calculations are not certified.",
+        "last_run": null
+      }
+    },
+    {
+      "name": "context_and_licence_modules",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": true,
+        "session_id": "9148135023314f60b40a049bedf8009d",
+        "native_version": "24.0.2",
+        "interface_version": 0,
+        "runtime_info": {
+          "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+          "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+          "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+          "sdk_hash_source": "controller-before-native-session",
+          "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+          "native_python_version": [
+            3,
+            12,
+            7
+          ],
+          "native_python_bits": 64,
+          "api_mode": "external-GetApplicationExt-owned-process"
+        },
+        "installation": "<PF_INSTALL_DIR>/",
+        "workspace": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces/cli/中文 工作区/",
+        "database_driver": "sqlite",
+        "mode": "sandbox-write",
+        "native_database_read_only": false,
+        "user": {
+          "name": "DELL",
+          "class_name": "IntUser",
+          "path": "/DELL.IntUser"
+        },
+        "project": null,
+        "study_case": null,
+        "license_modules": {
+          "script": true,
+          "stab": true,
+          "stabemt": true,
+          "qdynsim": true
+        },
+        "license_scope": "Native module availability only. Entitlement terms and unexecuted calculations are not certified.",
+        "last_run": null
+      }
+    },
+    {
+      "name": "create_synthetic_model",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Synthetic",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Synthetic.IntPrj"
+        },
+        "study_case": {
+          "name": "Base Case",
+          "class_name": "IntCase",
+          "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase"
+        },
+        "grid": {
+          "name": "Synthetic 20kV",
+          "class_name": "ElmNet",
+          "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet"
+        },
+        "origin": "synthetic",
+        "parameters": {
+          "nominal_voltage_kv": 20.0,
+          "load_input_mw": 1.0,
+          "load_input_mvar": 0.2,
+          "line_length_km": 1.0,
+          "line_r_ohm_per_km": 0.2,
+          "line_x_ohm_per_km": 0.1
+        },
+        "persistent_changes_possible": true
+      }
+    },
+    {
+      "name": "read_projects",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "Entry Synthetic",
+            "class_name": "IntPrj",
+            "path": "/DELL.IntUser/Entry Synthetic.IntPrj"
+          },
+          {
+            "name": "Project",
+            "class_name": "IntPrj",
+            "path": "/DELL.IntUser/Set/Project.IntPrj"
+          }
+        ],
+        "total": 2,
+        "truncated": false
+      }
+    },
+    {
+      "name": "read_topology",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "terminals": {
+          "items": [
+            {
+              "name": "Load Bus",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+            },
+            {
+              "name": "Source Bus",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+            }
+          ],
+          "total": 2,
+          "truncated": false
+        },
+        "devices": [
+          {
+            "object": {
+              "name": "Synthetic Line",
+              "class_name": "ElmLne",
+              "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Synthetic Line_bus1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm/Synthetic Line_bus1.StaCubic"
+                },
+                "terminal": {
+                  "name": "Source Bus",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+                }
+              },
+              "bus2": {
+                "cubicle": {
+                  "name": "Synthetic Line_bus2",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm/Synthetic Line_bus2.StaCubic"
+                },
+                "terminal": {
+                  "name": "Load Bus",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Synthetic Load",
+              "class_name": "ElmLod",
+              "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Load.ElmLod"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Synthetic Load_bus1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm/Synthetic Load_bus1.StaCubic"
+                },
+                "terminal": {
+                  "name": "Load Bus",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+                }
+              }
+            }
+          },
+          {
+            "object": {
+              "name": "Synthetic Grid",
+              "class_name": "ElmXnet",
+              "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Grid.ElmXnet"
+            },
+            "connections": {
+              "bus1": {
+                "cubicle": {
+                  "name": "Synthetic Grid_bus1",
+                  "class_name": "StaCubic",
+                  "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm/Synthetic Grid_bus1.StaCubic"
+                },
+                "terminal": {
+                  "name": "Source Bus",
+                  "class_name": "ElmTerm",
+                  "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+                }
+              }
+            }
+          }
+        ],
+        "total_devices": 3,
+        "truncated": false
+      }
+    },
+    {
+      "name": "read_vendor_type_library",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "BD-FPE AL2-4x5   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE AL2-4x5   0.60 kV.TypLne"
+          },
+          {
+            "name": "BD-FPE AL2-4x6   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE AL2-4x6   0.60 kV.TypLne"
+          },
+          {
+            "name": "BD-FPE AL4-4x4   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE AL4-4x4   0.60 kV.TypLne"
+          },
+          {
+            "name": "BD-FPE AL4-4x6   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE AL4-4x6   0.60 kV.TypLne"
+          },
+          {
+            "name": "BD-FPE CU2-4x4   0.60 kV",
+            "class_name": "TypLne",
+            "path": "/Lib.IntLibrary/Types/Cab/Arch/BD-FPE CU2-4x4   0.60 kV.TypLne"
+          }
+        ],
+        "total": 2006,
+        "truncated": true,
+        "scope": "vendor"
+      }
+    },
+    {
+      "name": "read_device_objects",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "Synthetic Load",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Load.ElmLod"
+          }
+        ],
+        "total": 1,
+        "truncated": false
+      }
+    },
+    {
+      "name": "read_device_parameters_and_units",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "Synthetic Load",
+          "class_name": "ElmLod",
+          "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Load.ElmLod"
+        },
+        "attributes": {
+          "plini": {
+            "value": 1.0,
+            "unit": "MW",
+            "description": "Operating Point: Active Power",
+            "type": "DOUBLE"
+          },
+          "qlini": {
+            "value": 0.20000000298023224,
+            "unit": "Mvar",
+            "description": "Operating Point: Reactive Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "native_loadflow",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "b520ec0b57d344ad92344d46c572b6cd",
+        "session_id": "9148135023314f60b40a049bedf8009d",
+        "project": "/DELL.IntUser/Entry Synthetic.IntPrj",
+        "study_case": "/DELL.IntUser/Entry Synthetic.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase",
+        "native_version": "24.0.2",
+        "return_code": 0,
+        "native_valid": true,
+        "timestamp": "2026-12-25T03:05:02.022826+00:00",
+        "method": {
+          "iopt_net": 0,
+          "iopt_lim": 0,
+          "iopt_at": 0
+        },
+        "output_tail": [
+          "info - Activating Project Entry Synthetic...",
+          "info - Project Entry Synthetic activated.",
+          "info - Study Case Base Case activated.",
+          "info - Element 'Synthetic Grid' is local reference in separated area of 'Source Bus'",
+          "info - Calculating load flow...",
+          "info - -------------------------------------------------------------------------------------",
+          "info - Start Newton-Raphson Algorithm...",
+          "info - Load flow iteration: 0",
+          "info - Load flow iteration: 1",
+          "info - Newton-Raphson converged with 1 iterations.",
+          "info - Load flow calculation successful.",
+          "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+          "info - Control conditions for all controllers of interest are fulfilled."
+        ]
+      }
+    },
+    {
+      "name": "read_voltages_and_line_power",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run": {
+          "run_id": "b520ec0b57d344ad92344d46c572b6cd",
+          "session_id": "9148135023314f60b40a049bedf8009d",
+          "project": "/DELL.IntUser/Entry Synthetic.IntPrj",
+          "study_case": "/DELL.IntUser/Entry Synthetic.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase",
+          "native_version": "24.0.2",
+          "return_code": 0,
+          "native_valid": true,
+          "timestamp": "2026-12-25T03:05:02.022826+00:00",
+          "method": {
+            "iopt_net": 0,
+            "iopt_lim": 0,
+            "iopt_at": 0
+          }
+        },
+        "groups": {
+          "ElmTerm": [
+            {
+              "object": {
+                "name": "Load Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9994500112417567,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.008599096565748917,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Source Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 1.0,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": 0.0,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ],
+          "ElmLne": [
+            {
+              "object": {
+                "name": "Synthetic Line",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 1.0000000109880602,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 0.20000000298023224,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -0.9994800109687275,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -0.1997400029705659,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 7.359800694247911,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ]
+        },
+        "counts": {
+          "ElmTerm": 2,
+          "ElmLne": 1
+        },
+        "truncated": false,
+        "sign_convention": "Native PowerFactory port-oriented values. Read port and unit for each measurement."
+      }
+    },
+    {
+      "name": "native_elmres_comres_export",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "b520ec0b57d344ad92344d46c572b6cd",
+        "native_command": "ComRes",
+        "temporary_objects_removed": true,
+        "native_csv": "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/cli/artifacts/b520ec0b57d344ad92344d46c572b6cd/native-comres.csv",
+        "comparison": {
+          "status": "PASS",
+          "absolute_tolerance": 1e-06,
+          "basis": "Native CSV is rounded to six decimal places",
+          "checks": [
+            {
+              "object_path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne",
+              "attribute": "m:P:bus1",
+              "unit": "MW",
+              "api": 1.0000000109880602,
+              "native_csv": 1.0,
+              "absolute_difference": 1.0988060239469633e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne",
+              "attribute": "m:Q:bus1",
+              "unit": "Mvar",
+              "api": 0.20000000298023224,
+              "native_csv": 0.2,
+              "absolute_difference": 2.980232227667301e-09,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne",
+              "attribute": "m:P:bus2",
+              "unit": "MW",
+              "api": -0.9994800109687275,
+              "native_csv": -0.99948,
+              "absolute_difference": 1.0968727481852625e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne",
+              "attribute": "m:Q:bus2",
+              "unit": "Mvar",
+              "api": -0.1997400029705659,
+              "native_csv": -0.19974,
+              "absolute_difference": 2.9705659043699484e-09,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne",
+              "attribute": "c:loading",
+              "unit": "%",
+              "api": 7.359800694247911,
+              "native_csv": 7.359801,
+              "absolute_difference": 3.057520894245158e-07,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 0.9994500112417567,
+              "native_csv": 0.99945,
+              "absolute_difference": 1.1241756747715215e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": -0.008599096565748917,
+              "native_csv": -0.008599,
+              "absolute_difference": 9.656574891624137e-08,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm",
+              "attribute": "m:u",
+              "unit": "p.u.",
+              "api": 1.0,
+              "native_csv": 1.0,
+              "absolute_difference": 0.0,
+              "pass": true
+            },
+            {
+              "object_path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm",
+              "attribute": "m:phiu",
+              "unit": "deg",
+              "api": 0.0,
+              "native_csv": 0.0,
+              "absolute_difference": 0.0,
+              "pass": true
+            }
+          ]
+        },
+        "comparison_file": "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/cli/artifacts/b520ec0b57d344ad92344d46c572b6cd/native-comparison.json",
+        "scope": "Native ElmRes/ComRes snapshot versus direct API attributes. Same solver run. Standard ComReport PDF templates were not executed."
+      }
+    },
+    {
+      "name": "independent_extraction_crosscheck",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "measurements": 9,
+        "tolerance": 1e-06,
+        "basis": "Same original solver run, separate direct-attribute and original ElmRes/ComRes extraction paths"
+      }
+    },
+    {
+      "name": "export_result_files",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "b520ec0b57d344ad92344d46c572b6cd",
+        "files": [
+          "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/cli/artifacts/b520ec0b57d344ad92344d46c572b6cd/results.json",
+          "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/cli/artifacts/b520ec0b57d344ad92344d46c572b6cd/results.csv",
+          "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/cli/artifacts/b520ec0b57d344ad92344d46c572b6cd/report.html",
+          "<LOCAL_CANDIDATE>/evidence/packaged-install-03/entrypoints/cli/artifacts/b520ec0b57d344ad92344d46c572b6cd/voltages.svg"
+        ],
+        "evidence": "native-api",
+        "native_standard_pdf": false
+      }
+    },
+    {
+      "name": "copy_project",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Editable Copy",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj"
+        },
+        "source": {
+          "name": "Entry Synthetic",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Synthetic.IntPrj"
+        }
+      }
+    },
+    {
+      "name": "read_copied_devices",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "Synthetic Load",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Load.ElmLod"
+          }
+        ],
+        "total": 1,
+        "truncated": false
+      }
+    },
+    {
+      "name": "edit_copy",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "Synthetic Load",
+          "class_name": "ElmLod",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Load.ElmLod"
+        },
+        "readback": {
+          "plini": {
+            "value": 1.2000000476837158,
+            "unit": "MW",
+            "description": "Operating Point: Active Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "stale_results_rejected",
+      "status": "PASS",
+      "evidence": "bridge-policy",
+      "detail": {
+        "code": "STALE_RESULTS",
+        "message": "Results are unavailable, invalidated, or belong to another run",
+        "retryable": false,
+        "details": {}
+      }
+    },
+    {
+      "name": "save_copy",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Editable Copy",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj"
+        },
+        "flushed": true,
+        "reopen_verified": false
+      }
+    },
+    {
+      "name": "disconnect_before_reopen",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": false
+      }
+    },
+    {
+      "name": "fresh_native_session",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": true,
+        "session_id": "958ac892307b42d4911a3961e8110563",
+        "native_version": "24.0.2",
+        "interface_version": 0,
+        "runtime_info": {
+          "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+          "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+          "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+          "sdk_hash_source": "controller-before-native-session",
+          "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+          "native_python_version": [
+            3,
+            12,
+            7
+          ],
+          "native_python_bits": 64,
+          "api_mode": "external-GetApplicationExt-owned-process"
+        },
+        "installation": "<PF_INSTALL_DIR>/",
+        "workspace": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/native-workspaces/cli/中文 工作区/",
+        "database_driver": "sqlite",
+        "mode": "sandbox-write",
+        "native_database_read_only": false,
+        "user": {
+          "name": "DELL",
+          "class_name": "IntUser",
+          "path": "/DELL.IntUser"
+        },
+        "project": null,
+        "study_case": null,
+        "license_modules": {
+          "script": true,
+          "stab": true,
+          "stabemt": true,
+          "qdynsim": true
+        },
+        "license_scope": "Native module availability only. Entitlement terms and unexecuted calculations are not certified.",
+        "last_run": null
+      }
+    },
+    {
+      "name": "reopen_project",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Editable Copy",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj"
+        }
+      }
+    },
+    {
+      "name": "reopen_study_case",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "study_case": {
+          "name": "Base Case",
+          "class_name": "IntCase",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase"
+        }
+      }
+    },
+    {
+      "name": "read_saved_value",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "Synthetic Load",
+          "class_name": "ElmLod",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Load.ElmLod"
+        },
+        "attributes": {
+          "plini": {
+            "value": 1.2000000476837158,
+            "unit": "MW",
+            "description": "Operating Point: Active Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "saved_value_persisted",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "requested_mw": 1.2,
+        "observed_mw": 1.2000000476837158,
+        "absolute_tolerance_mw": 1e-05
+      }
+    },
+    {
+      "name": "reopened_native_loadflow",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "b1e16c56f9564238acb072ec3c0a3a16",
+        "session_id": "958ac892307b42d4911a3961e8110563",
+        "project": "/DELL.IntUser/Entry Editable Copy.IntPrj",
+        "study_case": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase",
+        "native_version": "24.0.2",
+        "return_code": 0,
+        "native_valid": true,
+        "timestamp": "2026-12-25T03:05:23.727090+00:00",
+        "method": {
+          "iopt_net": 0,
+          "iopt_lim": 0,
+          "iopt_at": 0
+        },
+        "output_tail": [
+          "info - Activating Project Entry Editable Copy...",
+          "info - Study Case Base Case activated.",
+          "info - Project Entry Editable Copy activated.",
+          "info - Element 'Synthetic Grid' is local reference in separated area of 'Source Bus'",
+          "info - Calculating load flow...",
+          "info - -------------------------------------------------------------------------------------",
+          "info - Start Newton-Raphson Algorithm...",
+          "info - Load flow iteration: 0",
+          "info - Load flow iteration: 1",
+          "info - Newton-Raphson converged with 1 iterations.",
+          "info - Load flow calculation successful.",
+          "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+          "info - Control conditions for all controllers of interest are fulfilled."
+        ]
+      }
+    },
+    {
+      "name": "reopened_results",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run": {
+          "run_id": "b1e16c56f9564238acb072ec3c0a3a16",
+          "session_id": "958ac892307b42d4911a3961e8110563",
+          "project": "/DELL.IntUser/Entry Editable Copy.IntPrj",
+          "study_case": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase",
+          "native_version": "24.0.2",
+          "return_code": 0,
+          "native_valid": true,
+          "timestamp": "2026-12-25T03:05:23.727090+00:00",
+          "method": {
+            "iopt_net": 0,
+            "iopt_lim": 0,
+            "iopt_at": 0
+          }
+        },
+        "groups": {
+          "ElmTerm": [
+            {
+              "object": {
+                "name": "Load Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9993500199732459,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.011466609972322832,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Source Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 1.0,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": 0.0,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ],
+          "ElmLne": [
+            {
+              "object": {
+                "name": "Synthetic Line",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 1.2000000586695023,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 0.20000000298023224,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -1.1992600585874762,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -0.19963000293921906,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 8.77971175106831,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ]
+        },
+        "counts": {
+          "ElmTerm": 2,
+          "ElmLne": 1
+        },
+        "truncated": false,
+        "sign_convention": "Native PowerFactory port-oriented values. Read port and unit for each measurement."
+      }
+    },
+    {
+      "name": "add_static_bess_injection",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "Entry BESS",
+          "class_name": "ElmGenstat",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Entry BESS.ElmGenstat"
+        },
+        "model": "static-injection-only",
+        "active_power_input": {
+          "value": 0.25,
+          "unit": "MW",
+          "description": "Dispatch: Active Power",
+          "type": "DOUBLE"
+        },
+        "reactive_power_input": {
+          "value": 0.0,
+          "unit": "Mvar",
+          "description": "Dispatch: Reactive Power",
+          "type": "DOUBLE"
+        },
+        "exclusions": [
+          "SOC integration",
+          "dynamic controls",
+          "manufacturer validation"
+        ]
+      }
+    },
+    {
+      "name": "discharge_loadflow",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "bde85b6a47be4a419dfd47a5d9143d3a",
+        "session_id": "958ac892307b42d4911a3961e8110563",
+        "project": "/DELL.IntUser/Entry Editable Copy.IntPrj",
+        "study_case": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase",
+        "native_version": "24.0.2",
+        "return_code": 0,
+        "native_valid": true,
+        "timestamp": "2026-12-25T03:05:23.832712+00:00",
+        "method": {
+          "iopt_net": 0,
+          "iopt_lim": 0,
+          "iopt_at": 0
+        },
+        "output_tail": [
+          "info - Activating Project Entry Editable Copy...",
+          "info - Study Case Base Case activated.",
+          "info - Project Entry Editable Copy activated.",
+          "info - Element 'Synthetic Grid' is local reference in separated area of 'Source Bus'",
+          "info - Calculating load flow...",
+          "info - -------------------------------------------------------------------------------------",
+          "info - Start Newton-Raphson Algorithm...",
+          "info - Load flow iteration: 0",
+          "info - Load flow iteration: 1",
+          "info - Newton-Raphson converged with 1 iterations.",
+          "info - Load flow calculation successful.",
+          "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+          "info - Control conditions for all controllers of interest are fulfilled.",
+          "info - A calculation relevant object was changed.",
+          "info - The calculation results have been deleted.",
+          "info - Element 'Synthetic Grid' is local reference in separated area of 'Source Bus'",
+          "info - Calculating load flow...",
+          "info - -------------------------------------------------------------------------------------",
+          "info - Start Newton-Raphson Algorithm...",
+          "info - Load flow iteration: 0",
+          "info - Load flow iteration: 1",
+          "info - Newton-Raphson converged with 1 iterations.",
+          "info - Load flow calculation successful.",
+          "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+          "info - Control conditions for all controllers of interest are fulfilled."
+        ]
+      }
+    },
+    {
+      "name": "discharge_results",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run": {
+          "run_id": "bde85b6a47be4a419dfd47a5d9143d3a",
+          "session_id": "958ac892307b42d4911a3961e8110563",
+          "project": "/DELL.IntUser/Entry Editable Copy.IntPrj",
+          "study_case": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase",
+          "native_version": "24.0.2",
+          "return_code": 0,
+          "native_valid": true,
+          "timestamp": "2026-12-25T03:05:23.832712+00:00",
+          "method": {
+            "iopt_net": 0,
+            "iopt_lim": 0,
+            "iopt_at": 0
+          }
+        },
+        "groups": {
+          "ElmTerm": [
+            {
+              "object": {
+                "name": "Load Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9994750094201882,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.007882308718158218,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Source Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 1.0,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": 0.0,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ],
+          "ElmLne": [
+            {
+              "object": {
+                "name": "Synthetic Line",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 0.9500000586722308,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 0.20000000298023224,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -0.9495288086088739,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -0.1997643779485538,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 7.0063218647096495,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ]
+        },
+        "counts": {
+          "ElmTerm": 2,
+          "ElmLne": 1
+        },
+        "truncated": false,
+        "sign_convention": "Native PowerFactory port-oriented values. Read port and unit for each measurement."
+      }
+    },
+    {
+      "name": "set_charging_injection",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "Entry BESS",
+          "class_name": "ElmGenstat",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Entry BESS.ElmGenstat"
+        },
+        "readback": {
+          "pgini": {
+            "value": -0.25,
+            "unit": "MW",
+            "description": "Dispatch: Active Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "charge_loadflow",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run_id": "3774a33899b4427f931bdf808679fa84",
+        "session_id": "958ac892307b42d4911a3961e8110563",
+        "project": "/DELL.IntUser/Entry Editable Copy.IntPrj",
+        "study_case": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase",
+        "native_version": "24.0.2",
+        "return_code": 0,
+        "native_valid": true,
+        "timestamp": "2026-12-25T03:05:23.874740+00:00",
+        "method": {
+          "iopt_net": 0,
+          "iopt_lim": 0,
+          "iopt_at": 0
+        },
+        "output_tail": [
+          "info - Load flow iteration: 1",
+          "info - Newton-Raphson converged with 1 iterations.",
+          "info - Load flow calculation successful.",
+          "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+          "info - Control conditions for all controllers of interest are fulfilled.",
+          "info - A calculation relevant object was changed.",
+          "info - The calculation results have been deleted.",
+          "info - Element 'Synthetic Grid' is local reference in separated area of 'Source Bus'",
+          "info - Calculating load flow...",
+          "info - -------------------------------------------------------------------------------------",
+          "info - Start Newton-Raphson Algorithm...",
+          "info - Load flow iteration: 0",
+          "info - Load flow iteration: 1",
+          "info - Newton-Raphson converged with 1 iterations.",
+          "info - Load flow calculation successful.",
+          "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+          "info - Control conditions for all controllers of interest are fulfilled.",
+          "info - A calculation relevant object was changed.",
+          "info - The calculation results have been deleted.",
+          "info - Element 'Synthetic Grid' is local reference in separated area of 'Source Bus'",
+          "info - Calculating load flow...",
+          "info - -------------------------------------------------------------------------------------",
+          "info - Start Newton-Raphson Algorithm...",
+          "info - Load flow iteration: 0",
+          "info - Load flow iteration: 1",
+          "info - Load flow iteration: 2",
+          "info - Newton-Raphson converged with 2 iterations.",
+          "info - Load flow calculation successful.",
+          "info - -------------------------------------------------------------------------------------\n            Report of Control Condition for Relevant Controllers\n       -------------------------------------------------------------------------------------",
+          "info - Control conditions for all controllers of interest are fulfilled."
+        ]
+      }
+    },
+    {
+      "name": "charge_results",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "run": {
+          "run_id": "3774a33899b4427f931bdf808679fa84",
+          "session_id": "958ac892307b42d4911a3961e8110563",
+          "project": "/DELL.IntUser/Entry Editable Copy.IntPrj",
+          "study_case": "/DELL.IntUser/Entry Editable Copy.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase",
+          "native_version": "24.0.2",
+          "return_code": 0,
+          "native_valid": true,
+          "timestamp": "2026-12-25T03:05:23.874740+00:00",
+          "method": {
+            "iopt_net": 0,
+            "iopt_lim": 0,
+            "iopt_at": 0
+          }
+        },
+        "groups": {
+          "ElmTerm": [
+            {
+              "object": {
+                "name": "Load Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 0.9992243638675389,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": -0.015051818008162276,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Source Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+              },
+              "attributes": {
+                "m:u": {
+                  "value": 1.0,
+                  "unit": "p.u.",
+                  "description": "Voltage, Magnitude",
+                  "type": "DOUBLE"
+                },
+                "m:phiu": {
+                  "value": 0.0,
+                  "unit": "deg",
+                  "description": "Voltage, Angle",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ],
+          "ElmLne": [
+            {
+              "object": {
+                "name": "Synthetic Line",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne"
+              },
+              "attributes": {
+                "m:P:bus1": {
+                  "value": 1.4510729717837876,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus1": {
+                  "value": 0.2005364595387391,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "m:P:bus2": {
+                  "value": -1.4500000579472772,
+                  "unit": "MW",
+                  "description": "Active Power",
+                  "type": "DOUBLE"
+                },
+                "m:Q:bus2": {
+                  "value": -0.20000000262048387,
+                  "unit": "Mvar",
+                  "description": "Reactive Power",
+                  "type": "DOUBLE"
+                },
+                "c:loading": {
+                  "value": 10.571747867486442,
+                  "unit": "%",
+                  "description": "Loading",
+                  "type": "DOUBLE"
+                }
+              }
+            }
+          ]
+        },
+        "counts": {
+          "ElmTerm": 2,
+          "ElmLne": 1
+        },
+        "truncated": false,
+        "sign_convention": "Native PowerFactory port-oriented values. Read port and unit for each measurement."
+      }
+    },
+    {
+      "name": "static_charge_discharge_response",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "baseline_mw": 1.2000000586695023,
+        "discharging_mw": 0.9500000586722308,
+        "charging_mw": 1.4510729717837876,
+        "scope": "Static injection only. No SOC or dynamic controller validation."
+      }
+    },
+    {
+      "name": "create_native_diagram_container",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "Entry Diagram",
+          "class_name": "IntGrfnet",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Entry Diagram.IntGrfnet"
+        },
+        "automatic_layout": false
+      }
+    },
+    {
+      "name": "read_terminals",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "Load Bus",
+            "class_name": "ElmTerm",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+          },
+          {
+            "name": "Source Bus",
+            "class_name": "ElmTerm",
+            "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+          }
+        ],
+        "total": 2,
+        "truncated": false
+      }
+    },
+    {
+      "name": "create_native_graphic_reference",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "Entry Native Reference",
+          "class_name": "IntGrf",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Entry Diagram.IntGrfnet/Entry Native Reference.IntGrf"
+        },
+        "readback": {
+          "pDataObj": {
+            "value": {
+              "ref": {
+                "name": "Load Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+              }
+            },
+            "unit": " ",
+            "description": "Net Data Object",
+            "type": "OBJECT"
+          }
+        }
+      }
+    },
+    {
+      "name": "read_native_graphic_reference",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "diagram": {
+              "name": "Entry Diagram",
+              "class_name": "IntGrfnet",
+              "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Entry Diagram.IntGrfnet"
+            },
+            "graphics": {
+              "items": [
+                {
+                  "name": "Entry Native Reference",
+                  "class_name": "IntGrf",
+                  "path": "/DELL.IntUser/Entry Editable Copy.IntPrj/Network Model.IntPrjfolder/Diagrams.IntPrjfolder/Entry Diagram.IntGrfnet/Entry Native Reference.IntGrf"
+                }
+              ],
+              "total": 1,
+              "truncated": false
+            }
+          }
+        ],
+        "total": 1,
+        "truncated": false
+      }
+    },
+    {
+      "name": "save_final_offline_copy",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Editable Copy",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Editable Copy.IntPrj"
+        },
+        "flushed": true,
+        "reopen_verified": false
+      }
+    },
+    {
+      "name": "select_original_project",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "project": {
+          "name": "Entry Synthetic",
+          "class_name": "IntPrj",
+          "path": "/DELL.IntUser/Entry Synthetic.IntPrj"
+        }
+      }
+    },
+    {
+      "name": "read_original_devices",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "items": [
+          {
+            "name": "Synthetic Load",
+            "class_name": "ElmLod",
+            "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Load.ElmLod"
+          }
+        ],
+        "total": 1,
+        "truncated": false
+      }
+    },
+    {
+      "name": "verify_original_project_value",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "object": {
+          "name": "Synthetic Load",
+          "class_name": "ElmLod",
+          "path": "/DELL.IntUser/Entry Synthetic.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Load.ElmLod"
+        },
+        "attributes": {
+          "plini": {
+            "value": 1.0,
+            "unit": "MW",
+            "description": "Operating Point: Active Power",
+            "type": "DOUBLE"
+          }
+        }
+      }
+    },
+    {
+      "name": "original_input_preserved_after_copy_edit",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "input_mw": 1.0
+      }
+    },
+    {
+      "name": "disconnect",
+      "status": "PASS",
+      "evidence": "native-through-public-entry",
+      "detail": {
+        "connected": false
+      }
+    }
+  ]
+}

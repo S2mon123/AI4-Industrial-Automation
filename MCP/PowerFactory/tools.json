@@ -1,0 +1,633 @@
+{
+  "pf_export_diagram": {
+    "description": "Export an offline project's native single-line diagram to SVG through IntGrfnet.Show and ComWr.ExportGraphicTab. Native renderer availability is checked. No screen automation or chart substitution is used.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "diagram_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Exact object path returned by this session"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": ""
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "diagram_path",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_prepare_load_flow": {
+    "description": "Create or configure the active offline study case's ComLdf for balanced AC load flow. This is an explicit write operation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_import_project": {
+    "description": "Import an explicitly selected PFD through native ComPfdimport into a new empty folder in the authorized offline workspace. The original file is preserved and hashed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Path of the authorized PFD source file"
+        },
+        "folder_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Object name without path separators",
+          "pattern": "^[^\\\\/\\x00-\\x1f]+$"
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "file_path",
+        "folder_name",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_health": {
+    "description": "Discover installation and interpreter without loading PowerFactory or consuming a licence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_connect": {
+    "description": "Start one owned native API engine. Default database mode is read-only. Does not attach to an existing GUI.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_disconnect": {
+    "description": "Close this bridge's worker. Unflushed native changes may already exist in the sandbox database.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_context": {
+    "description": "Read session identity, active project, study case, licence capabilities, and result freshness.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_list_projects": {
+    "description": "List projects visible to the current PowerFactory user.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_activate_project": {
+    "description": "Select one exact project name or full path in this session.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Exact object path returned by this session"
+        }
+      },
+      "required": [
+        "project"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_list_study_cases": {
+    "description": "List study cases inside the active project.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_activate_study_case": {
+    "description": "Select an exact study case name or full path inside the active project.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "study_case": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Exact object path returned by this session"
+        }
+      },
+      "required": [
+        "study_case"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_list_objects": {
+    "description": "Query project objects by documented class. Returns exact paths and object references.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "class_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "",
+          "pattern": "^[A-Za-z][A-Za-z0-9]{1,40}$"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "calculation_relevant": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "class_name"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_list_types": {
+    "description": "Query equipment types in the project or vendor library. Only observed references may be inspected outside the active project.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "class_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "",
+          "enum": [
+            "TypLne",
+            "TypTr2",
+            "TypTr3",
+            "TypSym",
+            "TypLod",
+            "TypPvpanel"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "",
+          "enum": [
+            "project",
+            "vendor"
+          ]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "class_name"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_get_attributes": {
+    "description": "Read named attributes with native units, type, description, and reference paths. Result attributes require a current bridge run.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "object_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Exact object path returned by this session"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": ""
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "object_path",
+        "attributes"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_topology": {
+    "description": "Read terminal and equipment connectivity using native cubicle references.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_list_diagrams": {
+    "description": "List native single-line diagram containers and their graphic object references.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_create_diagram": {
+    "description": "Create a native IntGrfnet container in the offline project's diagram folder. Full automatic layout is not implemented.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Object name without path separators",
+          "pattern": "^[^\\\\/\\x00-\\x1f]+$"
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "name",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_run_load_flow": {
+    "description": "Run the native ComLdf command. Only a zero return code plus IsLdfValid permits result extraction. No automatic replay.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_read_results": {
+    "description": "Read terminal voltages and line flows from the exact successful run_id, with native units and sign convention.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": ""
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "run_id"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_export_results": {
+    "description": "Export a successful run to local JSON, CSV, HTML, and SVG under artifact_root. SVG is a connector chart.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": ""
+        }
+      },
+      "required": [
+        "run_id"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_create_demo": {
+    "description": "Create a synthetic two-bus 20 kV network in an explicitly initialized offline workspace. No real equipment ratings are asserted.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Object name without path separators",
+          "pattern": "^[^\\\\/\\x00-\\x1f]+$"
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "name",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_copy_project": {
+    "description": "Copy an existing sandbox project to a new name in the same isolated workspace.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "source_project": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Exact object path returned by this session"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Object name without path separators",
+          "pattern": "^[^\\\\/\\x00-\\x1f]+$"
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "source_project",
+        "name",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_project_folders": {
+    "description": "Read standard project folders without creating missing folders.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "readOnlyHint": true
+  },
+  "pf_create_object": {
+    "description": "Create one allowlisted offline model object and validate named attributes through the native API. Not an arbitrary command executor.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "parent_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Exact object path returned by this session"
+        },
+        "class_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": ""
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Object name without path separators",
+          "pattern": "^[^\\\\/\\x00-\\x1f]+$"
+        },
+        "attributes": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 64,
+          "description": "Input attribute values. Use {\"ref\": \"object_path\"} for references"
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "parent_path",
+        "class_name",
+        "name",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_set_attributes": {
+    "description": "Edit input attributes of one allowlisted model object in a marked offline project. Attempts restoration on an attribute failure.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "object_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": "Exact object path returned by this session"
+        },
+        "attributes": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 64,
+          "description": "Input attribute values. Use {\"ref\": \"object_path\"} for references"
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "object_path",
+        "attributes",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_save_project": {
+    "description": "Flush sandbox changes with WriteChangesToDb and read back the active project. Persistence requires separate reopen verification.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_native_report": {
+    "description": "Record the current native load-flow snapshot in ElmRes and export it with ComRes. Requires offline write authorization.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "description": ""
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "run_id",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  },
+  "pf_bess_case": {
+    "description": "Add a synthetic ElmGenstat injection for a static battery charge/discharge study. No SOC, controller, or dynamic battery model is implied.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Object name without path separators",
+          "pattern": "^[^\\\\/\\x00-\\x1f]+$"
+        },
+        "active_power_mw": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "reactive_power_mvar": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit authorization for this offline operation"
+        }
+      },
+      "required": [
+        "name",
+        "active_power_mw",
+        "confirm"
+      ],
+      "additionalProperties": false
+    },
+    "readOnlyHint": false
+  }
+}

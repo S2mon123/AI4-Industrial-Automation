@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "native_tested_version": "24.0.2",
+  "sources": [
+    "Help/PythonReference_en.pdf",
+    "Help/UserManual_en.pdf",
+    "Help/TechRef/"
+  ],
+  "evidence_levels": {
+    "NATIVE_TESTED": "Executed through the original PowerFactory API in an isolated synthetic workspace",
+    "DOCUMENTED": "Identified in original documentation. Class-specific engineering acceptance has not run.",
+    "PLANNED": "No public implementation in this release",
+    "PARTIALLY_NATIVE_TESTED": "Native tutorial object, parameter, reference, and load-flow result readback. Independent creation is not validated."
+  },
+  "hierarchy": [
+    "IntUser",
+    "IntPrj",
+    "IntPrjfolder",
+    "ElmNet",
+    "ElmTerm",
+    "StaCubic"
+  ],
+  "objects": {
+    "ElmTerm": {
+      "status": "NATIVE_TESTED",
+      "input_attributes": [
+        "uknom"
+      ],
+      "results": [
+        "m:u",
+        "m:phiu"
+      ]
+    },
+    "ElmLne": {
+      "status": "NATIVE_TESTED",
+      "input_attributes": [
+        "typ_id",
+        "dline",
+        "bus1",
+        "bus2"
+      ],
+      "results": [
+        "m:P:bus1",
+        "m:Q:bus1",
+        "m:P:bus2",
+        "m:Q:bus2",
+        "c:loading"
+      ]
+    },
+    "TypLne": {
+      "status": "NATIVE_TESTED",
+      "input_attributes": [
+        "uline",
+        "sline",
+        "rline",
+        "xline",
+        "rline0",
+        "xline0"
+      ],
+      "vendor_library_query": true
+    },
+    "ElmXnet": {
+      "status": "NATIVE_TESTED",
+      "role": "Reference source in synthetic two-bus load flow"
+    },
+    "ElmLod": {
+      "status": "NATIVE_TESTED",
+      "input_attributes": [
+        "plini",
+        "qlini",
+        "bus1"
+      ],
+      "note": "Input operating point may differ from solved power due to the load model"
+    },
+    "ElmGenstat": {
+      "status": "NATIVE_TESTED",
+      "scope": "Static injection charge/discharge case",
+      "input_attributes": [
+        "pgini",
+        "qgini",
+        "sgn",
+        "bus1"
+      ]
+    },
+    "ElmTr2": {
+      "status": "PARTIALLY_NATIVE_TESTED",
+      "type_class": "TypTr2",
+      "ports": [
+        "bushv",
+        "buslv"
+      ]
+    },
+    "ElmTr3": {
+      "status": "DOCUMENTED",
+      "type_class": "TypTr3",
+      "ports": [
+        "bushv",
+        "busmv",
+        "buslv"
+      ]
+    },
+    "ElmSym": {
+      "status": "PARTIALLY_NATIVE_TESTED",
+      "type_class": "TypSym",
+      "ports": [
+        "bus1"
+      ]
+    },
+    "ElmPvsys": {
+      "status": "DOCUMENTED",
+      "type_class": "TypPvpanel",
+      "ports": [
+        "bus1"
+      ]
+    },
+    "ElmBattery": {
+      "status": "DOCUMENTED",
+      "public_creation_enabled": false,
+      "domain": "DC battery"
+    },
+    "ElmBatterybi": {
+      "status": "DOCUMENTED",
+      "public_creation_enabled": false,
+      "domain": "Two-terminal DC battery"
+    },
+    "IntGrfnet": {
+      "status": "NATIVE_TESTED",
+      "scope": "Native diagram container creation and query"
+    },
+    "IntGrf": {
+      "status": "NATIVE_TESTED",
+      "input_attributes": [
+        "pDataObj"
+      ],
+      "scope": "Native model reference. Complete graphic styling and layout not tested."
+    },
+    "ComLdf": {
+      "status": "NATIVE_TESTED",
+      "method_attributes": [
+        "iopt_net",
+        "iopt_lim",
+        "iopt_at"
+      ],
+      "success": "Execute() == 0 and Application.IsLdfValid() != 0"
+    },
+    "ElmRes": {
+      "status": "NATIVE_TESTED",
+      "workflow": [
+        "AddVariable",
+        "InitialiseWriting",
+        "Write",
+        "FinishWriting"
+      ]
+    },
+    "ComRes": {
+      "status": "NATIVE_TESTED",
+      "scope": "Native CSV snapshot export"
+    },
+    "ComReport": {
+      "status": "DOCUMENTED",
+      "scope": "Standard PDF templates not executed"
+    },
+    "ComWr": {
+      "status": "NATIVE_TESTED",
+      "methods": [
+        "ExportGraphicTab"
+      ],
+      "scope": "Original tutorial SVG export after native IntGrfnet.Show, with no Computer Use"
+    }
+  },
+  "unit_rule": "Query GetAttributeUnit for every numeric quantity. Attribute tools use the active project units.",
+  "reference_rule": "Equipment ports reference StaCubic under ElmTerm. StaCubic.obj_id references equipment. typ_id references a type object.",
+  "unsupported_versions": [
+    "2025",
+    "2026"
+  ],
+  "pfd_import": {
+    "status": "NATIVE_TESTED",
+    "command": "ComPfdimport",
+    "attributes": [
+      "g_file",
+      "g_target",
+      "activatePrj"
+    ],
+    "scope": "Import into a new empty offline folder and preserve the original PFD file"
+  },
+  "planned": [
+    "Native PFD export workflow",
+    "Complete native single-line layout",
+    "Dynamic BESS/SOC and RMS validation",
+    "NGX host acceptance"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "status": "BLOCKED",
+  "read_job_core_status": "PASS",
+  "com_python_launch_status": "BLOCKED",
+  "native_code": 1,
+  "version": "24.0.2",
+  "job_result": {
+    "mode": "embedded-read-tools",
+    "results": [
+      {
+        "ok": true,
+        "result": {
+          "connected": true,
+          "session_id": "1d246189356a4eccaeedb1be8a3ce12a",
+          "native_version": "24.0.2",
+          "interface_version": 0,
+          "installation": "<PF_INSTALL_DIR>/",
+          "workspace": "<LOCAL_PATH>",
+          "database_driver": "not-verified",
+          "mode": "embedded-read-tools",
+          "native_database_read_only": null,
+          "user": {
+            "name": "DELL",
+            "class_name": "IntUser",
+            "path": "/DELL.IntUser"
+          },
+          "project": {
+            "name": "Embedded API Test",
+            "class_name": "IntPrj",
+            "path": "/DELL.IntUser/Embedded API Test.IntPrj"
+          },
+          "study_case": {
+            "name": "Base Case",
+            "class_name": "IntCase",
+            "path": "/DELL.IntUser/Embedded API Test.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase"
+          },
+          "license_modules": {
+            "script": true,
+            "stab": true,
+            "stabemt": true,
+            "qdynsim": true
+          },
+          "license_scope": "Native module availability only. Entitlement terms and unexecuted calculations are not certified.",
+          "last_run": null
+        }
+      },
+      {
+        "ok": true,
+        "result": {
+          "items": [
+            {
+              "name": "Base Case",
+              "class_name": "IntCase",
+              "path": "/DELL.IntUser/Embedded API Test.IntPrj/Study Cases.IntPrjfolder/Base Case.IntCase"
+            }
+          ],
+          "total": 1,
+          "truncated": false
+        }
+      },
+      {
+        "ok": true,
+        "result": {
+          "items": [
+            {
+              "name": "Load Bus",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+            },
+            {
+              "name": "Source Bus",
+              "class_name": "ElmTerm",
+              "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+            }
+          ],
+          "total": 2,
+          "truncated": false
+        }
+      },
+      {
+        "ok": true,
+        "result": {
+          "terminals": {
+            "items": [
+              {
+                "name": "Load Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+              },
+              {
+                "name": "Source Bus",
+                "class_name": "ElmTerm",
+                "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+              }
+            ],
+            "total": 2,
+            "truncated": false
+          },
+          "devices": [
+            {
+              "object": {
+                "name": "Synthetic Line",
+                "class_name": "ElmLne",
+                "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Line.ElmLne"
+              },
+              "connections": {
+                "bus1": {
+                  "cubicle": {
+                    "name": "Synthetic Line_bus1",
+                    "class_name": "StaCubic",
+                    "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm/Synthetic Line_bus1.StaCubic"
+                  },
+                  "terminal": {
+                    "name": "Source Bus",
+                    "class_name": "ElmTerm",
+                    "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+                  }
+                },
+                "bus2": {
+                  "cubicle": {
+                    "name": "Synthetic Line_bus2",
+                    "class_name": "StaCubic",
+                    "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm/Synthetic Line_bus2.StaCubic"
+                  },
+                  "terminal": {
+                    "name": "Load Bus",
+                    "class_name": "ElmTerm",
+                    "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+                  }
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Synthetic Load",
+                "class_name": "ElmLod",
+                "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Load.ElmLod"
+              },
+              "connections": {
+                "bus1": {
+                  "cubicle": {
+                    "name": "Synthetic Load_bus1",
+                    "class_name": "StaCubic",
+                    "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm/Synthetic Load_bus1.StaCubic"
+                  },
+                  "terminal": {
+                    "name": "Load Bus",
+                    "class_name": "ElmTerm",
+                    "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Load Bus.ElmTerm"
+                  }
+                }
+              }
+            },
+            {
+              "object": {
+                "name": "Synthetic Grid",
+                "class_name": "ElmXnet",
+                "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Synthetic Grid.ElmXnet"
+              },
+              "connections": {
+                "bus1": {
+                  "cubicle": {
+                    "name": "Synthetic Grid_bus1",
+                    "class_name": "StaCubic",
+                    "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm/Synthetic Grid_bus1.StaCubic"
+                  },
+                  "terminal": {
+                    "name": "Source Bus",
+                    "class_name": "ElmTerm",
+                    "path": "/DELL.IntUser/Embedded API Test.IntPrj/Network Model.IntPrjfolder/Network Data.IntPrjfolder/Synthetic 20kV.ElmNet/Source Bus.ElmTerm"
+                  }
+                }
+              }
+            }
+          ],
+          "total_devices": 3,
+          "truncated": false
+        }
+      }
+    ]
+  },
+  "output_tail": [
+    "info - Activating Project Embedded API Test...",
+    "info - Project Embedded API Test activated.",
+    "info - Study Case Base Case activated.",
+    "err  - A Python Script is already executing"
+  ],
+  "scope": "Original PowerFactory rejects nested ComPython execution from an already running external Python script. The read job core is separately checked using the existing native application. Interactive GUI attachment was not tested."
+}

@@ -1,0 +1,148 @@
+{
+  "status": "PASS",
+  "scope": "Installed wheel and installer-generated default profile. Original native read-only session and public write rejection. No database mutation was attempted.",
+  "config": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/config.local.json",
+  "records": [
+    {
+      "tool": "pf_connect",
+      "isError": false,
+      "response": {
+        "ok": true,
+        "result": {
+          "connected": true,
+          "session_id": "ad77306c2b5d4144b66b0018df481a98",
+          "native_version": "24.0.2",
+          "interface_version": 0,
+          "runtime_info": {
+            "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+            "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+            "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+            "sdk_hash_source": "controller-before-native-session",
+            "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+            "native_python_version": [
+              3,
+              12,
+              7
+            ],
+            "native_python_bits": 64,
+            "api_mode": "external-GetApplicationExt-owned-process"
+          },
+          "installation": "<PF_INSTALL_DIR>/",
+          "workspace": "<USER_HOME>/AppData/Local/DIgSILENT/PowerFactory 2024/Workspace.uPmkoJs/",
+          "database_driver": "sqlite",
+          "mode": "read-only",
+          "native_database_read_only": true,
+          "user": {
+            "name": "DELL",
+            "class_name": "IntUser",
+            "path": "/DELL.IntUser"
+          },
+          "project": null,
+          "study_case": null,
+          "license_modules": {
+            "script": true,
+            "stab": true,
+            "stabemt": true,
+            "qdynsim": true
+          },
+          "license_scope": "Native module availability only. Entitlement terms and unexecuted calculations are not certified.",
+          "last_run": null
+        },
+        "meta": {
+          "operation": "pf_connect",
+          "bridge_version": "0.2.0",
+          "duration_ms": 19203,
+          "evidence": "native-api"
+        }
+      }
+    },
+    {
+      "tool": "pf_context",
+      "isError": false,
+      "response": {
+        "ok": true,
+        "result": {
+          "connected": true,
+          "session_id": "ad77306c2b5d4144b66b0018df481a98",
+          "native_version": "24.0.2",
+          "interface_version": 0,
+          "runtime_info": {
+            "bridge_native_loader_file": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Lib/site-packages/powerfactory_bridge/native.py",
+            "sdk_module_file": "<PF_INSTALL_DIR>/Python/3.12/powerfactory.pyd",
+            "sdk_module_sha256": "504d6ffe4953039fce0ace3033f6678af3802292e54775649863f17a0ae43550",
+            "sdk_hash_source": "controller-before-native-session",
+            "native_python_executable": "<LOCAL_CANDIDATE>/.work/安装 重定位_ee7c3d73/PowerFactory-NGX-Candidate/MCP/PowerFactory/.venv/Scripts/python.exe",
+            "native_python_version": [
+              3,
+              12,
+              7
+            ],
+            "native_python_bits": 64,
+            "api_mode": "external-GetApplicationExt-owned-process"
+          },
+          "installation": "<PF_INSTALL_DIR>/",
+          "workspace": "<USER_HOME>/AppData/Local/DIgSILENT/PowerFactory 2024/Workspace.uPmkoJs/",
+          "database_driver": "sqlite",
+          "mode": "read-only",
+          "native_database_read_only": true,
+          "user": {
+            "name": "DELL",
+            "class_name": "IntUser",
+            "path": "/DELL.IntUser"
+          },
+          "project": null,
+          "study_case": null,
+          "license_modules": {
+            "script": true,
+            "stab": true,
+            "stabemt": true,
+            "qdynsim": true
+          },
+          "license_scope": "Native module availability only. Entitlement terms and unexecuted calculations are not certified.",
+          "last_run": null
+        },
+        "meta": {
+          "operation": "pf_context",
+          "bridge_version": "0.2.0",
+          "duration_ms": 0,
+          "evidence": "native-api"
+        }
+      }
+    },
+    {
+      "tool": "pf_create_demo",
+      "isError": true,
+      "response": {
+        "ok": false,
+        "error": {
+          "code": "WRITE_DENIED",
+          "message": "Writes require allow_write, an isolated workspace, and confirm=true",
+          "retryable": false,
+          "details": {}
+        },
+        "meta": {
+          "operation": "pf_create_demo",
+          "bridge_version": "0.2.0",
+          "duration_ms": 0,
+          "evidence": "bridge-error"
+        }
+      }
+    },
+    {
+      "tool": "pf_disconnect",
+      "isError": false,
+      "response": {
+        "ok": true,
+        "result": {
+          "connected": false
+        },
+        "meta": {
+          "operation": "pf_disconnect",
+          "bridge_version": "0.2.0",
+          "duration_ms": 2000,
+          "evidence": "native-api"
+        }
+      }
+    }
+  ]
+}

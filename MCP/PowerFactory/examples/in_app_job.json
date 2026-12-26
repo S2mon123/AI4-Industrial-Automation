@@ -1,0 +1,6 @@
+[
+  {"tool": "pf_context"},
+  {"tool": "pf_list_study_cases"},
+  {"tool": "pf_list_objects", "arguments": {"class_name": "ElmTerm", "limit": 20}},
+  {"tool": "pf_topology"}
+]
