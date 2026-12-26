@@ -1,0 +1,44 @@
+{
+  "category": {
+    "id": "IA",
+    "zh-CN": "工业自动化",
+    "en": "Industrial Automation"
+  },
+  "modules": [
+    {
+      "id": "inovance-offline-review",
+      "directory": "MCP/Inovance-Offline-Review",
+      "version": "0.1.0",
+      "name": {
+        "zh-CN": "汇川离线点表审阅",
+        "en": "Inovance Offline Point Review"
+      },
+      "description": {
+        "zh-CN": "归一化导出CSV、比较点表快照并审阅InoTouchPad变量绑定。",
+        "en": "Normalize exported CSV tables, compare snapshots and review declared InoTouchPad bindings offline."
+      },
+      "platform": "win-x64",
+      "support": "Exported H5uTcpMonitor CSV pair / declared CSV/TSV contracts only; no engineering application required",
+      "python": "3.12",
+      "transport": "stdio",
+      "argv": [
+        "{python}",
+        "-u",
+        "{module}/start_mcp.py"
+      ],
+      "cwd": "{module}",
+      "requirements": "requirements.txt",
+      "skill": "SKILL.md",
+      "icon": "icon.svg",
+      "health": "inovance_offline_health",
+      "prompts": [
+        "使用 inovance_normalize_export 读取示例 base.csv，再用 inovance_check_bindings 和 hmi.json 审阅变量绑定。",
+        "使用 inovance_compare_snapshots 比较 base.csv 与 next.csv，再用 inovance_generate_report 保存离线审阅报告。"
+      ],
+      "environment": [
+        "INOVANCE_OFFLINE_WORKSPACE",
+        "AUTOSHOP_MCP_WORKSPACE"
+      ]
+    }
+  ]
+}
