@@ -57,6 +57,21 @@ def compat(root, dest, mods):
             requires_local_executor=True,skills='./skills/',mcpServers='./.mcp.json',author={'name':'S2mon123'},license='MIT',
             interface=dict(displayName=mod['name']['en'],category='Engineering',shortDescription=mod['description']['zh-CN'])))
         save(folder/'.mcp.json',{'mcpServers':{mod['id']:dict(command='python.exe',args=['-u',mod['argv'][-1].replace('{module}','.')],cwd='.')}})
+        if mod['id']=='pcschematic-automation':
+            # This module has a source hash manifest. Only the two transport
+            # wrappers generated above may differ in the compatibility artifact;
+            # all native/core/source files must retain their reviewed hashes.
+            manifest_path=folder/'SOURCE_MANIFEST.json'
+            manifest_raw=manifest_path.read_bytes()
+            manifest=json.loads(manifest_raw)
+            for relative,expected in manifest['files'].items():
+                if relative!='.mcp.json':
+                    assert sha(folder/relative)==expected,relative
+            for relative in ('.mcp.json','.codex-plugin/plugin.json'):
+                manifest['files'][relative]=sha(folder/relative)
+            manifest['source_manifest_sha256']=hashlib.sha256(manifest_raw).hexdigest()
+            manifest['wrapper_generated_from_catalog']=True
+            save(manifest_path,manifest)
         market['plugins'].append(dict(name=name,source=dict(source='local',path='./'+path),category='Engineering',
                                       policy=dict(installation='AVAILABLE',authentication='ON_INSTALL')))
     save(dest/'.agents/plugins/marketplace.json',market)
