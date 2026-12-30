@@ -1,0 +1,13 @@
+.venv/
+.install-temp/
+.pytest_cache/
+__pycache__/
+*.pyc
+local.json
+*.local.json
+runtime/
+workspace/
+wheelhouse/
+dist/
+native-module/build/
+native-module/rebuild-*/

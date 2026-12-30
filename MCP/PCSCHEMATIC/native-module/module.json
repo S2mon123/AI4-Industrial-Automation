@@ -1,0 +1,19 @@
+{
+  "schema": "engiaxis-v17-module-1",
+  "role": "original-engiaxis-native-report-module",
+  "baseline": "PCSCHEMATIC Automation V17 x86 legacy module ABI",
+  "binary": "prebuilt/EngiAxisV17Reports.dll",
+  "sha256": "ab062440be282f6b94616da92e64a5b7de1d37153e8d90cfb5820486438a29bd",
+  "bytes": 312832,
+  "source": "EngiAxisV17Reports.lpr",
+  "source_sha256": "1b323c3b7d438bffb8152047e9e760c1804049a11d175a26ad1a5bcb46568214",
+  "compiler": "Free Pascal 3.2.2 i386-win32",
+  "compiler_sha256": "46dc7b82b7618272538501d4c9f78b481bf3aea51f650a3e07ff977d6f1d9090",
+  "installer_executed": false,
+  "registration_required": false,
+  "exports": [
+    "LoadPCschematicPlugin",
+    "LoadPCschematicPlugin2"
+  ],
+  "license": "Original code MIT; statically linked Free Pascal RTL linking exception; notices required."
+}

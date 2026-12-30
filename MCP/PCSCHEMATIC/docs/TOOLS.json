@@ -1,0 +1,522 @@
+{
+  "transport": "stdio",
+  "argument_envelope": "Each MCP tool accepts {arguments: <operation object>}; CLI accepts the operation object with --args-file.",
+  "errors": [
+    "AMBIGUOUS_TEXT",
+    "BATCH_PATH_UNSUPPORTED",
+    "BUSY",
+    "CAPABILITY_BLOCKED",
+    "CATALOG_BINDING_MISMATCH",
+    "CATALOG_BINDING_REQUIRED",
+    "CATALOG_CORRECTION_REVIEW",
+    "CATALOG_MACRO_UNSUPPORTED",
+    "COM_UNAVAILABLE",
+    "CONNECTED_MOVE_REFUSED",
+    "CONTACT_SEMANTICS_MISMATCH",
+    "DEVICE_BINDING_REQUIRED",
+    "DISK_SPACE",
+    "FONT_UNAVAILABLE",
+    "INSTANCE_CONFLICT",
+    "JOB_CONFLICT",
+    "LAYOUT_CONFLICT",
+    "NATIVE_ERROR",
+    "NATIVE_HEADER_FAILED",
+    "NATIVE_MODULE_CHANGED",
+    "NATIVE_MODULE_HANDSHAKE",
+    "NATIVE_REPORT_FAILED",
+    "PATH_REFUSED",
+    "PDF_EXPORT_BLOCKED",
+    "PDF_PAGE_MISMATCH",
+    "PIN_MAP_AMBIGUOUS",
+    "PRIVATE_CACHE_REQUIRED",
+    "PRIVATE_INSTALLATION_CHANGED",
+    "PRIVATE_INSTALLATION_REQUIRED",
+    "READ_ONLY",
+    "RUNTIME_SOURCE_CHANGED",
+    "RUNTIME_TEMP_NOT_ISOLATED",
+    "SOURCE_CHANGED_DURING_JOB",
+    "STALE_SOURCE",
+    "SYMBOL_ENCODING_UNSUPPORTED",
+    "SYMBOL_FORMAT_UNSUPPORTED",
+    "SYMBOL_GEOMETRY_UNSUPPORTED",
+    "TIMEOUT_UNKNOWN",
+    "UNINTENDED_DISPLAY_CHANGE",
+    "UNINTENDED_GEOMETRY_CHANGE",
+    "VERSION_MISMATCH",
+    "WORKER_EXITED",
+    "WORKSPACE_REQUIRED"
+  ],
+  "operations": {
+    "health": {
+      "required": [],
+      "native_launch": false
+    },
+    "discover": {
+      "required": [],
+      "native_launch": false
+    },
+    "project": {
+      "required": [
+        "filename"
+      ],
+      "tier": "offline-text-parse"
+    },
+    "page": {
+      "required": [
+        "filename",
+        "sha256",
+        "page"
+      ],
+      "optional": {
+        "start": 0,
+        "limit": 100,
+        "instances": false
+      },
+      "page_base": 1,
+      "limit_max": 200
+    },
+    "records": {
+      "required": [
+        "filename",
+        "sha256",
+        "page"
+      ],
+      "optional": {
+        "kind": ".con",
+        "start": 0,
+        "limit": 100
+      },
+      "page_base": 1,
+      "limit_max": 200
+    },
+    "library_files": {
+      "required": [],
+      "optional": {
+        "start": 0,
+        "limit": 100
+      },
+      "tier": "discovery"
+    },
+    "connect": {
+      "required": [],
+      "native_launch": true,
+      "policy": "Private instance only, no implicit registration"
+    },
+    "disconnect": {
+      "required": [],
+      "policy": "Only owned worker and CAD processes"
+    },
+    "native_inspect": {
+      "required": [
+        "filename"
+      ],
+      "optional": {
+        "detail": false,
+        "sha256": null
+      },
+      "tier": "native-COM"
+    },
+    "native_library": {
+      "required": [
+        "filename"
+      ],
+      "file_type": "SYM",
+      "tier": "native-COM"
+    },
+    "native_lists": {
+      "required": [
+        "filename"
+      ],
+      "tier": "native-generated-lists",
+      "lists": [
+        "components",
+        "parts",
+        "terminals",
+        "cables"
+      ],
+      "optional": {
+        "sha256": null
+      }
+    },
+    "validate_plan": {
+      "required": [
+        "filename"
+      ],
+      "tier": "offline-plan-validation",
+      "result": "source_hashes must be retained for build"
+    },
+    "build": {
+      "required": [
+        "filename",
+        "sha256",
+        "source_hashes",
+        "job_id"
+      ],
+      "writes": true,
+      "result": "Check job.state and topology_validation; legacy electrical line plans and partial catalog representation remain PARTIAL."
+    },
+    "edit": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "writes": true,
+      "plan": {
+        "source": "workspace-relative PRO",
+        "source_sha256": "reviewed digest",
+        "edits": [
+          {
+            "page": 1,
+            "symbol": "unique full device name",
+            "name": "new name",
+            "page_title": "optional",
+            "type": "DISABLED: free catalog metadata edits refused",
+            "article": "DISABLED: free catalog metadata edits refused",
+            "x_mm": "optional paired with y_mm",
+            "y_mm": "optional paired with x_mm",
+            "rotation": "optional integer 0-3599, connected rotations refused"
+          }
+        ],
+        "intent_file": "optional reviewed electrical intent",
+        "intent_sha256": "required when intent_file is given"
+      },
+      "display_layout": "Edit entries may contain name_text: world XY mm, text rotation in tenths of degrees, height1–20mm. Values/font choice/electrical properties excluded. Reference text position is read-only."
+    },
+    "export_lists": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "writes": true,
+      "outputs": [
+        "native-lists.json",
+        "BOM.csv",
+        "components.csv",
+        "terminals.csv",
+        "cables.csv"
+      ],
+      "quantity_verified": false
+    },
+    "export_pdf": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "writes": true,
+      "status_on_this_machine": "PASS",
+      "interface": "ELMAN V17 FILESAVEAS .PDF command file",
+      "scratch": "Optional PCSCHEMATIC_BATCH_SCRATCH; local ASCII path without whitespace. Default is current process temporary directory.",
+      "result": "Complete native PDF with strict page-count validation and owned scratch cleanup.",
+      "optional": {
+        "compact": {
+          "type": "boolean",
+          "default": false,
+          "description": "Preserve original manufacturer export and also deduplicate identical PDF/font objects without rasterization."
+        }
+      }
+    },
+    "job": {
+      "required": [
+        "job_id"
+      ],
+      "states": [
+        "RUNNING",
+        "PASS",
+        "PARTIAL",
+        "FAIL",
+        "BLOCKED",
+        "UNKNOWN"
+      ],
+      "policy": "Never retry a write with uncertain state automatically"
+    },
+    "clone": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "writes": true,
+      "tier": "native-template-copy"
+    },
+    "database_schema": {
+      "required": [],
+      "tier": "read-only-vendor-database-snapshot",
+      "result": "Actual table columns, record count and database SHA-256"
+    },
+    "components_search": {
+      "required": [
+        "field",
+        "value"
+      ],
+      "optional": {
+        "match": "exact",
+        "limit": 20,
+        "columns": null
+      },
+      "limit_max": 100,
+      "parameterized": true
+    },
+    "component_details": {
+      "required": [
+        "article"
+      ],
+      "optional": {
+        "symbol_index": 0,
+        "symbol_file": "Explicit relative vendor SYMBOL path, only one of the matching catalog basename candidates."
+      },
+      "result": "Unique exact catalog record + unambiguous library file + pin mapping"
+    },
+    "native_database": {
+      "required": [],
+      "tier": "native-component-database-info"
+    },
+    "stage_component": {
+      "required": [
+        "article",
+        "name",
+        "x_mm",
+        "y_mm",
+        "job_id"
+      ],
+      "optional": {
+        "symbol_index": 0,
+        "symbol_file": "Explicit relative vendor SYMBOL path, only one of the matching catalog basename candidates."
+      },
+      "writes": true,
+      "result": "Reviewed database-derived plan + source hashes for build"
+    },
+    "native_capture": {
+      "required": [
+        "filename"
+      ],
+      "optional": {
+        "sha256": null
+      },
+      "tier": "fresh-native-capture"
+    },
+    "native_verify": {
+      "required": [
+        "filename",
+        "sha256",
+        "intent_file",
+        "intent_sha256"
+      ],
+      "result": "fresh capture artifact plus exact declared-vs-native terminal/cable relations"
+    },
+    "verify_snapshot": {
+      "required": [
+        "intent_file",
+        "intent_sha256",
+        "snapshot_file",
+        "snapshot_sha256"
+      ],
+      "native_read_this_call": false,
+      "tier": "offline-snapshot-comparison"
+    },
+    "feature_probe": {
+      "required": [
+        "job_id"
+      ],
+      "writes": true,
+      "scope": "fixed supported V17 API probes in a new isolated file"
+    },
+    "signal_probe": {
+      "required": [
+        "job_id"
+      ],
+      "native_launch": true,
+      "write": true,
+      "scope": "Fixed three-page native signal positive/negative test only. No arbitrary input or code."
+    },
+    "routing_probe": {
+      "required": [
+        "job_id"
+      ],
+      "native_launch": true,
+      "write": true,
+      "scope": "Fixed two-page terminal crossing and rotation test, no arbitrary code."
+    },
+    "fanout_probe": {
+      "required": [
+        "job_id"
+      ],
+      "native_launch": true,
+      "write": true,
+      "scope": "Fixed native four-page fanout positive/negative test only."
+    },
+    "native_connection_probe": {
+      "required": [
+        "job_id"
+      ],
+      "optional": {},
+      "write": true
+    },
+    "validate_reference": {
+      "required": [
+        "filename"
+      ],
+      "optional": {}
+    },
+    "build_reference": {
+      "required": [
+        "filename",
+        "sha256",
+        "source_hashes",
+        "job_id"
+      ],
+      "optional": {},
+      "write": true
+    },
+    "format_reference_texts": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "optional": {},
+      "write": true
+    },
+    "native_measurement_matrix": {
+      "description": "Fixed V17 native calibration for direct wires, cross-page signals, fanout, unjoined crossings and intended junctions with geometry-preserving temporary terminals.",
+      "optional": {},
+      "write": true,
+      "required": [
+        "job_id"
+      ]
+    },
+    "native_net_review": {
+      "write": true,
+      "optional": {
+        "resume_stage_sha256": null,
+        "resume_stage": null
+      },
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "description": "Source-digest-bound V17 electrical pin-pair and cross-net verification in preserved measurement copies."
+    },
+    "native_assets": {
+      "tier": "selected-V17-installation-file-discovery",
+      "required": [
+        "kind"
+      ],
+      "optional": {
+        "start": 0,
+        "limit": 50
+      }
+    },
+    "stage_native_asset": {
+      "write": true,
+      "required": [
+        "kind",
+        "relative",
+        "sha256",
+        "job_id"
+      ],
+      "tier": "frozen-selected-V17-resource-staging",
+      "optional": {}
+    },
+    "stage_device": {
+      "write": true,
+      "required": [
+        "article",
+        "name",
+        "placements",
+        "job_id"
+      ],
+      "tier": "real-catalog-multi-representation-plan-staging",
+      "optional": {}
+    },
+    "database_capabilities": {
+      "tier": "read-only-actual-V17-database-configuration",
+      "required": [],
+      "optional": {}
+    },
+    "native_template_probe": {
+      "write": true,
+      "required": [
+        "job_id"
+      ],
+      "tier": "fixed-V17-native-shipped-template-test",
+      "optional": {}
+    },
+    "edit_page_texts": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "write": true,
+      "plan": {
+        "source": "workspace-relative source PRO",
+        "source_sha256": "exact source digest",
+        "edits": [
+          {
+            "page": 1,
+            "value": "Exact native text",
+            "source_position_mm": [
+              25,
+              255
+            ],
+            "x_mm": 25,
+            "y_mm": 270
+          }
+        ]
+      },
+      "scope": "Display-only exact page text moves with stored/native object, style and relation-preservation checks; full net verification separate."
+    },
+    "create_mechanical_layout": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "write": true,
+      "tier": "native-V17-COM-save-reopen-readback",
+      "description": "Native source-bound new/appended layout with strict existing-device grouping, optional row placement, catalog MECTYPE dimensions and factory-header prerequisites. Teaching aids excluded from hardware lists; no certified mounting claim."
+    },
+    "create_pneumatic_diagram": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "write": true,
+      "tier": "native-V17-COM-save-reopen-readback",
+      "description": "Native selected-V17 IECPNEU ports/paths, optional source-bound monostable5/2 composition and append mode; actual positive/isolation evidence and preserved pages; no fluid simulation."
+    },
+    "export_design_inventory": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "write": true,
+      "tier": "native-V17-COM-save-reopen-readback",
+      "description": "Fresh native lists plus grouped design instances and native PLC address-derived CSV; not procurement quantities or formula-page update."
+    },
+    "regenerate_reports": {
+      "required": [
+        "filename",
+        "sha256",
+        "job_id"
+      ],
+      "write": true,
+      "tier": "native-V17-UpdateLists-reopen-filled-field-proof",
+      "description": "Native V17 UpdateLists via direct COM or the original fixed source/hash-bound module. Reuse existing native report pages, verify actual filled values and optional design quantities after reopen. No global registration or arbitrary module/script calls."
+    }
+  },
+  "common": {
+    "filename": "Local workspace-relative path, no traversal, UNC, reparse points or alternate data streams",
+    "sha256": "Exact SHA-256 of reviewed source bytes; no source is overwritten",
+    "job_id": "1-64 ASCII letters, digits, underscore or hyphen; immutable identity",
+    "coordinates": "mm; rotation is integer tenths of degrees",
+    "default_policy": "Read-only; writes require allow_write and an initialized disposable workspace",
+    "native_launch": "Requires explicit native_launch plus a task-owned private-installation marker; never re-register COM."
+  }
+}

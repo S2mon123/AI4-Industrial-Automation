@@ -1,0 +1,17 @@
+{
+  "source": "https://github.com/S2mon123/AI4-Industrial-Automation/pull/2",
+  "license": "MIT (original LICENSE retained)",
+  "files": {
+    "0.1.0/LICENSE": "1126322e2cc8d165adc4c792eeb195717de2bcc7b39be1ce77959d78e87ef685",
+    "0.1.0/README.md": "1a6b12dfde2affeb94518b0e283610df6789e83416848101c8860e8c3c42845f",
+    "0.1.0/README.zh-CN.md": "25751af552f834bc88598f2c84c40504e041bb762c3e696ae13883817f15e1b4",
+    "0.1.0/SKILL.md": "d8fdd366ecb7a7a0d23a5e48da14323c9b87f0f9b7cb989fdd56cdffd72b4986",
+    "0.1.0/icon.svg": "0fd4cfbf4f5a3b168e0706f0bbe9c6578b6a2d60a708cc01413d4f5029a44e39",
+    "0.1.0/project.py": "4af407f663a8d1897c22853c4ce772febacccb8d5442ef75a7a22c4d25ded035",
+    "0.1.0/pyproject.toml": "084e438e3a65ee9263af92c4bb129750e093427ffbf3a8f2578a9e9e6750fbeb",
+    "0.1.0/redraw.py": "0ccee6da665618ed8dfe326e7eeebb4a46f30de0a5c531e1d3f1aed90b251883",
+    "0.1.0/requirements.txt": "f1e3c94ff90a0e0bd2384b4d14512f2db0f7b3670ab1b7a649c089dbcb97c52c",
+    "0.1.0/start_mcp.py": "6d964ca381270100a1aa7c44433a1de3307f3207d62c08ad21255e2bf2b79f34",
+    "0.1.0/verify.py": "788f39f5a7fd27be76b40f64b700b0cf7ac0c40a62ec6a9fa71d84c1070f3d7d"
+  }
+}

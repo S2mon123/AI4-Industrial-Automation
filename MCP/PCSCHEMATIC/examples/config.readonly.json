@@ -1,0 +1,8 @@
+{
+  "workspace": "REPLACE_WITH_ABSOLUTE_ISOLATED_WORKSPACE",
+  "runtime": "REPLACE_WITH_ABSOLUTE_PRIVATE_RUNTIME",
+  "expected_major": 17,
+  "allow_write": false,
+  "native_launch": false,
+  "timeout": 45
+}

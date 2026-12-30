@@ -29,3 +29,6 @@ runtime/
 !MCP/Siemens-TIA-*/prebuilt/Microsoft.*.dll
 !MCP/Siemens-TIA-*/prebuilt/ModelContextProtocol*.dll
 !MCP/Siemens-TIA-*/prebuilt/System.*.dll
+
+# Original PCSCHEMATIC report helper; source/build hashes and RTL notices accompany it.
+!MCP/PCSCHEMATIC/native-module/prebuilt/EngiAxisV17Reports.dll
