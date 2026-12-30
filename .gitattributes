@@ -3,3 +3,8 @@
 *.exe binary
 **/prebuilt/** -text whitespace=cr-at-eol
 **/prebuilt/NOTICES.txt -text whitespace=cr-at-eol,-blank-at-eof
+
+# Preserve source/build manifests and retained prototype/license bytes exactly.
+MCP/PCSCHEMATIC/** -text whitespace=cr-at-eol
+MCP/PCSCHEMATIC/legacy/** whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+MCP/PCSCHEMATIC/native-module/FPC-RTL-* whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

@@ -1,0 +1,18 @@
+[project]
+name = "engiaxis-pcschematic"
+version = "0.6.6"
+description = "Isolated PCSCHEMATIC V17 native COM bridge, CLI and MCP candidate"
+requires-python = ">=3.12,<3.13"
+dependencies = ["mcp==1.27.1", "pywin32==311; sys_platform == 'win32'", "pypdf==6.7.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.engiaxis]
+id = "pcschematic-automation"
+category = "IA"
+entry = "scripts/mcp_entry.py"
+health = "pcschematic_health"
+transport = "stdio"
+baseline = "V17"

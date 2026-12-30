@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pcschematic-v17": {
+      "command": "./.venv/Scripts/python.exe",
+      "args": ["-u", "./scripts/mcp_entry.py"],
+      "cwd": ".",
+      "env": {"PYTHONUTF8": "1", "PYTHONUNBUFFERED": "1"}
+    }
+  }
+}

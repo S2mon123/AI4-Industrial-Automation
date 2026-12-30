@@ -1,0 +1,251 @@
+{
+  "version": "0.6.6",
+  "frozen_offline_candidate_sha256": "364b31146f0b2b19a8771a6a1ff12750ffd991ea128295395631323a64409aa7",
+  "original_report_binary_sha256": "ab062440be282f6b94616da92e64a5b7de1d37153e8d90cfb5820486438a29bd",
+  "native_feature_changes": false,
+  "source_tree_variant": "AI4 source-only module with requirements.txt, prebuilt directory and portable catalog entry",
+  "source_core_fingerprint_is_identical": false,
+  "reviewed_adaptations": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "README.md",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "README.zh-CN.md",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "catalog.json",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "integration/AI4-catalog.proposed.json",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "integration/catalog-entry.json",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "integration/source-profile-proposal.json",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "native-module/README.md",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "native-module/bin/EngiAxisV17Reports.dll",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "native-module/module.json",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "pcsbridge/native_report_module.py",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "pcsbridge/runtime_identity.py",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "scripts/Install.ps1",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "scripts/build_candidate.py",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "scripts/check_integration.py",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "tests/test_v17_completion.py",
+      "change": "repository packaging/entry/metadata adaptation"
+    },
+    {
+      "path": "wheelhouse/annotated_types-0.8.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/anyio-4.16.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/attrs-26.1.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/certifi-2026.11.20-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/cffi-2.1.1-cp312-cp312-win_amd64.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/click-8.5.1-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/colorama-0.4.6-py2.py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/cryptography-51.0.1-cp311-abi3-win_amd64.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/ezdxf-1.4.4-cp312-cp312-win_amd64.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/fonttools-4.69.1-cp312-cp312-win_amd64.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/h11-0.16.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/httpcore-1.0.9-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/httpx-0.29.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/httpx_sse-0.4.3-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/idna-3.22-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/iniconfig-2.3.1-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/jsonschema-4.26.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/mcp-1.27.1-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/packaging-26.4-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pluggy-1.7.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pycparser-3.12-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pydantic-2.14.4-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pydantic_core-2.50.5-cp312-cp312-win_amd64.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pydantic_settings-2.16.4-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pygments-2.21.1-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pyjwt-2.15.1-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pyparsing-3.3.4-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pypdf-6.7.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pytest-8.4.2-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/python_dotenv-1.2.5-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/python_multipart-0.0.37-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/pywin32-311-cp312-cp312-win_amd64.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/referencing-0.37.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/rpds_py-2026.12.2-cp312-cp312-win_amd64.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/sse_starlette-4.0.3-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/starlette-1.11.2-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/typing_extensions-4.16.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/typing_inspection-0.4.5-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    },
+    {
+      "path": "wheelhouse/uvicorn-0.58.0-py3-none-any.whl",
+      "change": "source-distribution omission/relocation"
+    }
+  ],
+  "offline_cache_shipped_in_source": false,
+  "vendor_resources_or_user_cases_shipped": false,
+  "native_retest": "PASS through public CLI: UpdateLists, save/reopen, expected native design quantities1 each,4pages preserved",
+  "regression": "149 passed / 1 skipped",
+  "formal_Suite_integration": "NOT RUN / maintainer registration gate"
+}

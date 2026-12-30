@@ -8,6 +8,7 @@
 | [Siemens TIA HMI](MCP/Siemens-TIA-HMI/README.md) | `start_mcp.py` | `hmi_bridge_health` | 7 |
 | [上位机（Visual Studio）](MCP/Siemens-Upper-Computer/README.md) | `src/server.py` | `upper_health` | 9 |
 | [PowerFactory 原厂接口](MCP/PowerFactory/README.md) | `start_mcp.py` | `pf_health` | 28 |
+| [PCSCHEMATIC Automation V17](MCP/PCSCHEMATIC/README.zh-CN.md) | `scripts/mcp_entry.py` | `pcschematic_health` | 46 |
 
 ## 连接器接入
 
@@ -37,3 +38,9 @@ PowerFactory 模块通过用户本机原厂 Python API 连接 2024，默认只�
 该模块固定了完整运行依赖版本并提供哈希锁。实际公开 CLI/MCP 进程完成合成网络、原厂教程副本、潮流、数值核对、原厂单线图 SVG、保存重开及安装卸载回归。详见 [PowerFactory 验收](MCP/PowerFactory/docs/ACCEPTANCE.md) 与 [能力矩阵](MCP/PowerFactory/docs/CAPABILITY_MATRIX.md)。不包含原厂二进制、许可、PFD、数据库或手册全文。
 
 西门子开源对比及本轮改进见 [PLC对比报告](MCP/Siemens-TIA-PLC/docs/OPENSOURCE_REVIEW.zh-CN.md)。
+
+## PCSCHEMATIC V17 候选0.6.6
+
+独立源码模块使用 Automation17.0.2.56 x86 / 类型库2.6，Python3.12x64，默认只读。支持真实库绑定、原生可编辑图、声明连接/隔离读回、保存重开、原厂PDF/列表/公式报表、单稳态5/2原生组合及关联机械包络。采购数量、施工柜体条件、任意PLC宏/远端库及现场安全不由限定接口验证扩大为保证。详见[验收摘要](MCP/PCSCHEMATIC/docs/PUBLIC_ACCEPTANCE-0.6.6.md)。
+
+该模块遵循源码树约定：`requirements.txt`为安装入口，完整哈希锁为`requirements.lock`；大依赖缓存不进Git，可在线按锁安装或另备外部wheelhouse。其DLL是随源码和FreePascal运行库许可提供的原创固定报表模块，位于`native-module/prebuilt`，没有厂商二进制/数据库/符号/授权/用户工程。目录条目指向可移植配置入口`scripts/mcp_entry.py`。正式EngiAxis软件登记/source-profile/宿主发行仍由接入维护者评审，不自动改变Suite或其它插件。
