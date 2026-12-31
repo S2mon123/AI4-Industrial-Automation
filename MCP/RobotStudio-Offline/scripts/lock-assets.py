@@ -6,6 +6,9 @@ import tomllib
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
+# Git and source bundles use LF. Hash exactly the bytes that a clean checkout gets.
+tools_path = root / "tools.json"
+tools_path.write_bytes(tools_path.read_text(encoding="utf-8").encode("utf-8"))
 expected = {
     "EngiAxis.RobotStudio03.dll",
     "EngiAxis.OfflineBootstrap03.dll",

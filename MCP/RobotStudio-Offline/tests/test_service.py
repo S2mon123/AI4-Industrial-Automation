@@ -70,3 +70,4 @@ def test_flat_manifest_contract():
     verify(ROOT)
     spec = json.loads((ROOT / "bridge.json").read_text())
     assert all("/" not in name and "\\" not in name for name in spec["sha256"])
+    assert b"\r\n" not in (ROOT / "tools.json").read_bytes()
