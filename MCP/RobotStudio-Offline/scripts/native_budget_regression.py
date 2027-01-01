@@ -1,18 +1,23 @@
 """Explicitly exhaust the mutation budget during a local run and verify reserved stop."""
 
 import concurrent.futures
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from engiaxis_rs.config import settings  # noqa: E402
 from engiaxis_rs.service import dispatch  # noqa: E402
 
 
 def main() -> None:
-    output = {"version": "0.3.0", "status": "NOT RUN", "checks": {}}
-    config = json.loads((ROOT / "local-settings.json").read_text(encoding="utf-8-sig"))
+    output = {"version": "0.3.1", "status": "NOT RUN", "checks": {}}
+    output["native_asset_sha256"] = hashlib.sha256(
+        (ROOT / "prebuilt/EngiAxis.RobotStudio031.dll").read_bytes()
+    ).hexdigest()
+    config = settings(ROOT)
     path = Path(config["workspace"]) / "budget-regression.json"
 
     def call(name, args=None):

@@ -20,7 +20,9 @@ namespace EngiAxis.RobotStudio
     {
         static async Task<object> ValidatePath(Dictionary<string, object> a)
         {
-            RequireController();
+            var controller = RequireController();
+            if (controller.Rapid.ExecutionStatus.ToString() != "Stopped")
+                throw new Fault("CONTROLLER_PROGRAM_ALREADY_RUNNING", "Stop the existing virtual program before offline configuration checks.");
             var path = Find<RsPathProcedure>(Text(a, "name"));
             var robot = Find<Mechanism>(Text(a, "robot"));
             if (TaskOf().Mechanism != robot)
@@ -33,6 +35,17 @@ namespace EngiAxis.RobotStudio
             double step = Number(a, "step_mm", 10);
             if (step < 1 || step > 20)
                 throw new Fault("INVALID_ARGUMENT", "step_mm must be in [1,20].");
+            var moves = path.Instructions.Cast<RsMoveInstruction>().ToArray();
+            if (moves.Length < 2)
+                throw new Fault("INVALID_PATH", "At least two native motion instructions are required.");
+            var firstTool = moves[0].GetToolData();
+            var firstWobj = moves[0].GetWorkObject();
+            if (moves.Any(move => move.GetToolData() != firstTool || move.GetWorkObject() != firstWobj))
+                throw new Fault("MIXED_FRAME_PATH_UNSUPPORTED", "Use a single tool/workobject pair per sampled run.");
+            if (robot.NumActiveJoints != 6 || TaskOf().MechanismMovingTaskFrame != null || Own().Irc5Controllers[0].MechanicalUnits.Count > 1)
+                throw new Fault("UNSUPPORTED_TOPOLOGY", "This validated candidate supports six-axis fixed-base robots without external axes.");
+            if (!firstTool.RobotHold || firstWobj.RobotHold || !firstWobj.UserFrameProgrammed || !String.IsNullOrEmpty(firstWobj.UserFrameMechanicalUnit))
+                throw new Fault("UNSUPPORTED_FRAME_MODE", "Only robot-held tools and stationary programmed workobjects are supported.");
             var original = robot.GetJointValues();
             var seed = original;
             int checks = 0;

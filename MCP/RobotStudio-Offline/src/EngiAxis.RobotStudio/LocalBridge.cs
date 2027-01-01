@@ -42,7 +42,7 @@ namespace EngiAxis.RobotStudio
         }
 
         internal static bool IsControl(string op) => op == "rs_health" || op == "rs_request_status" ||
-            op == "rs_simulation_status" || op == "rs_simulation_stop";
+            op == "rs_simulation_status" || op == "rs_simulation_stop" || op == "rs_controller_disconnect";
 
         private static readonly HashSet<string> reads = new HashSet<string>
         {
@@ -57,7 +57,9 @@ namespace EngiAxis.RobotStudio
             RecursionLimit = 64
         };
 
-        public static void AddinMain()
+        public static void AddinMain() => Initialize(null);
+
+        public static void Initialize(string settingsPath)
         {
             if (listener != null)
                 return;
@@ -65,7 +67,7 @@ namespace EngiAxis.RobotStudio
             try
             {
                 var config = Json().Deserialize<Dictionary<string, object>>(
-                    File.ReadAllText(Path.Combine(Root, "local-settings.json")));
+                    File.ReadAllText(settingsPath ?? Path.Combine(Root, "local-settings.json")));
                 token = Native.Text(config, "token");
                 if (token.Length < 32)
                     throw new Fault("INVALID_CONFIG", "Credential is too short.");
@@ -73,6 +75,7 @@ namespace EngiAxis.RobotStudio
                 if (!String.Equals(FileVersionInfo.GetVersionInfo(Process.GetCurrentProcess().MainModule.FileName)
                     .FileVersion, "25.3.11371.0", StringComparison.Ordinal))
                     throw new Fault("SDK_MISMATCH", "Requires RobotStudio 25.3.11371.0.");
+                Native.AllowOfflineWrites = config.ContainsKey("allow_offline_writes") && config["allow_offline_writes"] is bool permission && permission;
                 Native.Workspace = Path.GetFullPath(Native.Text(config, "workspace"));
                 Native.RuntimeWorkspace = Path.GetFullPath(Native.Text(config, "runtime_workspace"));
                 PathPolicy.Under(Native.Workspace, "logs");
@@ -87,7 +90,7 @@ namespace EngiAxis.RobotStudio
                 AppDomain.CurrentDomain.ProcessExit += (s, e) => Shutdown();
                 Log("loaded", new
                 {
-                    version = "0.3.0",
+                    version = "0.3.1",
                     pid = Process.GetCurrentProcess().Id
                 });
             }

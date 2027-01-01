@@ -39,6 +39,8 @@ namespace EngiAxis.RobotStudio
         static Vector3? previousInk;
         static double[] lastTcp;
         static bool sampling;
+        static bool renderInk;
+        static double inkPlaneZMm;
         static int runStartSequence;
         static object[] runEvents = new object[0];
         static ABB.Robotics.RobotStudio.Stations.Forms.GraphicControl nativeView;

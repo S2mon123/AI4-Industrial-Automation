@@ -40,7 +40,7 @@ namespace EngiAxis.RobotStudio
             {
                 scope = "local_virtual_only",
                 sha256 = FileDigest(path),
-                version = "0.3.0",
+                version = "0.3.1",
                 controllers = station.Irc5Controllers.Cast<RsIrc5Controller>().Select(c => c.SystemPath).ToArray()
             };
             File.WriteAllText(path + ".proof.json", new JavaScriptSerializer().Serialize(proof));

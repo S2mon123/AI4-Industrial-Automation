@@ -1,6 +1,10 @@
 # Module architecture and revision boundaries
 
 - `engiaxis_rs/config.py`: explicit local roots and IPC configuration.
+- `discovery.py`, `configure.py`: passive registry/path discovery, exact build/SDK
+  gating, user-scoped runtime paths, external settings and credential ACL before write.
+- `journal.py`: durable private mutation reservations/results shared across CLI/MCP
+  restarts; damaged or unresolved receipts cannot cause an automatic resubmission.
 - `contracts.py`, `assets.py`: input schemas and Suite-compatible flat asset verification.
 - `service.py`: shared CLI/MCP business dispatch, bounded worker/IPC calls and unknown outcomes.
 - `stdio.py`: bounded concurrent JSON-RPC requests, preserving independent stop/status calls.
@@ -8,6 +12,8 @@
   proof-before-load and typed path helpers around the public SDK operations.
 - `ControllerSession.cs`, `PathValidation.cs`: pinned loopback virtual identity,
   scene/load/attachment fingerprint and discrete interpolation validation.
+- `PathEditing.cs`, `ConnectionLifecycle.cs`: atomic default MoveJ/MoveL point updates,
+  actual instruction readback, owned-run stop before client release and revalidation.
 - `SimulationOperations.cs`, `RuntimeState.cs`, `EvidenceOperations.cs`, `Session.cs`:
   owned run lifecycle, actual samples, bounded stop/error persistence and view/export.
 - `RequestLedger.cs`, `LocalBridge.cs`: no-eviction mutation replay records, separate

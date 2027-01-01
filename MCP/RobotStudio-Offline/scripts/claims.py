@@ -11,7 +11,7 @@ source = root / "references/verification.json"
 proof = json.loads(source.read_text(encoding="utf-8")) if source.exists() else {}
 tools = json.loads((root / "tools.json").read_text(encoding="utf-8"))
 records = proof.get("tools", {}) if proof.get("version") == version else {}
-build = root / "prebuilt/EngiAxis.RobotStudio03.dll"
+build = root / "prebuilt/EngiAxis.RobotStudio031.dll"
 matching_build = proof.get("native_asset_sha256") == (
     hashlib.sha256(build.read_bytes()).hexdigest() if build.exists() else None
 )
@@ -33,7 +33,7 @@ value = {
     "scope": "local_virtual_only",
     "tools": rows,
     "native_build_matches_evidence": matching_build,
-    "historical_native_version": "0.2.0",
+    "historical_native_version": "0.3.0",
     "suite_desktop_acceptance": "NOT RUN",
     "continuous_collision_certification": False,
 }

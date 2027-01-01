@@ -1,0 +1,13 @@
+{
+  "name":"EAPathExample",
+  "tool":"ExampleTool",
+  "workobject":"ExampleWorkobject",
+  "quaternion_wxyz":[0,0,1,0],
+  "speed_mm_s":50,
+  "points":[
+    {"xyz_mm":[0,0,30],"pen_down":false,"motion":"MoveJ"},
+    {"xyz_mm":[0,0,0],"pen_down":false,"motion":"MoveL"},
+    {"xyz_mm":[50,0,0],"pen_down":true,"motion":"MoveL"},
+    {"xyz_mm":[50,0,30],"pen_down":false,"motion":"MoveL"}
+  ]
+}

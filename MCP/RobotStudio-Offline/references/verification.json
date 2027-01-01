@@ -1,11 +1,23 @@
 {
-  "version": "0.3.0",
-  "native_asset_sha256": "92fa04ff29bbc66400f1f7769d6623feec1c813aa8b941de5899ef628e9c0414",
+  "version": "0.3.1",
+  "native_asset_sha256": "eaace8355102ff4e7b6e2f30bf0ae5a30bc3e143b1ac827245c1d562d3e56b2e",
   "tools": {
     "rs_health": {
       "native_test": "PASS",
       "offline_test": "NOT RUN",
       "evidence": "native-control-after-budget-exhaustion"
+    },
+    "rs_environment": {
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_capabilities": {
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
     },
     "rs_station_create": {
       "native_test": "PASS",
@@ -64,7 +76,8 @@
     "rs_plan_text": {
       "native_test": "NOT RUN",
       "offline_test": "PASS",
-      "evidence": "official-mcp-client-and-offline-tests"
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
     },
     "rs_path_create": {
       "native_test": "PASS",
@@ -72,7 +85,25 @@
       "evidence": "native-public-cli-acceptance",
       "scope": "IRB6700-235/2.65 / RW6.16.0025"
     },
+    "rs_path_update_points": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_path_read": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
     "rs_path_validate": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_component_transform": {
       "native_test": "PASS",
       "offline_test": "NOT RUN",
       "evidence": "native-public-cli-acceptance",
@@ -108,6 +139,12 @@
       "evidence": "native-public-cli-acceptance",
       "scope": "IRB6700-235/2.65 / RW6.16.0025"
     },
+    "rs_controller_disconnect": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
     "rs_simulation_pause": {
       "native_test": "PASS",
       "offline_test": "NOT RUN",
@@ -124,6 +161,72 @@
       "native_test": "PASS",
       "offline_test": "NOT RUN",
       "evidence": "native-control-after-budget-exhaustion"
+    },
+    "rs_station_summary": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_component_read": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_runtime_diagnostics": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_frame_diagnostics": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_diagnostics": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_collision_check": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_trace_set": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_frames_set": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_controller_catalog": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_screenshot": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_request_status": {
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
     },
     "rs_trace_clear": {
       "native_test": "PASS",
@@ -143,25 +246,28 @@
       "evidence": "native-public-cli-acceptance",
       "scope": "IRB6700-235/2.65 / RW6.16.0025"
     },
+    "rs_pack_and_go": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_result_reset": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_controller_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "0.3.1-public-cli-worker-create; worker-bytes-unchanged",
+      "worker_asset_sha256": "ee8b9b20ba923cc17404847d0b557aa4f5508981bd43e9bfdd442ba8da86afc4"
+    },
     "rs_simulation_stop": {
       "native_test": "PASS",
       "offline_test": "NOT RUN",
       "evidence": "native-control-after-budget-exhaustion"
-    },
-    "rs_capabilities": {
-      "native_test": "NOT RUN",
-      "offline_test": "PASS",
-      "evidence": "official-mcp-client-and-offline-tests"
-    },
-    "rs_request_status": {
-      "native_test": "PASS",
-      "offline_test": "NOT RUN",
-      "evidence": "native-proof-and-request-regression"
-    },
-    "rs_trace_set": {
-      "native_test": "PASS",
-      "offline_test": "NOT RUN",
-      "evidence": "native-proof-and-request-regression"
     }
   },
   "native_acceptance": {
@@ -169,12 +275,17 @@
     "application_build": "25.3.11371.0",
     "framework": "net48/x64",
     "robotware_package": "6.16.0025",
-    "sim_time_s": 86.52,
-    "actual_tcp_samples": 3114,
-    "measured_ink_segments": 713,
+    "sim_time_s": 85.8,
+    "actual_tcp_samples": 3746,
+    "measured_ink_segments": 839,
     "rapid_stopped": true,
     "save_close_reopen": "PASS",
     "load_change_invalidates_validation": "PASS",
+    "geometry_change_invalidates_validation": "PASS",
+    "move_instruction_update_readback": "PASS",
+    "disconnect_stop_reconnect_revalidation": "PASS",
+    "generic_run_ink_default": false,
+    "writing_ink_explicit": true,
     "mutation_during_run_rejected": "PASS",
     "pause_resume": "PASS"
   },
@@ -182,6 +293,32 @@
     "mutation_limit_reached_while_running": "PASS",
     "reserved_stop_after_budget_exhaustion": "PASS",
     "reserved_status_after_budget_exhaustion": "PASS"
+  },
+  "negative_checks": [
+    {
+      "operation": "rs_controller_status",
+      "code": "NO_VALID_VIRTUAL_CONTROLLER"
+    },
+    {
+      "operation": "rs_rapid_sync",
+      "code": "VALIDATION_REQUIRED"
+    },
+    {
+      "operation": "rs_rapid_sync",
+      "code": "VALIDATION_REQUIRED"
+    },
+    {
+      "operation": "rs_simulation_start",
+      "code": "RAPID_SYNC_REQUIRED"
+    },
+    {
+      "operation": "rs_component_transform",
+      "code": "RUN_ACTIVE"
+    }
+  ],
+  "historical_0_3_0": {
+    "evidence": "verification-0.3.0.json",
+    "new_revision_proof": false
   },
   "historical_0_2": {
     "sim_time_s": 70.344,
@@ -197,27 +334,38 @@
     "suite_desktop_host": "NOT RUN",
     "vendor_license_provenance": "NOT VERIFIED; technical validity is not entitlement provenance"
   },
-  "ownership_and_request_regression": {
-    "STATION_NOT_OWNED": "PASS",
-    "STATION_PROOF_MISMATCH": "PASS",
-    "native_request_reconciliation": "PASS",
-    "native_request_id_conflict": "PASS",
-    "native_invalid_frame": "PASS",
-    "native_invalid_load": "PASS"
-  },
   "offline_checks": {
-    "python_tests": 13,
+    "python_tests": 38,
+    "python_tests_status": "PASS",
     "ruff": "PASS",
-    "ty_runtime": "PASS",
-    "official_mcp_client": "PASS",
-    "native_core_ledger_and_paths": "PASS",
-    "descriptor_install_fixture": "PASS",
-    "source_bundle": "PASS",
-    "codex_bundle": "PASS",
-    "suite_released_manifest_checker": "PASS",
-    "suite_runtime_revision": "c200ad4e4a3a9cccc5bff4e2635b7857a1c0ff03",
-    "suite_checker_sha256": "6cb5e0e74e2951091ad2d87b201336283506927aabd29bd1efabc370f724e28f",
-    "fresh_repository_rebuild_bytes": "PASS",
-    "native_asset_sha256": "92fa04ff29bbc66400f1f7769d6623feec1c813aa8b941de5899ef628e9c0414"
+    "runtime_type_check": "PASS",
+    "official_mcp_client": {
+      "status": "PASS",
+      "tools": 47,
+      "native_simulation": false
+    },
+    "native_core": "PASS",
+    "installer_fixture": {
+      "status": "PASS",
+      "scope": "descriptor_fixture_only",
+      "native_load_proven": false,
+      "different_installation_drive": true,
+      "checks": [
+        "repeat_install",
+        "default_read_only",
+        "external_settings",
+        "explicit_write_opt_in",
+        "owner_conflict_before_write",
+        "port_conflict_before_write",
+        "rollback_after_config_write",
+        "owned_uninstall",
+        "other_plugin_preserved",
+        "chinese_and_space_module_config_workspace",
+        "non_E_metadata_fixture_only"
+      ]
+    },
+    "source_package_content": "PASS",
+    "actual_suite_manifest_function": "PASS",
+    "actual_suite_desktop_registration": "NOT RUN"
   }
 }

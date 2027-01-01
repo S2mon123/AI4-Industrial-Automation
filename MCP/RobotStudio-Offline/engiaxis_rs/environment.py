@@ -55,6 +55,7 @@ def inspect(root):
     names = [
         "ABB.Robotics.RobotStudio.dll",
         "ABB.Robotics.RobotStudio.Stations.dll",
+        "ABB.Robotics.RobotStudio.Environment.dll",
         "ABB.Robotics.Controllers.PC.dll",
         "ABB.Robotics.Math.dll",
     ]
@@ -71,10 +72,19 @@ def inspect(root):
     license_observation: dict[str, Any] = dict(
         source=None, level=None, features=None, warning=None, live=False
     )
-    if logs:
-        latest = max(logs, key=lambda p: p.stat().st_mtime)
+    for latest in sorted(logs, key=lambda p: p.stat().st_mtime, reverse=True)[:20]:
         lines = latest.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+        headers = dict(
+            line.split("=", 1)
+            for line in lines[:100]
+            if "=" in line and line.startswith(("AppVersion=", "InstallDir="))
+        )
+        if headers.get("AppVersion") != build or os.path.normcase(
+            headers.get("InstallDir", "")
+        ) != os.path.normcase(str(root)):
+            continue
         license_observation["source"] = str(latest)
+        license_observation["observed_file_mtime"] = latest.stat().st_mtime
         for line in lines:
             if line.startswith("LicenseLevel="):
                 license_observation["level"] = line.partition("=")[2]
@@ -82,6 +92,7 @@ def inspect(root):
                 license_observation["features"] = line.partition("=")[2]
             if "网络许可证不可用" in line:
                 license_observation["warning"] = line.split("|")[-1]
+        break
     return dict(
         installation=str(root),
         build=build,
@@ -93,4 +104,12 @@ def inspect(root):
         native_addin_loaded="NOT VERIFIED",
         controller_scan=False,
         network_connections=False,
+        licensing={
+            "native_station_runtime_requirement": "Applicable Premium permission",
+            "log_is_live_entitlement_check": False,
+            "entitlement_provenance_verified": False,
+            "offline_planning_uses_abb_runtime": False,
+        },
+        enabled_native_build=build == "25.3.11371.0",
+        higher_versions_automatically_supported=False,
     )

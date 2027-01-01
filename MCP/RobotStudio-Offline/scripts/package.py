@@ -6,7 +6,7 @@ import json
 import zipfile
 from pathlib import Path
 
-from verify_package import ROOT, release_files
+from verify_package import ROOT, inspect_member, release_files
 
 
 def main() -> None:
@@ -28,9 +28,19 @@ def main() -> None:
             )
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, path.read_bytes())
-        archive.writestr(
-            "release-manifest.json", json.dumps(manifest, sort_keys=True, indent=2) + "\n"
-        )
+        info = zipfile.ZipInfo("release-manifest.json", date_time=(2026, 1, 1, 0, 0, 0))
+        info.compress_type = zipfile.ZIP_DEFLATED
+        archive.writestr(info, json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+    with zipfile.ZipFile(args.output) as archive:
+        assert len(archive.namelist()) == len(manifest) + 1
+        assert set(archive.namelist()) == {
+            "release-manifest.json",
+            *("MCP/RobotStudio-Offline/" + p for p in manifest),
+        }
+        for relative, digest in manifest.items():
+            raw = archive.read("MCP/RobotStudio-Offline/" + relative)
+            inspect_member(relative, raw)
+            assert hashlib.sha256(raw).hexdigest() == digest, relative
     print(
         json.dumps(
             {

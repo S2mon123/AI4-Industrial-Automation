@@ -1,9 +1,12 @@
-"""Descriptor/ownership/rollback tests in a temporary Chinese-path filesystem fixture."""
+"""Installer fixtures only. Temporary vendor metadata is never launched or shipped."""
 
 import argparse
 import json
+import os
 import shutil
+import socket
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -14,94 +17,130 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--robotstudio-root", type=Path, required=True)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="RS03-中文-") as folder:
+    fixture_base = Path(os.environ.get("LOCALAPPDATA", tempfile.gettempdir())) / "Temp"
+    fixture_base.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="RS031-中文 空格-", dir=fixture_base) as folder:
         temp = Path(folder)
         module = temp / "模块"
-        for path in release_files():
-            dest = module / path.relative_to(ROOT)
+        for source in release_files():
+            dest = module / source.relative_to(ROOT)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(path, dest)
+            shutil.copyfile(source, dest)
         installation = temp / "原厂版本元数据"
-        (installation / "Bin/Addins/OtherPlugin").mkdir(parents=True)
-        sentinel = installation / "Bin/Addins/OtherPlugin/keep.txt"
+        addins = installation / "Bin/Addins"
+        (addins / "OtherPlugin").mkdir(parents=True)
+        sentinel = addins / "OtherPlugin/keep.txt"
         sentinel.write_text("preserve", encoding="ascii")
-        shutil.copyfile(
-            args.robotstudio_root / "Bin/RobotStudio.exe", installation / "Bin/RobotStudio.exe"
-        )
-        private = temp / "private"
-        # A private settings fixture avoids creation of drive-root runtime paths by this test.
-        (module / "local-settings.json").write_text(
-            json.dumps(
-                {
-                    "token": "x" * 44,
-                    "workspace": str(private / "workspace"),
-                    "runtime_workspace": str(private / "runtime"),
-                    "port": 47745,
-                    "robotstudio_root": str(installation),
-                }
-            ),
-            encoding="utf-8",
-        )
+        for name in (
+            "RobotStudio.exe",
+            "ABB.Robotics.RobotStudio.dll",
+            "ABB.Robotics.RobotStudio.Stations.dll",
+            "ABB.Robotics.RobotStudio.Environment.dll",
+            "ABB.Robotics.Controllers.PC.dll",
+            "ABB.Robotics.Math.dll",
+        ):
+            shutil.copyfile(args.robotstudio_root / "Bin" / name, installation / "Bin" / name)
+        config_path = temp / "私有 配置/settings.json"
+        work = temp / "中文 工作站"
+        with tempfile.TemporaryDirectory(prefix="RS031-runtime-", dir=fixture_base) as run_folder:
+            runtime = Path(run_folder)
+            assert str(runtime).isascii(), "Select an ASCII TEMP for this runtime fixture"
+            env = dict(os.environ)
+            env.pop("ENGIAXIS_RS_SETTINGS", None)
 
-        def run(script):
-            return subprocess.run(
-                [
-                    "powershell.exe",
-                    "-NoProfile",
-                    "-ExecutionPolicy",
-                    "Bypass",
-                    "-File",
-                    str(module / "scripts" / script),
-                    "-RobotStudioRoot",
-                    str(installation),
-                ],
-                capture_output=True,
-                timeout=30,
+            def run(script, *options):
+                return subprocess.run(
+                    [
+                        "powershell.exe",
+                        "-NoProfile",
+                        "-ExecutionPolicy",
+                        "Bypass",
+                        "-File",
+                        str(module / "scripts" / script),
+                        "-RobotStudioRoot",
+                        str(installation),
+                        *options,
+                    ],
+                    capture_output=True,
+                    timeout=45,
+                    env=env,
+                )
+
+            install_args = (
+                "-SettingsPath",
+                str(config_path),
+                "-Workspace",
+                str(work),
+                "-RuntimeWorkspace",
+                str(runtime),
+                "-Python",
+                sys.executable,
             )
-
-        # Runtime fixtures require ASCII even while the module directory is Chinese.
-        settings = json.loads((module / "local-settings.json").read_text())
-        settings["runtime_workspace"] = str(
-            temp.parent / ("RS03-runtime-" + temp.name.encode().hex()[-12:])
-        )
-        runtime = Path(settings["runtime_workspace"])
-        (module / "local-settings.json").write_text(json.dumps(settings), encoding="utf-8")
-        try:
-            first = run("install.ps1")
-            second = run("install.ps1")
-            assert first.returncode == second.returncode == 0, (first.stderr, second.stderr)
-            owner = installation / "Bin/Addins/EngiAxis.OfflineBootstrap03.path"
-            owner.write_text(str(temp / "different-module"), encoding="utf-8-sig")
-            before = (module / "local-settings.json").read_bytes()
-            rejected = run("install.ps1")
+            first = run("install.ps1", *install_args)
+            assert first.returncode == 0, first.stderr.decode(errors="replace")
+            config = json.loads(config_path.read_text(encoding="utf-8-sig"))
+            assert config["allow_offline_writes"] is False
+            assert not (module / "local-settings.json").exists()
+            owner = addins / "EngiAxis.OfflineBootstrap031.path"
+            ownership = json.loads(owner.read_text(encoding="utf-8-sig"))
+            assert Path(ownership["settings_path"]) == config_path
+            second = run("install.ps1", *install_args)
+            assert second.returncode == 0, second.stderr.decode(errors="replace")
+            assert json.loads(config_path.read_text(encoding="utf-8"))["token"] == config["token"]
+            ownership["module_root"] = str(temp / "different-module")
+            owner.write_text(json.dumps(ownership), encoding="utf-8-sig")
+            before = config_path.read_bytes()
+            rejected = run("install.ps1", *install_args, "-AllowOfflineWrites")
+            assert rejected.returncode != 0 and config_path.read_bytes() == before
+            ownership["module_root"] = str(module)
+            owner.write_text(json.dumps(ownership), encoding="utf-8-sig")
+            with socket.socket() as occupied:
+                occupied.bind(("127.0.0.1", 0))
+                conflict = run(
+                    "install.ps1", *install_args, "-Port", str(occupied.getsockname()[1])
+                )
+            assert conflict.returncode != 0 and config_path.read_bytes() == before
+            configure = module / "scripts/configure.py"
+            original = configure.read_text(encoding="utf-8")
+            configure.write_text(
+                original + '\nif "--write" in sys.argv:\n    raise SystemExit(9)\n',
+                encoding="utf-8",
+            )
+            failed = run("install.ps1", *install_args, "-AllowOfflineWrites")
+            assert failed.returncode != 0 and config_path.read_bytes() == before
+            configure.write_text(original, encoding="utf-8")
+            enabled = run("install.ps1", *install_args, "-AllowOfflineWrites")
             assert (
-                rejected.returncode != 0 and before == (module / "local-settings.json").read_bytes()
+                enabled.returncode == 0
+                and json.loads(config_path.read_text(encoding="utf-8"))["allow_offline_writes"]
             )
-            owner.write_text(str(module), encoding="utf-8-sig")
             removed = run("uninstall.ps1")
             assert removed.returncode == 0 and sentinel.read_text() == "preserve"
-            assert not owner.exists()
+            assert not owner.exists() and config_path.exists() and work.exists()
             print(
                 json.dumps(
                     {
                         "status": "PASS",
                         "scope": "descriptor_fixture_only",
                         "native_load_proven": False,
+                        "different_installation_drive": temp.drive.casefold()
+                        != args.robotstudio_root.drive.casefold(),
                         "checks": [
                             "repeat_install",
-                            "conflict_before_config_write",
+                            "default_read_only",
+                            "external_settings",
+                            "explicit_write_opt_in",
+                            "owner_conflict_before_write",
+                            "port_conflict_before_write",
+                            "rollback_after_config_write",
                             "owned_uninstall",
                             "other_plugin_preserved",
-                            "chinese_module_path",
+                            "chinese_and_space_module_config_workspace",
+                            "non_E_metadata_fixture_only",
                         ],
                     }
                 )
             )
-        finally:
-            if runtime.exists():
-                # This exact temporary directory is created by this test and contains no user files.
-                if runtime.parent == temp.parent and runtime.name.startswith("RS03-runtime-"):
-                    shutil.rmtree(runtime)
 
 
 if __name__ == "__main__":

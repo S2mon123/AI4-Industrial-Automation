@@ -592,7 +592,8 @@
                 "maxItems": 3
               },
               "pen_down": {
-                "type": "boolean"
+                "type": "boolean",
+                "description": "Planning annotation only; not a virtual I/O or contact-force signal. Ink rendering uses measured TCP height when explicitly enabled."
               },
               "motion": {
                 "type": "string",
@@ -640,7 +641,7 @@
   },
   {
     "name": "rs_path_update_points",
-    "description": "Update the existing native path poses without replacing targets; invalidates validation and synchronization.",
+    "description": "Atomically update native target poses and MoveJ/MoveL motion kinds; preserve speed/zone; invalidate validation and RAPID synchronization.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -664,7 +665,8 @@
                 "maxItems": 3
               },
               "pen_down": {
-                "type": "boolean"
+                "type": "boolean",
+                "description": "Planning annotation only; not a virtual I/O or contact-force signal. Ink rendering uses measured TCP height when explicitly enabled."
               },
               "motion": {
                 "type": "string",
@@ -1023,7 +1025,7 @@
   },
   {
     "name": "rs_simulation_start",
-    "description": "Run the validated and synchronized native path on its pinned local VC; sample actual TCP and draw measured pen-down segments.",
+    "description": "Run a validated/synchronized single tool/workobject path on a fixed-base six-axis local VC; actual TCP samples are recorded. Measured height-window ink is explicit opt-in.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1039,6 +1041,16 @@
           "type": "number",
           "minimum": 1,
           "maximum": 600
+        },
+        "render_ink": {
+          "type": "boolean",
+          "default": false
+        },
+        "ink_plane_z_mm": {
+          "type": "number",
+          "minimum": -10000,
+          "maximum": 10000,
+          "default": 0
         }
       },
       "required": [
@@ -1109,6 +1121,16 @@
       "required": [
         "request_id"
       ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "rs_controller_disconnect",
+    "description": "Release only the pinned local VC client. Cancel and confirm any owned run first; invalidate validation/sync. Does not shut down a controller or automatically resume programs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
       "additionalProperties": false
     }
   }

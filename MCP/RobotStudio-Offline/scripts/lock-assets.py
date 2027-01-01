@@ -10,8 +10,8 @@ root = Path(__file__).resolve().parents[1]
 tools_path = root / "tools.json"
 tools_path.write_bytes(tools_path.read_text(encoding="utf-8").encode("utf-8"))
 expected = {
-    "EngiAxis.RobotStudio03.dll",
-    "EngiAxis.OfflineBootstrap03.dll",
+    "EngiAxis.RobotStudio031.dll",
+    "EngiAxis.OfflineBootstrap031.dll",
     "VcProvisioner.exe",
     "VcProvisioner.exe.config",
 }
@@ -21,7 +21,7 @@ if actual != expected:
 spec = {
     "version": tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"],
     "platform": "win-x64/net48",
-    "executable": "EngiAxis.RobotStudio03.dll",
+    "executable": "EngiAxis.RobotStudio031.dll",
     "packages": {},
     "sha256": {
         n: hashlib.sha256((root / "prebuilt" / n).read_bytes()).hexdigest()

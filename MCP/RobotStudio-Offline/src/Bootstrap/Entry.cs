@@ -1,12 +1,17 @@
 using System;
 using System.IO;
 using System.Reflection;
-public static class EngiAxisOfflineBootstrap03
+using System.Web.Script.Serialization;
+using System.Collections.Generic;
+public static class EngiAxisOfflineBootstrap031
 {
     public static void AddinMain()
     {
-        string path = File.ReadAllText(Path.ChangeExtension(typeof(EngiAxisOfflineBootstrap03).Assembly.Location, ".path")).Trim();
-        Assembly.LoadFrom(Path.Combine(path, "prebuilt", "EngiAxis.RobotStudio03.dll"))
-            .GetType("EngiAxis.RobotStudio.Entry", true).GetMethod("AddinMain").Invoke(null, null);
+        string marker = Path.ChangeExtension(typeof(EngiAxisOfflineBootstrap031).Assembly.Location, ".path");
+        var config = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(File.ReadAllText(marker));
+        string module = Path.GetFullPath((string)config["module_root"]);
+        string settings = Path.GetFullPath((string)config["settings_path"]);
+        Assembly.LoadFrom(Path.Combine(module, "prebuilt", "EngiAxis.RobotStudio031.dll"))
+            .GetType("EngiAxis.RobotStudio.Entry", true).GetMethod("Initialize").Invoke(null, new object[] { settings });
     }
 }

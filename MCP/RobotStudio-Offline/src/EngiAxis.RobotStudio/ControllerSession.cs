@@ -29,6 +29,7 @@ namespace EngiAxis.RobotStudio
                 throw new Fault("CONTROLLER_NOT_OWNED", "Controller is outside the pinned runtime or has no provisioning receipt.");
             if (c.SystemState.ToString() != "Started")
                 throw new Fault("CONTROLLER_NOT_READY", c.SystemState.ToString());
+            VerifyControllerReceipt(p);
             Guid id = PC.VirtualController.GetSystemId(p);
             if (pc != null && (!pc.Connected || pc.SystemId != id))
             {
@@ -62,13 +63,16 @@ namespace EngiAxis.RobotStudio
             var data = new
             {
                 path = path.UniqueId,
+                task = TaskOf().UniqueId,
+                task_frame = TaskOf().Frame.Elements,
                 robot = robot.UniqueId,
+                model = robot.ModelName,
                 joints = robot.GetJointValues(),
                 system = s.Irc5Controllers[0].SystemId,
-                components = s.GraphicComponents.Cast<GraphicComponent>().Where(c => !c.Name.StartsWith("EAInk_")).OrderBy(c => c.UniqueId).Select(c => new { id = c.UniqueId, parent = c.Parent?.UniqueId, matrix = c.Transform.Matrix.Elements }),
+                components = s.GraphicComponents.Cast<GraphicComponent>().OrderBy(c => c.UniqueId).Select(c => new { id = c.UniqueId, parent = c.Parent?.UniqueId, matrix = c.Transform.Matrix.Elements }),
                 attachments = s.Attachments.Cast<Attachment>().OrderBy(a => a.UniqueId).Select(a => new { parent = a.AttachmentParent.UniqueId, child = a.AttachmentChild.UniqueId, offset = a.Offset.Elements }),
-                geometry = s.GetAllObjects().OfType<Body>().Where(b => !(b.Parent?.Name ?? "").StartsWith("EAInk_")).OrderBy(b => b.UniqueId).Select(b => new { id = b.UniqueId, volume = b.Volume, size = b.PrimitiveSize.ToArray(), matrix = b.Transform.Matrix.Elements }),
-                instructions = path.Instructions.Cast<RsMoveInstruction>().Select(m => new { pose = m.GetToRobTarget().Frame.Matrix.Elements, cfg = m.GetToRobTarget().ConfigurationData.ToString(), tool = m.GetToolData().UniqueId, tcp = m.GetToolData().Frame.Matrix.Elements, mass = m.GetToolData().LoadData.Mass, cog = m.GetToolData().LoadData.Cog.ToArray(), inertia = m.GetToolData().LoadData.Inertia.ToArray(), aom = m.GetToolData().LoadData.Aom.ToString(), wobj = m.GetWorkObject().UniqueId, user = m.GetWorkObject().UserFrame.Matrix.Elements, obj = m.GetWorkObject().ObjectFrame.Matrix.Elements, args = m.InstructionArguments.Cast<RsInstructionArgument>().Select(v => v.Value) })
+                geometry = s.GetAllObjects().OfType<Body>().OrderBy(b => b.UniqueId).Select(b => new { id = b.UniqueId, volume = b.Volume, size = b.PrimitiveSize.ToArray(), matrix = b.Transform.Matrix.Elements }),
+                instructions = path.Instructions.Cast<RsMoveInstruction>().Select(m => new { instruction = m.GetInstructionDescription().Name, process = m.ProcessDefinitionName, template = m.ProcessTemplateName, pose = m.GetToRobTarget().Frame.Matrix.Elements, cfg = m.GetToRobTarget().ConfigurationData.ToString(), tool = m.GetToolData().UniqueId, robot_hold = m.GetToolData().RobotHold, tcp = m.GetToolData().Frame.Matrix.Elements, mass = m.GetToolData().LoadData.Mass, cog = m.GetToolData().LoadData.Cog.ToArray(), inertia = m.GetToolData().LoadData.Inertia.ToArray(), aom = m.GetToolData().LoadData.Aom.ToString(), wobj = m.GetWorkObject().UniqueId, wobj_robot_hold = m.GetWorkObject().RobotHold, user_programmed = m.GetWorkObject().UserFrameProgrammed, user_mechanism = m.GetWorkObject().UserFrameMechanicalUnit, user = m.GetWorkObject().UserFrame.Matrix.Elements, obj = m.GetWorkObject().ObjectFrame.Matrix.Elements, args = m.InstructionArguments.Cast<RsInstructionArgument>().Select(v => new { value = v.Value, enabled = v.Enabled }) })
             };
             using (var sha = SHA256.Create())
                 return BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(data))));

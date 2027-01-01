@@ -7,6 +7,8 @@ metadata:
 
 Start with rs_environment and rs_health. Match Build 25.3.11371.0 and lawful runtime
 entitlement. Missing bridge data is unavailable, never a successful station result.
+Native writes default off; explicitly configure offline writes for an authorized
+dedicated test. Share one external ENGIAXIS_RS_SETTINGS path with the installed Add-In.
 Create/open an isolated workspace-owned station. Search official installed models
 and robot features, create a fresh local virtual system and map the named mechanism.
 No network discovery, physical controllers or user-active-project takeover.
@@ -20,9 +22,13 @@ mutation during a run. Poll actual state; accepted start is not completion.
 Stop only the owned run; stopping is not safety-rated. On timeout use the exact
 request ID and private logs to reconcile. Never automatically retry/resume motion.
 Stop/status/query remain available after ordinary mutation budget exhaustion.
+Client disconnect stops only the owned run before release, invalidates validation
+and never resumes on reconnect. An unconfirmed stop blocks new scene changes/runs.
 
 Distinguish actual samples, full native TCP Trace and measured additional ink.
 No force/ink process physics or continuous/self-collision certification. Save to a
 new native output, close/reopen/rerun for acceptance. Pack & Go is a private local
 export; review embedded vendor content before sharing. Verification is per-tool,
 per-version and per-host in references/verification.json.
+Other 2025 builds/RobotWare variants are unverified; 2026/.NET 10 is incompatible.
+General paths default to no ink; pen_down is planning metadata, never process I/O.

@@ -20,12 +20,18 @@ namespace EngiAxis.RobotStudio
     {
         static async Task<object> StartSimulation(Dictionary<string, object> a)
         {
+            if (StopUnconfirmed)
+                throw new Fault("STOP_UNCONFIRMED", "Reconnect and confirm stop before any new run; automatic resume is disabled.");
             var c = RequireController();
+            if (c.Rapid.ExecutionStatus.ToString() != "Stopped")
+                throw new Fault("CONTROLLER_PROGRAM_ALREADY_RUNNING", "The dedicated controller already has a running program; no automatic takeover or resume.");
             if (IsRunActive())
                 throw new Fault("RUN_ALREADY_ACTIVE", "Stop the current owned simulation first.");
             var path = Find<RsPathProcedure>(Text(a, "name"));
             if (syncedSignature == null || syncedSignature != Fingerprint(path))
                 throw new Fault("RAPID_SYNC_REQUIRED", "Validate and synchronize the unchanged native path first.");
+            renderInk = a.ContainsKey("render_ink") && a["render_ink"] is bool inkRequested && inkRequested;
+            inkPlaneZMm = Number(a, "ink_plane_z_mm", 0);
             EnsureView();
             timeoutSeconds = Number(a, "timeout_s", 120);
             if (timeoutSeconds < 1 || timeoutSeconds > 600)
@@ -86,7 +92,7 @@ namespace EngiAxis.RobotStudio
             if (sampleTimer == null)
             {
                 sampleTimer = new System.Windows.Forms.Timer { Interval = 25 };
-                sampleTimer.Tick += async (o, e) => { try { await Sample(); } catch (Exception error) { runState = "failed"; runReason = "sample_handler_failed: " + error.Message; sampleTimer.Stop(); Entry.Log("sample_failure", new { message = error.Message }); } };
+                sampleTimer.Tick += async (o, e) => { try { await Sample(); } catch (Exception error) { runState = "failed"; StopUnconfirmed = true; runReason = "sample_handler_failed: " + error.Message; sampleTimer.Stop(); Entry.Log("sample_failure", new { message = error.Message }); } };
             }
             sampleTimer.Start();
             return new
@@ -111,7 +117,7 @@ namespace EngiAxis.RobotStudio
                 var pos = rt.Trans;
                 double[] xyz = { pos.X, pos.Y, pos.Z };
                 lastTcp = xyz;
-                bool down = System.Math.Abs(pos.Z) < 0.25;
+                bool down = renderInk && System.Math.Abs(pos.Z - inkPlaneZMm) < 0.25;
                 var world = runWorldFromWobj.MultiplyPoint(new Vector3(pos.X / 1000.0, pos.Y / 1000.0, pos.Z / 1000.0));
                 if (down && previousInk.HasValue && (world - previousInk.Value).Length() > 0.00005)
                 {
@@ -191,6 +197,7 @@ namespace EngiAxis.RobotStudio
                         reason = "controller_error";
                 }
                 catch (Exception error) { faults.Add("event_read: " + error.Message); }
+                StopUnconfirmed = !stopped;
                 if (!stopped)
                     reason = "stop_unconfirmed";
                 if (faults.Count > 0 && reason == "completed")
@@ -217,6 +224,9 @@ namespace EngiAxis.RobotStudio
                 run_id = runId,
                 state = runState,
                 reason = runReason,
+                stop_confirmed = runId != null && !StopUnconfirmed && lastRapidState == "Stopped",
+                render_ink = renderInk,
+                ink_plane_z_mm = inkPlaneZMm,
                 native_state = Simulator.State.ToString(),
                 sim_time_s = Simulator.CurrentTime / 1000.0,
                 wall_s = runWatch?.Elapsed.TotalSeconds,

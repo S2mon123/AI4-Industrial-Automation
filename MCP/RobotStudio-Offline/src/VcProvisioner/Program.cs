@@ -10,17 +10,17 @@ class Program
     static string installRoot; static string moduleRoot; static System.Collections.Generic.Dictionary<string, object> config;
     static int Main(string[] args)
     {
-        Console.OutputEncoding = System.Text.Encoding.UTF8;
-        if (args.Length < 2)
-            return 2;
-        string configPath = Path.GetFullPath(args[0]);
-        moduleRoot = Path.GetDirectoryName(configPath);
-        config = new JavaScriptSerializer().Deserialize<System.Collections.Generic.Dictionary<string, object>>(File.ReadAllText(configPath));
-        installRoot = Path.GetFullPath((string)config["robotstudio_root"]);
-        args = args.Skip(1).ToArray();
-        AppDomain.CurrentDomain.AssemblyResolve += (s, e) => { string p = Path.Combine(installRoot, "Bin", new AssemblyName(e.Name).Name + ".dll"); return File.Exists(p) ? Assembly.LoadFrom(p) : null; };
         try
         {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            if (args.Length < 2)
+                throw new ArgumentException("Expected an absolute settings path and a native worker operation");
+            string configPath = Path.GetFullPath(args[0]);
+            moduleRoot = Path.GetDirectoryName(configPath);
+            config = new JavaScriptSerializer().Deserialize<System.Collections.Generic.Dictionary<string, object>>(File.ReadAllText(configPath));
+            installRoot = Path.GetFullPath((string)config["robotstudio_root"]);
+            args = args.Skip(1).ToArray();
+            AppDomain.CurrentDomain.AssemblyResolve += (s, e) => { string p = Path.Combine(installRoot, "Bin", new AssemblyName(e.Name).Name + ".dll"); return File.Exists(p) ? Assembly.LoadFrom(p) : null; };
             object r = Run(args);
             Console.WriteLine(new JavaScriptSerializer { MaxJsonLength = 4 * 1024 * 1024 }.Serialize(new
             {
@@ -53,13 +53,24 @@ class Program
             };
         PythonEnvironment.PythonModulePaths = new[] { Path.Combine(installRoot, "Python", "script"), Path.Combine(installRoot, "Python", "Lib") };
         string media = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "ABB", "DistributionPackages", "ABB.RobotWare-6.16.0025", "RobotPackages", "RobotWare_RPK_6.16.0025");
+        if (config.ContainsKey("robotware_media") && !String.IsNullOrWhiteSpace(Convert.ToString(config["robotware_media"])))
+            media = Path.GetFullPath(Convert.ToString(config["robotware_media"]));
+        else if (!Directory.Exists(media))
+            media = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "ABB", "DistributionPackages2", "ABB.RobotWare-6.16.0025", "RobotPackages", "RobotWare_RPK_6.16.0025");
+        CheckParents(media);
         string manifest = Path.Combine(media, "abb.robotics.robotware_6.16.0025.rmf");
+        if (!File.Exists(manifest))
+            throw new FileNotFoundException("ROBOTWARE_MEDIA_MISSING: install RW6.16.0025 or select its official media directory in private settings");
         var product = new ProductInformation(manifest);
-        var lic = new LicenseInformation(Path.Combine(media, "virtual.abb.robotics.robotware.rlf"));
-        var settings = new SettingsManager(new[] { product }, new[] { lic }, "", default(LicensingModel));
         var reader = ProductManifestReader.ProductManifestFileReader(manifest);
         if (args[0] == "catalog")
             return reader.FeaturesInfo.Where(f => f.Id.Contains(".robots.")).Select(f => new { id = f.Id, name = f.DisplayName });
+        if (args[0] != "create" || args.Length < 3)
+            throw new ArgumentException("Unknown native worker operation or missing output/name");
+        if (!config.ContainsKey("allow_offline_writes") || !(config["allow_offline_writes"] is bool allowed) || !allowed)
+            throw new UnauthorizedAccessException("Offline writes are disabled in private settings");
+        var lic = new LicenseInformation(Path.Combine(media, "virtual.abb.robotics.robotware.rlf"));
+        var settings = new SettingsManager(new[] { product }, new[] { lic }, "", default(LicensingModel));
         Action<Feature> select = f => { Console.Error.WriteLine("Selecting " + f.FeatureId); var r = settings.SetFeature(f); if (r.DependencySelections != null && r.DependencySelections.Any()) { var alternatives = r.DependencySelections.ToArray(); if (alternatives.Length != 1) throw new Exception("Ambiguous feature dependencies for " + f.FeatureId); settings.SetFeature(alternatives[0]); } };
         string robotFeature = args.Length > 3 ? args[3] : "abb.robotics.robotware.robots.irb6700.235-2_65";
         if (!reader.FeaturesInfo.Any(f => f.Id == robotFeature && f.Id.Contains(".robots.")))
@@ -69,7 +80,7 @@ class Program
         select(new Feature("abb.robotics.robotware.languages.english", 1));
         if (args[0] == "create")
         {
-            string root = Path.GetFullPath((string)config["runtime_workspace"]);
+            string root = Path.GetFullPath((string)config["runtime_workspace"]).TrimEnd(Path.DirectorySeparatorChar);
             if (root.Any(ch => ch > 127))
                 throw new Exception("RW6 virtual-system runtime requires an ASCII path.");
             string target = Path.GetFullPath(args[1]);
@@ -88,6 +99,8 @@ class Program
             Directory.CreateDirectory(cache);
             Directory.CreateDirectory(target);
             var created = new RobInstallManager().CreateVirtualController(system, target, cache);
+            if (created.ControllerId.CtrlType.ToString() != "VC")
+                throw new InvalidOperationException("Native creation did not return a virtual controller");
             string actual = new Uri(created.ControllerId.Uri).IsFile ? new Uri(created.ControllerId.Uri).LocalPath : created.ControllerId.Uri;
             if (!Directory.Exists(actual))
                 actual = Directory.EnumerateFiles(target, "RW6system.xml", SearchOption.AllDirectories).Select(Path.GetDirectoryName).Single();

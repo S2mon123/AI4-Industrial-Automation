@@ -191,24 +191,7 @@ namespace EngiAxis.RobotStudio
                 case "rs_path_create":
                     return CreatePath(a);
                 case "rs_path_update_points":
-                    {
-                        var path = Find<RsPathProcedure>(Text(a, "name"));
-                        var moves = path.Instructions.Cast<RsMoveInstruction>().ToArray();
-                        var points = ((IEnumerable)a["points"]).Cast<Dictionary<string, object>>().ToArray();
-                        if (moves.Length != points.Length)
-                            throw new Fault("POINT_COUNT_MISMATCH", "Update requires the existing instruction count.");
-                        var poses = points.Select(p => { var xyz = ((IEnumerable)p["xyz_mm"]).Cast<object>().Select(Convert.ToDouble).ToArray(); if (xyz.Length != 3) throw new Fault("INVALID_ARGUMENT", "Expected XYZ."); return Pose(new Dictionary<string, object> { { "x_mm", xyz[0] }, { "y_mm", xyz[1] }, { "z_mm", xyz[2] }, { "quaternion_wxyz", a["quaternion_wxyz"] } }); }).ToArray();
-                        for (int i = 0; i < moves.Length; i++)
-                            moves[i].GetToRobTarget().Frame.Matrix = poses[i];
-                        validatedSignature = null;
-                        syncedSignature = null;
-                        return new
-                        {
-                            name = path.Name,
-                            updated = poses.Length,
-                            requires_validation = true
-                        };
-                    }
+                    return UpdatePathPoints(a);
                 case "rs_path_read":
                     {
                         var p = Find<RsPathProcedure>(Text(a, "name"));
@@ -216,7 +199,7 @@ namespace EngiAxis.RobotStudio
                         {
                             name = p.Name,
                             module = p.ModuleName,
-                            instructions = p.Instructions.Cast<RsInstruction>().Select(x => new { type = x.GetType().Name, arguments = x.InstructionArguments.Cast<RsInstructionArgument>().Select(v => new { name = v.Name, value = v.Value, enabled = v.Enabled }).ToArray() }).ToArray()
+                            instructions = p.Instructions.Cast<RsInstruction>().Select(x => new { type = x.GetType().Name, instruction = x.GetInstructionDescription().Name, arguments = x.InstructionArguments.Cast<RsInstructionArgument>().Select(v => new { name = v.Name, value = v.Value, enabled = v.Enabled }).ToArray() }).ToArray()
                         };
                     }
                 case "rs_path_validate":
@@ -283,6 +266,8 @@ namespace EngiAxis.RobotStudio
                             poses_changed = false
                         };
                     }
+                case "rs_controller_disconnect":
+                    return DisconnectControllerClient();
                 case "rs_controller_status":
                     return LocalControllerStatus();
                 case "rs_controller_attach":

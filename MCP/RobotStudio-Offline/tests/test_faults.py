@@ -7,6 +7,7 @@ from engiaxis_rs.service import ROOT, dispatch
 def local_settings(tmp_path):
     return {
         "port": 47745,
+        "allow_offline_writes": True,
         "token": "x" * 44,
         "workspace": str(tmp_path / "work"),
         "runtime_workspace": str(tmp_path / "runtime"),

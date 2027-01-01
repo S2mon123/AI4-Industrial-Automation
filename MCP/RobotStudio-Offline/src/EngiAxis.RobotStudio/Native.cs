@@ -47,6 +47,7 @@ namespace EngiAxis.RobotStudio
                     {
                         pid = Process.GetCurrentProcess().Id,
                         plugin_version = typeof(Entry).Assembly.GetName().Version.ToString(),
+                        offline_writes_enabled = AllowOfflineWrites,
                         mutation_budget_remaining = Entry.MutationBudgetRemaining,
                         build = typeof(Station).Assembly.GetName().Version.ToString(),
                         framework = System.Runtime.InteropServices.RuntimeEnvironment.GetSystemVersion(),
@@ -120,7 +121,7 @@ namespace EngiAxis.RobotStudio
         static async System.Threading.Tasks.Task<object> CloseStation(Dictionary<string, object> a)
         {
             var s = Own();
-            if (runState == "running" || runState == "paused")
+            if (IsRunActive())
                 throw new Fault("RUN_ACTIVE", "Stop the owned simulation first.");
             bool saved = a.ContainsKey("save_path");
             if (saved)

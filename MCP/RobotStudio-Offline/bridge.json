@@ -1,14 +1,14 @@
 {
-  "version": "0.3.0",
+  "version": "0.3.1",
   "platform": "win-x64/net48",
-  "executable": "EngiAxis.RobotStudio03.dll",
+  "executable": "EngiAxis.RobotStudio031.dll",
   "packages": {},
   "sha256": {
-    "EngiAxis.OfflineBootstrap03.dll": "5ff6b0dc0caa952d6d5e74d4e1a31ed81e2b0b317b9a4b1fe056be8eba37eaa6",
-    "EngiAxis.RobotStudio03.dll": "92fa04ff29bbc66400f1f7769d6623feec1c813aa8b941de5899ef628e9c0414",
-    "VcProvisioner.exe": "fc2fc3d6b84e810d6c0cddf538ad2e91adec45f30645a61c475a7dda819b0a79",
+    "EngiAxis.OfflineBootstrap031.dll": "7ea28851fec98d8ac08fecbbadbd909d89441fdc5f24ecd958b61d4fae2723ac",
+    "EngiAxis.RobotStudio031.dll": "eaace8355102ff4e7b6e2f30bf0ae5a30bc3e143b1ac827245c1d562d3e56b2e",
+    "VcProvisioner.exe": "ee8b9b20ba923cc17404847d0b557aa4f5508981bd43e9bfdd442ba8da86afc4",
     "VcProvisioner.exe.config": "051099983b896673909e01a1f631b6652abb88da95c9f06f3efef4be033091fa"
   },
-  "tools_sha256": "2f7ea7660cc7ef2e98783f63ff36eee17debdb9c02357092d5610fea18b351ee",
+  "tools_sha256": "ba02ec12c8e8005c4d0816bd1688da2d28d059e47081256f4370d897f2cb2e72",
   "vendor_binaries_bundled": false
 }

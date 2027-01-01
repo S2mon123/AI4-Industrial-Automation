@@ -162,7 +162,7 @@
     {
       "id": "engiaxis-robotstudio-offline",
       "directory": "MCP/RobotStudio-Offline",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "name": {
         "zh-CN": "ABB RobotStudio 离线仿真",
         "en": "ABB RobotStudio Offline"
@@ -190,11 +190,12 @@
         "检查 RobotStudio 的本机版本与桥接状态，保持只读。",
         "在专用虚拟工作站中生成 EngiAxis 书写路径，验证后仿真并回读实际 TCP。"
       ],
-      "bridge": "prebuilt/EngiAxis.RobotStudio03.dll",
-      "sha256": "92fa04ff29bbc66400f1f7769d6623feec1c813aa8b941de5899ef628e9c0414",
+      "bridge": "prebuilt/EngiAxis.RobotStudio031.dll",
+      "sha256": "eaace8355102ff4e7b6e2f30bf0ae5a30bc3e143b1ac827245c1d562d3e56b2e",
       "manifest": "bridge.json",
       "environment": [
-        "ROBOTSTUDIO_ROOT"
+        "ROBOTSTUDIO_ROOT",
+        "ENGIAXIS_RS_SETTINGS"
       ],
       "candidateOnly": true
     }

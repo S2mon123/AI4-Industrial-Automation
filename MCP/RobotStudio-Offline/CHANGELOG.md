@@ -1,3 +1,20 @@
+# 0.3.1 candidate
+
+- Added passive exact-build discovery, matching SDK checks, external private settings
+  shared by CLI/worker/bootstrap, automatic loopback port and user-scoped ASCII cache.
+- Defaulted native writes to explicit opt-in. Isolated 031 installation ownership;
+  fixed UTF-8 configuration on Windows PowerShell 5 and verified failure rollback.
+- Persisted mutation receipts across client restarts. Bound replies to request IDs
+  and operations; malformed/late outcomes remain unknown and are never retried.
+- Added explicit client disconnect, owned-run stop confirmation and revalidation on
+  reconnect; unconfirmed stops prevent scene edits/new execution.
+- Corrected actual MoveJ/MoveL updates with native readback, included instruction,
+  enabled-argument and frame/robot/load identity in validation fingerprints, and
+  removed name-based geometry exclusions. Restricted unsupported frame/topology modes.
+- Made measured ink an explicit writing-demo option, separate from generic paths
+  and planning pen_down annotations. Hardened nested-package inspection and documented
+  exact compatibility, legal prerequisites, installation and recovery examples.
+
 # 0.3.0
 
 - Reorganized as an independently installable EngiAxis IA source module; flat native

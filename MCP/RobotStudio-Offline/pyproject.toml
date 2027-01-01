@@ -1,6 +1,6 @@
 [project]
 name = "engiaxis-robotstudio-offline"
-version = "0.3.0"
+version = "0.3.1"
 description = "Workspace-isolated RobotStudio 2025.3 virtual station connector"
 requires-python = ">=3.12"
 license = "MIT"

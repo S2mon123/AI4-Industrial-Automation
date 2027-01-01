@@ -20,9 +20,10 @@ JSON-RPC IDs, path containment and nested release-content rejection. NativeCore
 tests the actual C# ledger and path policy without ABB dependencies.
 
 `scripts/verify_install.py --robotstudio-root <installation>` uses an ephemeral
-copy of executable **version metadata only**, never launches that copy, and tests
-descriptor ownership, repeat install, conflict-before-write and uninstall in a
-Chinese path. This is not a fresh-machine RobotStudio Add-In load test.
+copy of executable and five SDK assembly **version metadata only**, never launches
+that copy, and tests descriptor ownership, repeat install, explicit write mode,
+external UTF-8 config, port conflict, failure rollback and uninstall in Chinese/space
+paths on a separate installation path. This is not a fresh-machine RobotStudio load.
 
 Native development acceptance is explicit and requires legally usable matching ABB
 software and runtime entitlement. Install the candidate, start a dedicated empty
@@ -33,13 +34,19 @@ python scripts/native_acceptance.py --controller <relative-created-system-direct
 python scripts/native_budget_regression.py
 ```
 
-The first performs blank station authoring, load invalidation, original RAPID
+The first performs blank station authoring, geometry/load invalidation, actual
+MoveJ/MoveL update/readback, disconnect/stop/reconnect/revalidation, original RAPID
 compile/readback, save-close-reopen and actual writing samples. The second is an
 intentional mutation-budget exhaustion test; it cancels its own run and requires
 a fresh bridge session before additional mutations. No physical controller is used.
 Results remain in the private workspace. Per-tool summaries must match both
 connector version and native binary hash; failed and historical versions are not
 automatically promoted to PASS.
+
+The exact SDK/RobotWare/ABI and unverified or unsupported combinations are enumerated
+in COMPATIBILITY.zh-CN.md. UI-free automated fault tests do not prove recovery from
+an OS-frozen vendor UI, cross-machine deployment, authorization provenance or an
+actual Suite desktop registration. Native projects/Pack & Go remain private.
 
 Raw Pack & Go, backup, license/key material, user projects and machine paths never
 enter public source releases. The source release verifier also checks nested ZIP

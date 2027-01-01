@@ -92,6 +92,7 @@ def serve() -> None:
                         "rs_request_status",
                         "rs_simulation_status",
                         "rs_simulation_stop",
+                        "rs_controller_disconnect",
                     }
                     else work_slots
                 )
