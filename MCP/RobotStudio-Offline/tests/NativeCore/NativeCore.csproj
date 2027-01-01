@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup><TargetFramework>net48</TargetFramework><OutputType>Exe</OutputType><AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages></PropertyGroup>
+ <ItemGroup>
+  <Compile Include="../../src/EngiAxis.RobotStudio/RequestLedger.cs" Link="RequestLedger.cs"/>
+  <Compile Include="../../src/EngiAxis.RobotStudio/PathPolicy.cs" Link="PathPolicy.cs"/>
+ </ItemGroup>
+</Project>

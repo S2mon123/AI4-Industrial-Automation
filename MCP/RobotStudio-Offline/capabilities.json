@@ -1,0 +1,386 @@
+{
+  "version": "0.3.1",
+  "scope": "local_virtual_only",
+  "tools": [
+    {
+      "name": "rs_environment",
+      "implemented": true,
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_capabilities",
+      "implemented": true,
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_plan_text",
+      "implemented": true,
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_plan_export",
+      "implemented": true,
+      "native_test": "NOT RUN",
+      "offline_test": "NOT RUN",
+      "evidence": null,
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_health",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-control-after-budget-exhaustion",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_diagnostics",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_station_create",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_station_summary",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_station_save",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_station_open",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_station_close",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_geometry_create",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_library_list",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_library_import",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_cad_import",
+      "implemented": true,
+      "native_test": "NOT RUN",
+      "offline_test": "NOT RUN",
+      "evidence": null,
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_component_transform",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_tool_create",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_tool_update_load",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_tool_attach",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_workobject_create",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_path_create",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_path_update_points",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_path_read",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_path_validate",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_collision_check",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_trace_set",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_trace_clear",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_frames_set",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_controller_status",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_controller_attach",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_component_read",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_controller_catalog",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_controller_create",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "0.3.1-public-cli-worker-create; worker-bytes-unchanged",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_simulation_status",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-control-after-budget-exhaustion",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_rapid_sync",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_rapid_readback",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_screenshot",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_runtime_diagnostics",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_result_reset",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_frame_diagnostics",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_simulation_start",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_simulation_stop",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-control-after-budget-exhaustion",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_simulation_pause",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_simulation_resume",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_pack_and_go",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_request_status",
+      "implemented": true,
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    },
+    {
+      "name": "rs_controller_disconnect",
+      "implemented": true,
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "suite_desktop_test": "NOT RUN"
+    }
+  ],
+  "native_build_matches_evidence": true,
+  "historical_native_version": "0.3.0",
+  "suite_desktop_acceptance": "NOT RUN",
+  "continuous_collision_certification": false
+}

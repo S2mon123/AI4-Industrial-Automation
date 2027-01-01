@@ -1,0 +1,223 @@
+{
+  "version": "0.3.0",
+  "native_asset_sha256": "92fa04ff29bbc66400f1f7769d6623feec1c813aa8b941de5899ef628e9c0414",
+  "tools": {
+    "rs_health": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-control-after-budget-exhaustion"
+    },
+    "rs_station_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_library_list": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_library_import": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_controller_attach": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_controller_status": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_geometry_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_tool_attach": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_tool_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_workobject_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_plan_text": {
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "official-mcp-client-and-offline-tests"
+    },
+    "rs_path_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_path_validate": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_tool_update_load": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_rapid_sync": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_station_close": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_station_open": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_simulation_start": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_simulation_pause": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_simulation_resume": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_simulation_status": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-control-after-budget-exhaustion"
+    },
+    "rs_trace_clear": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_rapid_readback": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_station_save": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_simulation_stop": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-control-after-budget-exhaustion"
+    },
+    "rs_capabilities": {
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "official-mcp-client-and-offline-tests"
+    },
+    "rs_request_status": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-proof-and-request-regression"
+    },
+    "rs_trace_set": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-proof-and-request-regression"
+    }
+  },
+  "native_acceptance": {
+    "status": "PASS",
+    "application_build": "25.3.11371.0",
+    "framework": "net48/x64",
+    "robotware_package": "6.16.0025",
+    "sim_time_s": 86.52,
+    "actual_tcp_samples": 3114,
+    "measured_ink_segments": 713,
+    "rapid_stopped": true,
+    "save_close_reopen": "PASS",
+    "load_change_invalidates_validation": "PASS",
+    "mutation_during_run_rejected": "PASS",
+    "pause_resume": "PASS"
+  },
+  "budget_regression": {
+    "mutation_limit_reached_while_running": "PASS",
+    "reserved_stop_after_budget_exhaustion": "PASS",
+    "reserved_status_after_budget_exhaustion": "PASS"
+  },
+  "historical_0_2": {
+    "sim_time_s": 70.344,
+    "actual_tcp_samples": 2253,
+    "measured_ink_segments": 650,
+    "new_revision_proof": false
+  },
+  "limits": {
+    "environment_collision": "sampled interpolation only; declared obstacles and attached tool",
+    "continuous_collision_certification": false,
+    "self_collision_certification": false,
+    "real_force_material_physics": false,
+    "suite_desktop_host": "NOT RUN",
+    "vendor_license_provenance": "NOT VERIFIED; technical validity is not entitlement provenance"
+  },
+  "ownership_and_request_regression": {
+    "STATION_NOT_OWNED": "PASS",
+    "STATION_PROOF_MISMATCH": "PASS",
+    "native_request_reconciliation": "PASS",
+    "native_request_id_conflict": "PASS",
+    "native_invalid_frame": "PASS",
+    "native_invalid_load": "PASS"
+  },
+  "offline_checks": {
+    "python_tests": 13,
+    "ruff": "PASS",
+    "ty_runtime": "PASS",
+    "official_mcp_client": "PASS",
+    "native_core_ledger_and_paths": "PASS",
+    "descriptor_install_fixture": "PASS",
+    "source_bundle": "PASS",
+    "codex_bundle": "PASS",
+    "suite_released_manifest_checker": "PASS",
+    "suite_runtime_revision": "c200ad4e4a3a9cccc5bff4e2635b7857a1c0ff03",
+    "suite_checker_sha256": "6cb5e0e74e2951091ad2d87b201336283506927aabd29bd1efabc370f724e28f",
+    "fresh_repository_rebuild_bytes": "PASS",
+    "native_asset_sha256": "92fa04ff29bbc66400f1f7769d6623feec1c813aa8b941de5899ef628e9c0414"
+  }
+}

@@ -29,3 +29,15 @@ runtime/
 !MCP/Siemens-TIA-*/prebuilt/Microsoft.*.dll
 !MCP/Siemens-TIA-*/prebuilt/ModelContextProtocol*.dll
 !MCP/Siemens-TIA-*/prebuilt/System.*.dll
+
+# Owned RobotStudio candidate assets only
+!MCP/RobotStudio-Offline/prebuilt/EngiAxis.RobotStudio031.dll
+!MCP/RobotStudio-Offline/prebuilt/EngiAxis.OfflineBootstrap031.dll
+!MCP/RobotStudio-Offline/prebuilt/VcProvisioner.exe
+
+# RobotStudio private runtime/configuration
+MCP/RobotStudio-Offline/local-settings.json
+MCP/RobotStudio-Offline/install-receipt.json
+MCP/RobotStudio-Offline/workspace/
+MCP/RobotStudio-Offline/logs/
+MCP/RobotStudio-Offline/evidence/

@@ -1,0 +1,371 @@
+{
+  "version": "0.3.1",
+  "native_asset_sha256": "eaace8355102ff4e7b6e2f30bf0ae5a30bc3e143b1ac827245c1d562d3e56b2e",
+  "tools": {
+    "rs_health": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-control-after-budget-exhaustion"
+    },
+    "rs_environment": {
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_capabilities": {
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_station_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_library_list": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_library_import": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_controller_attach": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_controller_status": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_geometry_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_tool_attach": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_tool_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_workobject_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_plan_text": {
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_path_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_path_update_points": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_path_read": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_path_validate": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_component_transform": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_tool_update_load": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_rapid_sync": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_station_close": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_station_open": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_simulation_start": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_controller_disconnect": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_simulation_pause": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_simulation_resume": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_simulation_status": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-control-after-budget-exhaustion"
+    },
+    "rs_station_summary": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_component_read": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_runtime_diagnostics": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_frame_diagnostics": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_diagnostics": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_collision_check": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_trace_set": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_frames_set": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_controller_catalog": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_screenshot": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_request_status": {
+      "native_test": "NOT RUN",
+      "offline_test": "PASS",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_trace_clear": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_rapid_readback": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_station_save": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_pack_and_go": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_result_reset": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-public-cli-acceptance",
+      "scope": "IRB6700-235/2.65 / RW6.16.0025"
+    },
+    "rs_controller_create": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "0.3.1-public-cli-worker-create; worker-bytes-unchanged",
+      "worker_asset_sha256": "ee8b9b20ba923cc17404847d0b557aa4f5508981bd43e9bfdd442ba8da86afc4"
+    },
+    "rs_simulation_stop": {
+      "native_test": "PASS",
+      "offline_test": "NOT RUN",
+      "evidence": "native-control-after-budget-exhaustion"
+    }
+  },
+  "native_acceptance": {
+    "status": "PASS",
+    "application_build": "25.3.11371.0",
+    "framework": "net48/x64",
+    "robotware_package": "6.16.0025",
+    "sim_time_s": 85.8,
+    "actual_tcp_samples": 3746,
+    "measured_ink_segments": 839,
+    "rapid_stopped": true,
+    "save_close_reopen": "PASS",
+    "load_change_invalidates_validation": "PASS",
+    "geometry_change_invalidates_validation": "PASS",
+    "move_instruction_update_readback": "PASS",
+    "disconnect_stop_reconnect_revalidation": "PASS",
+    "generic_run_ink_default": false,
+    "writing_ink_explicit": true,
+    "mutation_during_run_rejected": "PASS",
+    "pause_resume": "PASS"
+  },
+  "budget_regression": {
+    "mutation_limit_reached_while_running": "PASS",
+    "reserved_stop_after_budget_exhaustion": "PASS",
+    "reserved_status_after_budget_exhaustion": "PASS"
+  },
+  "negative_checks": [
+    {
+      "operation": "rs_controller_status",
+      "code": "NO_VALID_VIRTUAL_CONTROLLER"
+    },
+    {
+      "operation": "rs_rapid_sync",
+      "code": "VALIDATION_REQUIRED"
+    },
+    {
+      "operation": "rs_rapid_sync",
+      "code": "VALIDATION_REQUIRED"
+    },
+    {
+      "operation": "rs_simulation_start",
+      "code": "RAPID_SYNC_REQUIRED"
+    },
+    {
+      "operation": "rs_component_transform",
+      "code": "RUN_ACTIVE"
+    }
+  ],
+  "historical_0_3_0": {
+    "evidence": "verification-0.3.0.json",
+    "new_revision_proof": false
+  },
+  "historical_0_2": {
+    "sim_time_s": 70.344,
+    "actual_tcp_samples": 2253,
+    "measured_ink_segments": 650,
+    "new_revision_proof": false
+  },
+  "limits": {
+    "environment_collision": "sampled interpolation only; declared obstacles and attached tool",
+    "continuous_collision_certification": false,
+    "self_collision_certification": false,
+    "real_force_material_physics": false,
+    "suite_desktop_host": "NOT RUN",
+    "vendor_license_provenance": "NOT VERIFIED; technical validity is not entitlement provenance"
+  },
+  "offline_checks": {
+    "python_tests": 38,
+    "python_tests_status": "PASS",
+    "ruff": "PASS",
+    "runtime_type_check": "PASS",
+    "official_mcp_client": {
+      "status": "PASS",
+      "tools": 47,
+      "native_simulation": false
+    },
+    "native_core": "PASS",
+    "installer_fixture": {
+      "status": "PASS",
+      "scope": "descriptor_fixture_only",
+      "native_load_proven": false,
+      "different_installation_drive": true,
+      "checks": [
+        "repeat_install",
+        "default_read_only",
+        "external_settings",
+        "explicit_write_opt_in",
+        "owner_conflict_before_write",
+        "port_conflict_before_write",
+        "rollback_after_config_write",
+        "owned_uninstall",
+        "other_plugin_preserved",
+        "chinese_and_space_module_config_workspace",
+        "non_E_metadata_fixture_only"
+      ]
+    },
+    "source_package_content": "PASS",
+    "actual_suite_manifest_function": "PASS",
+    "actual_suite_desktop_registration": "NOT RUN"
+  }
+}

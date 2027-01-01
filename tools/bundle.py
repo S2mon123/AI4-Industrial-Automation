@@ -30,6 +30,12 @@ def check(root, item):
     assert item['argv'][-1]=='{module}/'+meta['tool']['engiaxis']['entry']
     for f in ('LICENSE','README.md','SKILL.md','icon.svg','requirements.txt',meta['tool']['engiaxis']['entry']):
         assert (folder/f).is_file(),f
+    if item['id'] == 'engiaxis-robotstudio-offline':
+        import sys
+        subprocess.run([sys.executable,str(folder/'scripts/verify_package.py')],check=True)
+        assert sha(folder/item['bridge'])==item['sha256']
+        print(item['id'],'owned-native-assets verified')
+        return
     if 'manifest' in item:
         manifest=json.loads((folder/item['manifest']).read_bytes())
         assert manifest['version']==item['version'] and sha(folder/item['bridge'])==item['sha256']
@@ -75,6 +81,7 @@ def main():
         for name in paths:
             src=ROOT/name
             if not name or not src.exists(): continue
+            if name == '.github/workflows/robotstudio-offline.yml': continue
             if not (name.startswith(('MCP/','tools/')) or name in {'.gitattributes','.gitignore','README.md','LICENSE','VERIFICATION.zh-CN.md','catalog.json'}):
                 raise ValueError('Review unexpected source: '+name)
             if src.is_symlink() or not src.resolve().is_relative_to(ROOT) or re.search(r'(?i)(/Siemens\.Engineering.*\.dll$|\.(?:ap\d+|zap\d+|pfx|pdb|key|mp4|log|pyc|zip)$|/(?:bin|obj|runtime|\.codex-plugin)/)',name):

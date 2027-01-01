@@ -158,6 +158,46 @@
       "candidateOnly": true,
       "distribution": "powerfactory-bridge",
       "category": "cae"
+    },
+    {
+      "id": "engiaxis-robotstudio-offline",
+      "directory": "MCP/RobotStudio-Offline",
+      "version": "0.3.1",
+      "name": {
+        "zh-CN": "ABB RobotStudio 离线仿真",
+        "en": "ABB RobotStudio Offline"
+      },
+      "description": {
+        "zh-CN": "在本机专用虚拟工作站中建模、生成原生轨迹、同步 RAPID 并读取实际离线仿真结果。",
+        "en": "Build isolated local virtual stations and native paths, synchronize RAPID and read measured offline simulation results."
+      },
+      "category": "ia",
+      "platform": "win-x64",
+      "support": "RobotStudio 2025.3 Build 25.3.11371.0 / net48 / RW6.16.0025",
+      "python": "3.12",
+      "transport": "stdio",
+      "argv": [
+        "{python}",
+        "-u",
+        "{module}/start_mcp.py"
+      ],
+      "cwd": "{module}",
+      "requirements": "requirements.txt",
+      "skill": "SKILL.md",
+      "icon": "icon.svg",
+      "health": "rs_environment",
+      "prompts": [
+        "检查 RobotStudio 的本机版本与桥接状态，保持只读。",
+        "在专用虚拟工作站中生成 EngiAxis 书写路径，验证后仿真并回读实际 TCP。"
+      ],
+      "bridge": "prebuilt/EngiAxis.RobotStudio031.dll",
+      "sha256": "eaace8355102ff4e7b6e2f30bf0ae5a30bc3e143b1ac827245c1d562d3e56b2e",
+      "manifest": "bridge.json",
+      "environment": [
+        "ROBOTSTUDIO_ROOT",
+        "ENGIAXIS_RS_SETTINGS"
+      ],
+      "candidateOnly": true
     }
   ]
 }

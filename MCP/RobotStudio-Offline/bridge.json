@@ -1,0 +1,14 @@
+{
+  "version": "0.3.1",
+  "platform": "win-x64/net48",
+  "executable": "EngiAxis.RobotStudio031.dll",
+  "packages": {},
+  "sha256": {
+    "EngiAxis.OfflineBootstrap031.dll": "7ea28851fec98d8ac08fecbbadbd909d89441fdc5f24ecd958b61d4fae2723ac",
+    "EngiAxis.RobotStudio031.dll": "eaace8355102ff4e7b6e2f30bf0ae5a30bc3e143b1ac827245c1d562d3e56b2e",
+    "VcProvisioner.exe": "ee8b9b20ba923cc17404847d0b557aa4f5508981bd43e9bfdd442ba8da86afc4",
+    "VcProvisioner.exe.config": "051099983b896673909e01a1f631b6652abb88da95c9f06f3efef4be033091fa"
+  },
+  "tools_sha256": "ba02ec12c8e8005c4d0816bd1688da2d28d059e47081256f4370d897f2cb2e72",
+  "vendor_binaries_bundled": false
+}

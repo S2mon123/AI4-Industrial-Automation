@@ -8,6 +8,7 @@
 | [Siemens TIA HMI](MCP/Siemens-TIA-HMI/README.md) | `start_mcp.py` | `hmi_bridge_health` | 7 |
 | [上位机（Visual Studio）](MCP/Siemens-Upper-Computer/README.md) | `src/server.py` | `upper_health` | 9 |
 | [PowerFactory 原厂接口](MCP/PowerFactory/README.md) | `start_mcp.py` | `pf_health` | 28 |
+| [RobotStudio 离线仿真](MCP/RobotStudio-Offline/README.md) | `start_mcp.py` | `rs_environment` | 46 |
 
 ## 连接器接入
 
